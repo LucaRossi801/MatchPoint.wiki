@@ -147,7 +147,8 @@ iii.	Sviluppo backend   : ...
 iv.	Sviluppo GUI  : ...
 5.	**Testing**  
 6.	**Manutenzione**  
-Per quanto riguarda la stima dei tempi necessari per il completamento delle singole attività (e di conseguenza anche dello sviluppo dell'applicazione totale)
+La stima dei tempi necessari per il completamento delle singole attività (e di conseguenza anche dello sviluppo dell'applicazione totale) varia in base alla metodologia applicata, nel nostro caso SCRUM. Essendo un metodo agile, la capacità di stimare i tempi delle attività è strettamente influenzata dalla stabilità del sistema, ovvero dalla capacità del gruppo di lavoro messo a punto per l’attuazione delle attività, di garantire livelli di servizio stabili nel tempo. La stabilità del sistema è definita da un parametro, la stabilità metrica Ψ. Quest'ultima deriva dal rapporto tra il tasso di servizio λ (ovvero il numero di prodotti backlog correttamente creati dal team in un periodo di tempo T) e il tasso di arrivo (ovvero il numero di prodotti backlog correttamente aggiunti al sistema in un periodo di tempo T).
+
 ### 13. Cambiamenti
 ### 14. Consegna
 
