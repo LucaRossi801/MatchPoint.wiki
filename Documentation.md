@@ -2,8 +2,8 @@ MatchPoint
 DOCUMENTAZIONE V. 1.0
 ### 1. Gestione del progetto
 Per la gestione del progetto si è adottato un approccio di tipo SCRUM per il quale vengono definiti diversi Sprint organizzati come segue:
-1.	Stesura del Project Plan (V.1.0) 02/11/2024-09/11/2024  In questa fase la stesura del Project Plan è stata divisa in 3 parti e ognuna è stata assegnata a un componente del team differente, infine si collabora tutti al controllo finale per correggere eventuali refusi e rivedere degli aspetti alla luce di nuove idee.
-2.	Ingegneria dei requisiti e diagrammi UML 09/11/2024-16/11/2024
+1.	Stesura del Project Plan (V.1.0) 02/11/2024-09/11/2024  In questo Sprint la stesura del Project Plan è stata divisa in 3 parti e ognuna è stata assegnata a un componente del team differente, infine si collabora tutti al controllo finale per correggere eventuali refusi e rivedere degli aspetti alla luce di nuove idee.  Inoltre questo approccio permette almeno un doppio, se non triplo, controllo che garantisce un'alta qualità della documentazione.  Lo Sprint backlog era la creazione della prima versione del Project Plan presente anche in formato PDF, in modo tale che nella cartella "Documentazione" e poi "Versioni del Project Plan" si trovino tutte le versioni create.
+2.	Ingegneria dei requisiti e diagrammi UML 09/11/2024-16/11/2024  In questo Sprint il team si è focalizzato principalmente
 3.	…
 
 ### 2.	Requisiti
