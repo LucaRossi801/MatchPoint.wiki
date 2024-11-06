@@ -68,7 +68,24 @@ Il progetto richiederà diverse quantità di personale con competenze differenti
 *  Rilascio e manutenzione: include competenze di deployment e gestione di sistema per il rilascio dell'applicazione. Saranno necessari membri del team per configurare e monitorare il lancio del software.  
 
 Ogni fase sarà eseguita garantendo una collaborazione fluida tra i membri del team e sfruttando competenze complementari per ottimizzare i tempi e la qualità complessiva del progetto.
-### 8. Metodi e tecniche
+
+### 8. Metodi e tecniche  
+L’obiettivo di questa sezione è garantire che ogni fase sia supportata da processi strutturati e strumenti adeguati alla produzione e la gestione efficace del software.  
+
+Durante l’**ingegneria dei Requisiti**, verranno utilizzati metodi di raccolta e analisi dei requisiti come interviste, questionari e brainstorming. I diagrammi UML (Unified Modeling Language) saranno impiegati per descrivere funzionalità e flussi di lavoro del sistema. La documentazione prodotta in questa fase verrà utilizzata come base per le successive attività di progettazione.  
+
+Per la **progettazione**, verranno utilizzate tecniche di modellazione UML, per definire le interazioni tra i componenti. Verranno inoltre applicate tecniche di progettazione modulare per facilitare l'integrazione e la manutenzione del sistema.   
+
+Durante l’**implementazione**, saranno utilizzati metodi di sviluppo incrementale per consentire il rilascio di versioni intermedie e prototipi, fornendo ai team di test componenti già parzialmente funzionanti. Ogni rilascio sarà accompagnato da documentazione di codice, incluse annotazioni dettagliate e informazioni sull’architettura adottata. Per la gestione della versione, verrà utilizzato GitHub, un sistema di controllo della versione distribuito, che consentirà di tracciare le modifiche al codice, gestire branch e versioni, e facilitare il lavoro collaborativo.  
+
+La fase di **test **seguirà una metodologia sia di testing unitario che di integrazione, usando strumenti automatizzati quando e dove possibile per garantire una verifica rapida e affidabile del codice. Verranno effettuati anche test a ogni aggiornamento per assicurarsi che le nuove funzionalità non compromettano quelle esistenti. Tutti i casi di test e i risultati saranno documentati per tenere traccia delle funzionalità testate e dei bug riscontrati.  
+
+Per garantire **coerenza** e **tracciabilità** durante lo sviluppo, verrà implementato un rigoroso sistema di controllo di versione tramite GitHub, con pratiche di commit regolari e messaggi descrittivi e issues.  
+
+La **documentazione** sarà prodotta e mantenuta durante tutto il ciclo di vita del progetto, in modo che rimanga aggiornata e rifletta le modifiche apportate in ogni fase. Verrà adottato uno standard di documentazione coerente, e il processo di revisione sarà pianificato per garantire che le specifiche tecniche siano accuratamente descritte e facilmente consultabili.  
+
+
+
 ### 9. Garanzie di qualità
 Per assicurare la qualità del software sviluppato in MatchPoint, verranno implementati controlli sistematici e test periodici, con l’obiettivo di mantenere il processo di sviluppo in linea con gli standard di qualità stabiliti.  
 Un membro del team si occuperà del Quality Assurance (QA) e sarà incaricato di definire e coordinare i test e le verifiche periodiche durante lo sviluppo. L’intero team sarà comunque responsabile di scrivere codice conforme alle linee guida e convenzioni stabilite, segnalando prontamente eventuali anomalie o incongruenze. Ogni membro del team contribuirà alle attività di testing manuale e automatizzato per verificare che il software rispetti i requisiti di qualità.  
