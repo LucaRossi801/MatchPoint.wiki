@@ -130,10 +130,10 @@ Le risorse economiche non rientrano in questo project plan in quanto vengono uti
 ### 12. Budget e programma
 Lo stabilimento di un budget studiato (stima dei costi) è fondamentale per il corretto sviluppo del software e di conseguenza, dell'applicazione.
 I fattori principali per la determinazione del prezzo del software sono:
--Opportunità di mercato: un'organizzazione potrebbe un prezzo di sviluppo software basso per entrare più facilmente nel mercato
--        Termini di contratto: il prezzo varia a seconda del contratto stipulato con il cliente
--        Volatilità dei requisiti: al cambiamento dei requisiti, sarà necessario valutare di conseguenza il prezzo del software
--        Produttività del personale: la velocità di produzione in rapporto ai tempi decisi a priori deve essere adeguata. Non bisogna aumentare la 
+- Opportunità di mercato: un'organizzazione potrebbe un prezzo di sviluppo software basso per entrare più facilmente nel mercato
+- Termini di contratto: il prezzo varia a seconda del contratto stipulato con il cliente
+- Volatilità dei requisiti: al cambiamento dei requisiti, sarà necessario valutare di conseguenza il prezzo del software
+- Produttività del personale: la velocità di produzione in rapporto ai tempi decisi a priori deve essere adeguata. Non bisogna aumentare la 
          produttività a discapito della qualità dei prodotti.
 ### 13. Cambiamenti
 ### 14. Consegna
