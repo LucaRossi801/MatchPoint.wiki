@@ -4,15 +4,15 @@
 
  
 ### 1. Introduzione
-L’obiettivo del progetto “MatchPoint” è creare un’applicazione web per la prenotazione e la gestione dei campi da gioco nei centri sportivi in Italia. Ciò nasce dall’esigenza di gruppi di amici e appassionati di sport che sono in difficoltà a trovare campi e terreni di gioco vicini e a prezzi accessibili.  
-I gestori dei centri sportivi possono registrarsi ed inserire i campi che hanno a disposizione (sport, terreno, dimensioni, illuminazione, disponibilità oraria, costi e servizi), mentre gli utenti (giocatori) possono prenotare i campi a fasce orarie e gli eventuali servizi abbinati.  
-Il progetto sarà sviluppato da Filippo Bonfanti, Matteo Colombi e Luca Rossi nell’ambito del corso di Ingegneria del software (A.A. 2024/2025 Proff. Gargantini e Bonfanti).
+L’obiettivo del progetto “MatchPoint” è sviluppare un’applicazione web per la prenotazione e la gestione dei campi da gioco nei centri sportivi in Italia. Ciò nasce dall’esigenza di gruppi di amici e appassionati di sport che sono in difficoltà a trovare campi e terreni di gioco vicini a dove si trovano e a prezzi accessibili.  
+I gestori dei centri sportivi possono registrarsi ed inserire i campi che hanno a disposizione (sport, terreno, dimensioni, illuminazione, disponibilità oraria, costi e servizi), mentre gli utenti base (giocatori) possono prenotare i campi a fasce orarie e gli eventuali servizi abbinati.  
+Il progetto sarà sviluppato da Filippo Bonfanti, Matteo Colombi e Luca Rossi nell’ambito del corso di Ingegneria del software (A.A. 2024/2025 - Proff. Gargantini e Bonfanti).
 
 ### 2. Modello di processo  
 Per questo progetto si è deciso di utilizzare un processo di tipo SCRUM; poiché non è possibile individuare un product owner ed uno SCRUM master, questi due ruoli sono visti come “ipotetici” e le loro richieste vengono immaginate dal team di sviluppo.  
 Scrum è un metodo Agile che gestisce progetti in contesti difficili da pianificare in anticipo. Adotta un approccio iterativo e incrementale, focalizzandosi su trasparenza, ispezione e adattamento per ottimizzare prevedibilità e gestione del rischio.   
-Il progetto viene suddiviso in brevi cicli di lavoro chiamati Sprint (durata 1-4 settimane), ciascuno dei quali produce un incremento del software. Il team Scrum include il Product Owner (rappresentante degli stakeholder), il Development Team (autonomo) e lo Scrum Master (facilita il team e rimuove ostacoli).  
-Il Product Owner crea e gestisce il product backlog, una lista di priorità. Gli Sprint sono pianificati all'inizio, fissando obiettivi e tempi. Durante uno Sprint, gli obiettivi non cambiano, e ogni giorno il team si riunisce nel Daily Scrum. Alla fine di ogni Sprint si svolgono la Sprint Review e la Sprint Retrospective. Il ciclo si ripete fino a completare il backlog, esaurire il budget o completare il prodotto.  
+Il progetto verrà suddiviso in brevi cicli di lavoro chiamati Sprint (durata 1-4 settimane), ciascuno dei quali produrrà un incremento del software. Il team Scrum include il Product Owner (rappresentante degli stakeholder), il Development Team (autonomo) e lo Scrum Master (facilita il team e rimuove ostacoli).  
+Il Product Owner crea e gestisce il product backlog, una lista di priorità. Gli Sprint sono pianificati all'inizio, fissando obiettivi e tempi. Durante uno Sprint gli obiettivi non cambiano, e ogni giorno il team si riunisce nel Daily Scrum, una riunione organizzativa. Alla fine di ogni Sprint si svolgono la Sprint Review e la Sprint Retrospective. Il ciclo si ripete fino a completare il backlog, esaurire il budget o completare il prodotto.  
 Le milestones di questo progetto sono le seguenti:  
 * **Analisi dei requisiti**  
 Definizione dettagliata delle funzionalità, con focus su esigenze degli utenti e requisiti dei gestori dei centri sportivi.
@@ -21,7 +21,7 @@ Progettazione dell'architettura software, compresa la definizione del database e
 * **Sviluppo prototipo funzionale**  
 Implementazione di un prototipo minimo per il testing delle funzionalità chiave come la registrazione degli utenti, la prenotazione dei campi e la gestione dei profili.
 * **Testing e validazione del prototipo**  
-Esecuzione di test di usabilità, prestazioni e funzionalità sul prototipo per identificare eventuali problemi e miglioramenti.
+Esecuzione di test di usabilità, prestazioni e funzionalità sul prototipo per identificare eventuali problemi e possibili miglioramenti.
 * **Sviluppo delle funzionalità complete**   
 Implementazione delle funzionalità aggiuntive: gestione degli orari, personalizzazione dei campi, pagamento e notifiche.
 * **Testing finale e miglioramento**  
@@ -36,16 +36,17 @@ Il team di sviluppo è composto da Filippo Bonfanti, Matteo Colombi e Luca Rossi
 -	**Filippo Bonfanti**:
 -	**Matteo Colombi**:
 -	**Luca Rossi**:  
+
 ### 4. Norme, linee guida e procedure
-La scrittura della documentazione è un’attività che si svolge dividendola in parti uguali e assegnandole a ciascun sviluppatore del team; una volta conclusa la fase di scrittura viene fatta una revisione completa da parte di tutti i membri in modo da segnalare eventuali errori o imprecisioni.  
-Inoltre la documentazione viene aggiornata ogni qual volta vi sia un cambiamento, segnando anche la creazione di un’eventuale nuova versione, in modo tale che tutto rimanga tracciato e in caso di errori sarà sempre possibile tornare a versioni precedenti.  
-In particolare, il rapporto tra la fase del modello e del design sarà governato dal Model Driven Architecture (MDA): di solito negli approcci tradizionali in cui si fa un modello durante la fase di requisiti e di design e questa si traduce in codice, qualsiasi evoluzione viene fatta cambiando il codice, non il modello, ma così facendo il modello diventa presto obsoleto. MDA invece pensa ad aggiornare di volta in volta il modello e da questo si arriva al codice. Di conseguenza la manutenzione va fatta prima sul modello.  
-Il progetto seguirà le convenzioni per la programmazione Java come definite da Oracle.  
+La scrittura della documentazione è un’attività che si svolge dividendo il lavoro in parti uguali e assegnarlo a ciascun sviluppatore del team; una volta conclusa la fase di scrittura viene fatta una revisione completa da parte di tutti i membri, in modo da segnalare eventuali errori o imprecisioni.  
+Inoltre, la documentazione viene aggiornata ogni qual volta vi sia un cambiamento, segnando anche la creazione di un’eventuale nuova versione, in modo tale che tutto rimanga tracciato e in caso di errori sarà sempre possibile tornare a versioni precedenti.  
+In particolare, il rapporto tra la fase di modellazione e di design sarà governato dalla Model Driven Architecture (MDA): generalmente, negli approcci tradizionali si realizza un modello e questo viene tradotto in codice, qualsiasi evoluzione viene fatta cambiando il codice ma non il modello; così facendo, il modello diventa rapidamente obsoleto. MDA invece pensa ad aggiornare di volta in volta il modello e da questo si arriva al codice. Di conseguenza la manutenzione va eseguita prima sul modello.  
+Il progetto seguirà le convenzioni per la programmazione Java definite da Oracle.  
 
 ### 5. Attività di gestione  
 Le attività di gestione del progetto sono guidate da obiettivi specifici e priorità stabilite per garantire il rispetto dei requisiti, dei tempi e dei costi pianificati.
-In primis bisogna gestire il monitoraggio e reporting, il team impegna a presentare relazioni periodiche sullo stato di avanzamento del progetto. Questi rapporti, redatti tendenzialmente alla fine di ogni Sprint, forniranno un quadro complessivo dei progressi, delle sfide incontrate e dei risultati raggiunti rispetto agli obiettivi prefissati. La presenza regolare di questi report permetterà al team di tenere sotto controllo eventuali ritardi o scostamenti rispetto al piano originale, facilitando interventi correttivi e tempestivi. 
-Un’altra attività molto importante è il bilanciamento dei requisiti: durante lo sviluppo, sarà necessario bilanciare i requisiti funzionali e non funzionali del sistema. Ciò comporta la gestione delle priorità assegnate a ciascun requisito, in base al modello MoSCoW, e la verifica continua che le funzionalità chiave siano sviluppate e testate secondo le aspettative degli utenti. Eventuali modifiche ai requisiti saranno valutate e inserite nei successivi Sprint solo se coerenti con gli obiettivi e le risorse disponibili. Di seguito viene approfondito il modello MoSCoW: 
+In primo luogo, bisogna gestire il monitoraggio e reporting: il team si impegna a presentare relazioni periodiche sullo stato di avanzamento del progetto. Questi rapporti, redatti tendenzialmente alla fine di ogni Sprint, forniranno un quadro complessivo dei progressi, delle sfide incontrate e dei risultati raggiunti rispetto agli obiettivi prefissati. La presenza regolare di questi report permetterà al team di tenere sotto controllo eventuali ritardi o scostamenti rispetto al piano originale, facilitando interventi correttivi e tempestivi. 
+Un’altra attività molto importante è il bilanciamento dei requisiti: durante lo sviluppo, sarà necessario bilanciare i requisiti funzionali e non funzionali del sistema. Ciò comporta la gestione delle priorità assegnate a ciascun requisito, in base al modello MoSCoW e la verifica continua che le funzionalità chiave siano sviluppate e testate secondo le aspettative degli utenti. Eventuali modifiche ai requisiti saranno valutate e inserite nei successivi Sprint solo se coerenti con gli obiettivi e le risorse disponibili. Il modello MoSCoW segue i seguenti criteri: 
 * **Must haves**: requisiti prioritari, si devono realizzare per rendere il sistema accettabile.
 * **Should haves**: requisiti non obbligatori, ma altamente desiderabili.
 * **Could haves**: requisiti che, se il tempo lo consente, verranno realizzati.
