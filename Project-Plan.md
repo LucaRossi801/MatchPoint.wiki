@@ -136,7 +136,7 @@ La stima dei tempi necessari per il completamento delle singole attività (e di 
 
 Per quanto riguarda la stima dei tempi delle attività da svolgere utilizziamo un grafico PERT. Questo strumento permette la gestione dei progetti e la rappresentazione visiva della pianificazione del progetto. È un diagramma di rete che stabilisce l'intera linea temporale del progetto, compresi i compiti e le pietre miliari.
 
-### 13. Cambiamenti:
+### 13. Cambiamenti
 In Agile, i diversi cambiamenti che possono complicare lo sviluppo di un progetto sono previsti e accolti con favore. Pratiche agili come la collaborazione frequente, l’integrazione continua e le revisioni regolari si allineano bene con qualsiasi processo di gestione del cambiamento, facilitando transizioni fluide e riducendo la resistenza.
  Affinchè sia implementato un cambiamento sono fondamentali:
 - Comunicazione efficace tra le parti interessate
