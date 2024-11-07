@@ -162,4 +162,4 @@ Il successo dell'implementazione della gestione del cambiamento si fonda su:
 - Coinvolgimento delle parti interessate anche nel processo decisionale
 - Valutazione dell'impatto del cambiamento (con conseguenti stime di tempo e costo)
 ### 14. Consegna
-Il team contatta gli stakeholders per la consegna del progetto.
+Il team effettua la consegna dell'applicazione finale al cliente secondo i termini previsti dal contratto precedentemente stipulato dai due.
