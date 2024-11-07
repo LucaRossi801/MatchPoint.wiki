@@ -129,25 +129,8 @@ Le risorse economiche non rientrano in questo project plan in quanto vengono uti
 
 ### 12. Budget e programma
 Lo stabilimento di un budget studiato (stima dei costi) è fondamentale per il corretto sviluppo del software e di conseguenza, dell'applicazione.
-I fattori principali per la determinazione del prezzo del software sono:
-- Opportunità di mercato: un'organizzazione potrebbe portare un prezzo di sviluppo software basso per entrare più facilmente nel mercato
-- Termini di contratto: il prezzo varia a seconda del contratto stipulato con il cliente
-- Volatilità dei requisiti: al cambiamento dei requisiti, sarà necessario valutare di conseguenza il prezzo del software
-- Produttività del personale: la velocità di produzione in rapporto ai tempi definiti (negli sprint) deve essere adeguata. Non bisogna aumentare la 
-  produttività a discapito della qualità dei prodotti.
-Per ottenere una stima dei costi precisa ci appoggiamo anche al giudizio di esperti, che stimeranno i costi per l'effettiva attuazione del progetto.
-
-Budget in relazione alle singole attività:
-1.	**Stesura del project plan e gestione del progetto**: ...
-2.	**Analisi dei requisiti** : ...
-3.	**Design del software**  : ...
-4.	**Implementazione**    : ...
-i.      Sviluppo classi  : ...
-ii.	Sviluppo DB  : ...
-iii.	Sviluppo backend   : ...
-iv.	Sviluppo GUI  : ...
-5.	**Testing**  
-6.	**Manutenzione**  
+Nel nostro caso, l'utilizzo di software open source ci permette di avere costi pari a zero.
+In particolare utilizzeremo: Eclipse (per la scrittura del codice e per la GUI), MongoDB (per il database), Papyrus (per la modellazione di grafici UML), Github per la comunicazione tra il team ed il versioning.
 
 La stima dei tempi necessari per il completamento delle singole attività (e di conseguenza anche dello sviluppo dell'applicazione totale) varia in base alla metodologia applicata, nel nostro caso SCRUM. Essendo un metodo agile, la capacità di stimare i tempi delle attività è strettamente influenzata dalla stabilità del sistema, ovvero dalla capacità del gruppo di lavoro di garantire livelli di servizio stabili nel tempo. La stabilità del sistema è definita da un parametro, la stabilità metrica Ψ. Quest'ultima deriva dal rapporto tra il tasso di servizio λ (ovvero il numero di prodotti backlog correttamente creati dal team in un periodo di tempo T) e il tasso di arrivo (ovvero il numero di prodotti backlog correttamente aggiunti al sistema in un periodo di tempo T).
 
@@ -155,11 +138,9 @@ Per quanto riguarda la stima dei tempi delle attività da svolgere utilizziamo u
 
 ### 13. Cambiamenti:
 In Agile, i diversi cambiamenti che possono complicare lo sviluppo di un progetto sono previsti e accolti con favore. Pratiche agili come la collaborazione frequente, l’integrazione continua e le revisioni regolari si allineano bene con qualsiasi processo di gestione del cambiamento, facilitando transizioni fluide e riducendo la resistenza.
-Il successo dell'implementazione della gestione del cambiamento si fonda su:
+ Affinchè sia implementato un cambiamento sono fondamentali:
 - Comunicazione efficace tra le parti interessate
-- Utilizzo di un processo di gestione per le modifiche software (aiutano a tenere traccia dei cambiamenti, garantendo che 
-  siano implementati correttamente)
 - Coinvolgimento delle parti interessate anche nel processo decisionale
 - Valutazione dell'impatto del cambiamento (con conseguenti stime di tempo e costo)
 ### 14. Consegna
-Il team effettua la consegna dell'applicazione finale al cliente secondo i termini previsti dal contratto precedentemente stipulato dai due.
+Il team effettua la consegna tramite l'utilizzo dello strumento GIT. Il professore sarà in grado di ottenere la versione più recente del progetto ma allo stesso tempo di risalire a versioni, issue, commenti precedenti.
