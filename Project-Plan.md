@@ -136,6 +136,7 @@ I fattori principali per la determinazione del prezzo del software sono:
 - Produttività del personale: la velocità di produzione in rapporto ai tempi decisi a priori deve essere adeguata. Non bisogna aumentare la 
   produttività a discapito della qualità dei prodotti.
 Per ottenere una stima dei costi precisa ci appoggiamo anche al giudizio di esperti, che stimeranno i costi per l'effettiva attuazione del progetto.
+
 Budget in relazione alle singole attività:
 1.	**Stesura del project plan e gestione del progetto**: ...
 2.	**Analisi dei requisiti** : ...
@@ -147,10 +148,18 @@ iii.	Sviluppo backend   : ...
 iv.	Sviluppo GUI  : ...
 5.	**Testing**  
 6.	**Manutenzione**  
+
 La stima dei tempi necessari per il completamento delle singole attività (e di conseguenza anche dello sviluppo dell'applicazione totale) varia in base alla metodologia applicata, nel nostro caso SCRUM. Essendo un metodo agile, la capacità di stimare i tempi delle attività è strettamente influenzata dalla stabilità del sistema, ovvero dalla capacità del gruppo di lavoro messo a punto per l’attuazione delle attività, di garantire livelli di servizio stabili nel tempo. La stabilità del sistema è definita da un parametro, la stabilità metrica Ψ. Quest'ultima deriva dal rapporto tra il tasso di servizio λ (ovvero il numero di prodotti backlog correttamente creati dal team in un periodo di tempo T) e il tasso di arrivo (ovvero il numero di prodotti backlog correttamente aggiunti al sistema in un periodo di tempo T).
+
 Per quanto riguarda la stima dei tempi delle attività da svolgere utilizziamo un grafico PERT. Questo strumento permette la gestione dei progetti e la rappresentazione visiva della pianificazione del progetto. È un diagramma di rete che stabilisce l'intera linea temporale del progetto, compresi i compiti e le pietre miliari.
 
 ### 13. Cambiamenti:
-
+In Agile, i diversi cambiamenti che possono complicare lo sviluppo di un progetto sono previsti e accolti con favore. Pratiche agili come la collaborazione frequente, l’integrazione continua e le revisioni regolari si allineano bene con qualsiasi processo di gestione del cambiamento, facilitando transizioni fluide e riducendo la resistenza.
+Il successo dell'implementazione della gestione del cambiamento si fonda su:
+- Comunicazione efficace tra le parti interessate
+- Utilizzo di un processo di gestione per le modifiche software (aiutano a tenere traccia dei cambiamenti, garantendo che 
+  siano implementati correttamente)
+- Coinvolgimento delle parti interessate anche nel processo decisionale
+- Valutazione dell'impatto del cambiamento (con conseguenti stime di tempo e costo)
 ### 14. Consegna
-Il team si mette conttatta gli stakeholders per la consegna del progetto.
+Il team si mette contatta gli stakeholders per la consegna del progetto.
