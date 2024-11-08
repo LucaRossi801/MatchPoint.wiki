@@ -12,6 +12,8 @@ Inoltre si sono spesi tempo ed energie nella stesura dell'Ingegneria dei Requisi
 ### 1.3	…  
 
 Abbiamo creato un diagramma delle classi UML utilizzando Papyrus su Eclipse per generare una prima bozza di codice Java da cui poi siamo partiti per sviluppare il codice completo.
+L'organizzazione delle persone è stata effettuata seguendo il modello del team Agile, esso gestisce autonomamente il proprio lavoro durante lo Sprint, un ciclo di lavoro che dura solitamente tra 1 e 4 settimane, con l'obiettivo di raggiungere i risultati stabiliti nello Sprint Backlog. Il team ha ovviamente seguito sempre quelli che sono i principi cardine dell'Agile:
+
 ## 2.	Requisiti
 ## 3.	Design
 ## 4.	Testing
