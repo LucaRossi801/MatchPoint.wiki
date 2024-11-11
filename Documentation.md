@@ -39,8 +39,9 @@ Nel terzo capitolo viene illustrato il design del progetto: partendo dai diagram
 ### 3.1 Descrizione design   
 * Diagramma dei casi d'uso: 
 Nel diagramma dei casi d’uso ci sono due tipologie di utenti: giocatori e gestori; tutti gli utenti possono effettuare la registrazione ed il login, mentre la prenotazione può essere effettuata (previo login) solo dai giocatori. I gestori, quando inseriscono un centro sportivo possono anche inserire un campo da gioco (sempre previo login). Visto che il sistema di pagamento non è integrato nel software (i giocatori pagano direttamente al centro sportivo in contanti o tramite pagamento elettronico) non è previsto un caso d’uso di pagamento.
-L’annullamento di una prenotazione può avvenire entro massimo 24 ore dall’ora prenotata
-
+L’annullamento di una prenotazione può avvenire entro massimo 24 ore dall’ora prenotata.  
+* Diagramma macchina a stati sul funzionamento della prenotazione:  
+Il primo stato effettivo dopo l'inizio è "Inizializzazione" in cui attende un'evento di prenotazione, una volta avviata l'evento fa spostare lo stato da "inizializzazione" a "creazione" che attende l'inserimento di tutte le informazioni necessarie, quali nome del campo, data e ora.
 diagrammi UML e descrizione testuale di essi.
 ### 3.2 Misurazioni   
 calcolo di complessità (es. McCabe e H.)
