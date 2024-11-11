@@ -11,9 +11,8 @@ In questo Sprint il team si è focalizzato principalmente sulla creazione di dia
 - diagramma dei casi d'uso
 - diagramma della macchina a stati su
 - diagramma di sequenza su  
-La spiegazione dettagliata verrà fornita più avanti nel capitolo 3.1.
-      
-Inoltre si sono spesi tempo ed energie nella stesura dell'Ingegneria dei Requisiti.
+(La spiegazione dettagliata di essi verrà fornita più avanti nel capitolo 3.1).
+Inoltre si sono spesi tempo ed energie nella stesura del file di testo "Documentazione", in particolare sono stati sviluppati i capitoli 1 ("Gestione del progetto") e 2 ("Requisiti") con i rispettivi sotto-capitoli.
 ### 1.3	Da continuare
 17/11/2024 -   
     
