@@ -35,7 +35,12 @@ Spiegazione interfaccia grafica e diagramma macchina stati GUI
 ### 2.3 Qualità che hanno guidato il progetto   
 Lista di qualità che hanno guidato il progetto
 ## 3.	Design
+Nel terzo capitolo viene illustrato il design del progetto: partendo dai diagrammi UML, passando per le misurazioni fino ai pattern di design; in questo modo sarà possibile spiegare ogni dettaglio di "MatchPoint"  
 ### 3.1 Descrizione design   
+#### Diagramma dei casi d'uso ####
+Nel diagramma dei casi d’uso ci sono due tipologie ti utenti: giocatori e gestori; tutti gli utenti possono effettuare la registrazione ed il login, mentre la prenotazione può essere effettuata (previo login) solo dai giocatori. I gestori, quando inseriscono un centro sportivo possono anche inserire un campo da gioco (sempre previo login). Visto che il sistema di pagamento non è integrato nel software (i giocatori pagano direttamente al centro sportivo in contanti o tramite pagamento elettronico) non è previsto un caso d’uso di pagamento.
+L’annullamento di una prenotazione può avvenire entro massimo 24 ore dall’ora prenotata
+
 diagrammi UML e descrizione testuale di essi.
 ### 3.2 Misurazioni   
 calcolo di complessità (es. McCabe e H.)
