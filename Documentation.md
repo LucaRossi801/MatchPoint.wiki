@@ -1,6 +1,7 @@
 # MatchPoint
 DOCUMENTAZIONE V. 1.0
 ## 1. Gestione del progetto
+In questo capitolo vengono discussi i temi riguardanti la gestione del progetto, la divisione del lavoro negli sprint, e l'organizzazione del personale.  
 Per la gestione del progetto si è adottato un approccio di tipo SCRUM per il quale vengono definiti diversi Sprint organizzati come segue:
 ### 1.1	Stesura del Project Plan (V.1.0)
 02/11/2024-09/11/2024  
@@ -17,7 +18,7 @@ Inoltre si sono spesi tempo ed energie nella stesura del file di testo "Document
 17/11/2024 -   
     
    
-Abbiamo creato un diagramma delle classi UML utilizzando Papyrus su Eclipse per generare una prima bozza di codice Java da cui poi siamo partiti per sviluppare il codice completo.
+È stato creato un diagramma delle classi UML utilizzando Papyrus su Eclipse per generare una prima bozza di codice Java da cui poi si è sviluppato il codice completo.  
 L'organizzazione delle persone è stata effettuata seguendo il modello del team Agile, esso gestisce autonomamente il proprio lavoro durante lo Sprint, un ciclo di lavoro che dura solitamente tra 1 e 4 settimane, con l'obiettivo di raggiungere i risultati stabiliti nello Sprint Backlog. Il team ha ovviamente seguito sempre quelli che sono i principi cardine dell'Agile:
 -	Individui e interazioni sopra processi e tools: molta importanza alle persone e a come la loro comunicazione si organizza, come un team è organizzato.  
 -	Software funzionante sopra documentazione integrale.  
@@ -26,6 +27,7 @@ L'organizzazione delle persone è stata effettuata seguendo il modello del team 
 
 
 ## 2.	Requisiti
+In questo capitolo vengono introdotti i requisiti del progetto suddivisi in categorie
 ### 2.1 Requisiti funzionali   
 Spiegazione funzioni utilizzate
 ### 2.2 Requisiti GUI   
