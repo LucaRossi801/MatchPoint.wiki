@@ -26,8 +26,8 @@ L'organizzazione delle persone è stata effettuata seguendo il modello del team 
 
 
 ## 2.	Requisiti
-# 2.1 Requisiti funzionali
-# 2.2 Requisiti GUI
+### 2.1 Requisiti funzionali
+### 2.2 Requisiti GUI
 ## 3.	Design
 ## 4.	Testing
 ## 5.	Manutenzione
