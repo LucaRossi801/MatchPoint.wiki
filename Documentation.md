@@ -8,9 +8,9 @@ In questo Sprint la stesura del Project Plan è stata divisa in 3 parti e ognuna
 ### 1.2	Ingegneria dei requisiti e diagrammi UML
 09/11/2024-16/11/2024  
 In questo Sprint il team si è focalizzato principalmente sulla creazione di diagrammi UML, in particolare il diagramma delle classi, da cui poi si è sviluppata la parte lato codice, seguendo la Model Drive Architecture (MDA) secondo cui prima di effettuare qualsiasi modifica al codice, bisognerà modificare il modello. Abbiamo creato un diagramma delle classi UML utilizzando Papyrus su Eclipse per generare una prima bozza di codice Java da cui poi siamo partiti per sviluppare il codice completo. Ci siamo divisi le classi equamente, poi a turno abbiamo controllato il lavoro altrui per verificare la qualità di esso. Oltre al diagramma delle classi si sono sviluppati altri diagrammi:
-- diagramma dei casi d'uso:
-- diagramma della macchina a stati su:
-- diagramma di sequenza su:
+- diagramma dei casi d'uso
+- diagramma della macchina a stati su
+- diagramma di sequenza su
       
 Inoltre si sono spesi tempo ed energie nella stesura dell'Ingegneria dei Requisiti.
 ### 1.3	Da continuare
@@ -26,9 +26,17 @@ L'organizzazione delle persone è stata effettuata seguendo il modello del team 
 
 
 ## 2.	Requisiti
-### 2.1 Requisiti funzionali
-### 2.2 Requisiti GUI
-### 2.3 Qualità che hanno guidato il progetto
+### 2.1 Requisiti funzionali   
+Spiegazione funzioni utilizzate
+### 2.2 Requisiti GUI   
+Spiegazione interfaccia grafica e diagramma macchina stati GUI
+### 2.3 Qualità che hanno guidato il progetto   
+Lista di qualità che hanno guidato il progetto
 ## 3.	Design
+### 3.1 Descrizione design   
+diagrammi UML e descrizione testuale di essi.
+### 3.2 Misurazioni   
+calcolo di complessità (es. McCabe e H.)
+### 3.3 Design pattern
 ## 4.	Testing
 ## 5.	Manutenzione
