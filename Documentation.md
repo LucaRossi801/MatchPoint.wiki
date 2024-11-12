@@ -45,7 +45,7 @@ Il primo stato effettivo dopo l'inizio è "Inizializzazione" in cui attende un'e
 diagrammi UML e descrizione testuale di essi.
 *Diagramma di sequenza
 Nel diagramma di sequenza i partener di interazione (linee di vita) sono "_Giocatore_", "_Gestore_", "_Campo_", "_Centro __Sportivo_", "_System_", "_Database_".
-Il primo evento è il Log in del "Gestore", effettuato tramite un _loop _(che deve essere eseguito almeno una volta) dove si richiede lo username e la password. Nel caso di inserimento errato dei due dati, è possibile il loro reinserimento per un massimo di tre volte. Terminati i tentativi disponibili, comparirà un messaggio di errore (presente nel _break_). Se invece l'inserimento avviene correttamente, il log in viene correttamente effettuato. Successivamente, nel frammento __strict __(così che gli eventi non possano essere interrotti), il gestore deve selezionare il "_Centro __Sportivo_" da inserire e rendere quindi disponibile per le prenotazioni. 
+Il primo evento è il Log in del "Gestore", effettuato tramite un _loop _ (che deve essere eseguito almeno una volta) dove si richiede lo username e la password. Nel caso di inserimento errato dei due dati, è possibile il loro reinserimento per un massimo di tre volte. Terminati i tentativi disponibili, comparirà un messaggio di errore (presente nel _break_ ). Se invece l'inserimento avviene correttamente, il log in viene correttamente effettuato. Successivamente, nel frammento __strict __ (così che gli eventi non possano essere interrotti), il gestore deve selezionare il " _Centro __Sportivo_ " da inserire e rendere quindi disponibile per le prenotazioni. 
 
 ### 3.2 Misurazioni   
 calcolo di complessità (es. McCabe e H.)
