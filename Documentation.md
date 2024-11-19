@@ -8,15 +8,16 @@ Per la gestione del progetto si è adottato un approccio di tipo SCRUM per il qu
 In questo Sprint la stesura del Project Plan è stata divisa in 3 parti e ognuna è stata assegnata a un componente del team differente, infine si collabora tutti al controllo finale per correggere eventuali refusi e rivedere degli aspetti alla luce di nuove idee.  Inoltre questo approccio permette almeno un doppio, se non triplo, controllo che garantisce un'alta qualità della documentazione.  Lo Sprint backlog era la creazione della prima versione del Project Plan presente anche in formato PDF, in modo tale che nella cartella "Documentazione" e poi "Versioni del Project Plan" si trovino tutte le versioni create.
 ### 1.2	Ingegneria dei requisiti e diagrammi UML
 09/11/2024-16/11/2024  
-In questo Sprint il team si è focalizzato principalmente sulla creazione di diagrammi UML, in particolare il diagramma delle classi, da cui poi si è sviluppata la parte lato codice, seguendo la Model Drive Architecture (MDA) secondo cui prima di effettuare qualsiasi modifica al codice, bisognerà modificare il modello. Abbiamo creato un diagramma delle classi UML utilizzando Papyrus su Eclipse per generare una prima bozza di codice Java da cui poi siamo partiti per sviluppare il codice completo. Ci siamo divisi le classi equamente, poi a turno abbiamo controllato il lavoro altrui per verificare la qualità di esso. Oltre al diagramma delle classi si sono sviluppati altri diagrammi:
+In questo Sprint il team si è focalizzato principalmente sulla creazione di diagrammi UML, in particolare il diagramma delle classi, da cui poi si è sviluppata la parte lato codice, seguendo la Model Drive Architecture (MDA) secondo cui, prima di effettuare qualsiasi modifica al codice, bisognerà modificare il modello. Abbiamo creato un diagramma delle classi UML utilizzando Papyrus su Eclipse per generare una prima bozza di codice Java da cui poi siamo partiti per sviluppare il codice completo. Ci siamo divisi le classi equamente, poi a turno abbiamo controllato il lavoro altrui per verificare la qualità di esso. Oltre al diagramma delle classi si sono sviluppati altri diagrammi:
 - diagramma dei casi d'uso
-- diagramma della macchina a stati su
-- diagramma di sequenza su  
+- diagramma della macchina a stati sullo stato di prenotazione
+- diagramma di sequenza su login e register 
 (La spiegazione dettagliata di essi verrà fornita nel capitolo 3.1).   
   
-Inoltre si sono spesi tempo ed energie nella stesura del file di testo "Documentazione", in particolare sono stati sviluppati i capitoli 1 ("Gestione del progetto") e 2 ("Requisiti") con i rispettivi sotto-capitoli.
-### 1.3	Da continuare
-17/11/2024 -   
+Inoltre si sono spesi tempo ed energie, prima della fase di programmazione, nella stesura del file di testo "Documentazione", in particolare sono stati sviluppati i capitoli 1 ("Gestione del progetto") e 2 ("Requisiti") con i rispettivi sotto-capitoli. In più, come appena ribadito, il capitolo 3.1 è già in fase di scrittura dato che man mano che vengono creati i diagrammi essi vengono dettagliatamente documentati nel suddetto capitolo.
+### 1.3	Bozza GUI e implementazione DB
+17/11/2024 - 24/11/2024    
+In questo Sprint si sono dedicate molte energie per il perfezionamento dei primi due capitoli della documentazione, inoltre il team si è focalizzato molto sulla creazione di una prima bozza di interfaccia grafica: dopo aver scelto accuratamente il logo e lo sfondo dell'interfaccia è stata implementata una schermata di esso sfocata con la scritta "Clicca ovunque per continuare", una volta cliccato con il mouse la sfocatura scompare e al suo posto si presentano tre bottoni uno per il login e due per i due casi di registrazione (Gestore e Giocatore). In questa fase ci si è fermati fino all'inserimento dei dati nella fase di register e login con conseguente controllo della correttezza di essi. Per fare ciò il team di sviluppo ha deciso di utilizzare DB Browser for SQLite che ha permesso di avere un DataBase su cui affidarsi per le uniche operazioni implementate finora, ovvero login e register.
     
    
 È stato creato un diagramma delle classi UML utilizzando Papyrus su Eclipse per generare una prima bozza di codice Java da cui poi si è sviluppato il codice completo.  
