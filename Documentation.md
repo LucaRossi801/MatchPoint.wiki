@@ -32,7 +32,7 @@ L'organizzazione delle persone è stata effettuata seguendo il modello del team 
 In questo capitolo vengono introdotti i requisiti del progetto suddivisi in categorie
 ### 2.1 Requisiti funzionali   
 Spiegazione funzioni utilizzate
-### 2.2 Requisiti GUI   
+### 2.2 Requisiti GUI (eventualmente argomentare sulla scelta del logo ecc.)   
 Spiegazione interfaccia grafica e diagramma macchina stati GUI
 ### 2.3 Qualità che hanno guidato il progetto   
 Lista di qualità che hanno guidato il progetto
