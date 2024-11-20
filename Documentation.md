@@ -12,6 +12,7 @@ In questo Sprint il team si è focalizzato principalmente sulla creazione di dia
 - diagramma dei casi d'uso
 - diagramma della macchina a stati sullo stato di prenotazione
 - diagramma di sequenza su login e register   
+
 (La spiegazione dettagliata di essi verrà fornita nel capitolo 3.1).   
   
 Inoltre si sono spesi tempo ed energie, prima della fase di programmazione, nella stesura del file di testo "Documentazione", in particolare sono stati sviluppati i capitoli 1 ("Gestione del progetto") e 2 ("Requisiti") con i rispettivi sotto-capitoli. In più, come appena ribadito, il capitolo 3.1 è già in fase di scrittura dato che man mano che vengono creati i diagrammi essi vengono dettagliatamente documentati nel suddetto capitolo.
