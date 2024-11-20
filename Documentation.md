@@ -32,8 +32,10 @@ L'organizzazione delle persone è stata effettuata seguendo il modello del team 
 In questo capitolo vengono introdotti i requisiti del progetto suddivisi in categorie
 ### 2.1 Requisiti funzionali   
 Spiegazione funzioni utilizzate
-### 2.2 Requisiti GUI (eventualmente argomentare sulla scelta del logo ecc.)   
-Spiegazione interfaccia grafica e diagramma macchina stati GUI
+### 2.2 Requisiti GUI
+Spiegazione interfaccia grafica e diagramma macchina stati GUI   
+In questo paragrafo si approfondirà nel dettaglio le caratteristiche dell'interfaccia grafica con le relative giustificazioni.   
+In primis il team ha scelto il logo del progetto che ha come dettaglio più evidente proprio un'icona che ricorda molto quella utilizzata dalla celebre Software Google Maps, ciò è stato scelto dal team di sviluppo proprio perché una funzionalità fondamentale di "MatchPoint" è proprio quella di proporre i campi nella zona in cui l'utente si trova per facilitare la ricerca ed evitare di dover fargli cercare manualmente il campo d'interesse.
 ### 2.3 Qualità che hanno guidato il progetto   
 Lista di qualità che hanno guidato il progetto
 ## 3.	Design
