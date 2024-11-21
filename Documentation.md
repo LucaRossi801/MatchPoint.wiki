@@ -38,9 +38,10 @@ Funzione per GUI:
 *  Metodo BackgroundPanel:      
 Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source Look and Feel per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati nel nostro caso sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
 Successivamente si imposta la scritta visibile, con un intervallo di battito di 800 ms.   
-Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel. Si aggiungono i pannelli al Card Layout attraverso istruzioni del tipo: "cardPanel.add(NomePannello, "Nome") ". Viene impostata la HomePage come vista principale (con l'istruzione cardLayout.show(cardPanel, "home").   
+Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel. Si aggiungono i pannelli al Card Layout attraverso istruzioni del tipo:   
+ "cardPanel.add(NomePannello, "Nome") ". Viene impostata la HomePage come vista principale (con l'istruzione cardLayout.show(cardPanel, "home").   
 Viene impostato il Layout del pannello principale: setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER); e la sua dimensione iniziale: setPreferredSize(new Dimension(800, 600)); 
-*  Metodo (Jpanel) createHomePanel:
+*  Metodo (Jpanel) createHomePanel:   
 Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione:   
  if (backgroundImage != null) {    
 					g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);   
@@ -49,7 +50,34 @@ Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell
 				}      
 Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero e stile moderno:   
 Graphics2D g2d = (Graphics2D) g;    
-				g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);   
+Si imposta il font "SansSerif", in grassetto, con dimensione pari a "100":    
+Font modernFont = new Font("SansSerif", Font.BOLD, 100);   
+g2d.setFont(modernFont);    
+String matchPointText = "MATCHPOINT";     
+				FontMetrics metrics = g2d.getFontMetrics(modernFont);     
+				int x = (getWidth() - metrics.stringWidth(matchPointText)) / 2;     
+				int y = 150;     
+Abbiamo inserito anche delle espressioni per rendere l'ombra della scritta più visibile e per il colore e sfumatura della stessa.   
+Successivamente viene implementata la scritta "Clicca ovunque per continuare" (impostata in maiuscolo) che suggerisce all'utente di premere qualsiasi input sulla tastiera per procedere alla prossima schermata dell'applicazione. Il font è "Montserrat", il colore è nero (in grassetto):    
+if (isVisible) {    
+					g.setColor(Color.BLACK);    
+					g.setFont(new Font("Montserrat", Font.BOLD, 24));    
+					String text = "Clicca ovunque per continuare!".toUpperCase();    
+					FontMetrics metricsText = g.getFontMetrics();    
+					int xText = (getWidth() - metricsText.stringWidth(text)) / 2;    
+					int yText = (int) (getHeight() * 0.75);    
+					g.drawString(text, xText, yText);   
+				}    
+Si imposta il timer di lampeggiamento della scritta:    
+blinkTimer = new Timer(blinkInterval, e -> {    
+			isVisible = !isVisible;    
+			blinkInterval = isVisible ? 300 : 800;    
+			blinkTimer.setDelay(blinkInterval);    
+			repaint();   
+     
+blinkTimer.start();    
+
 ### 2.2 Requisiti GUI
 Spiegazione interfaccia grafica e diagramma macchina stati GUI   
 In questo paragrafo si approfondirà nel dettaglio le caratteristiche dell'interfaccia grafica con le relative giustificazioni.   
