@@ -38,16 +38,16 @@ Funzione per GUI:
 *  Metodo BackgroundPanel:      
 Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source Look and Feel per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati nel nostro caso sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
 Successivamente si imposta la scritta visibile, con un intervallo di battito di 800 ms.   
-Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel. Si aggiungono i pannelli al Card Layout attraverso istruzioni del tipo:   
+Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_. Si aggiungono i pannelli al Card Layout attraverso istruzioni del tipo:   
  "cardPanel.add(NomePannello, "Nome") ". Viene impostata la HomePage come vista principale (con l'istruzione cardLayout.show(cardPanel, "home").   
 Viene impostato il Layout del pannello principale: setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER); e la sua dimensione iniziale: setPreferredSize(new Dimension(800, 600)); 
 *  Metodo (Jpanel) createHomePanel:   
 Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione:   
- if (backgroundImage != null) {    
+ _if (backgroundImage != null) {    
 					g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);   
 				} else {    
 					System.out.println("Immagine sfocata non trovata!");    
-				}      
+				}_      
 Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero e stile moderno:   
 Graphics2D g2d = (Graphics2D) g;    
 g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);   
