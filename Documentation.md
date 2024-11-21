@@ -36,11 +36,11 @@ Spiegazione funzioni utilizzate
 Funzione per GUI:
 1)  **BackgroundPanel**   
 *  Metodo BackgroundPanel:      
-- Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source Look and Feel per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati nel nostro caso sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
-- Successivamente si imposta la scritta visibile, con un intervallo di battito di 800 ms.   
-- Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_. Si aggiungono i pannelli al Card Layout attraverso istruzioni del tipo:   
+1. Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source Look and Feel per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati nel nostro caso sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
+2. Successivamente si imposta la scritta visibile, con un intervallo di battito di 800 ms.   
+3. Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_. Si aggiungono i pannelli al Card Layout attraverso istruzioni del tipo:   
  "cardPanel.add(NomePannello, "Nome") ". Viene impostata la HomePage come vista principale (con l'istruzione cardLayout.show(cardPanel, "home").   
-Viene impostato il Layout del pannello principale: setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER); e la sua dimensione iniziale: setPreferredSize(new Dimension(800, 600)); 
+4. Viene impostato il Layout del pannello principale: setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER); e la sua dimensione iniziale: setPreferredSize(new Dimension(800, 600)); 
 *  Metodo (Jpanel) createHomePanel:   
 Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione:   
  _if (backgroundImage != null) {    
@@ -77,6 +77,53 @@ blinkTimer = new Timer(blinkInterval, e -> {
 			repaint();   
      
 blinkTimer.start();    
+Viene caricata l'immagine sfocata a schermo:    
+URL blurredImageUrl = getClass().getResource(blurredImagePath);    
+		if (blurredImageUrl != null) {    
+			this.backgroundImage = new ImageIcon(blurredImageUrl).getImage();    
+		} else {    
+			System.out.println("Errore nel caricamento dell'immagine : " + blurredImagePath);    
+		}    
+Si aggiunge il mouseListener per l'input dell'utente:    
+panel.addMouseListener(new java.awt.event.MouseAdapter() {    
+			public void mouseClicked(java.awt.event.MouseEvent e) {    
+				cardLayout.show(cardPanel, "main")    
+3) Metodo createMainPanel:    
+1. Viene disegnata l'immagine nitida:    
+if (clearImage != null) {    
+	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);    
+Viene disegnata la scritta "MATCHPOINT" (con le stesse caratteristiche del metodo precedente).    
+Si procede al caricamento dell'immagine nitida sullo schermo:    
+ URL clearImageUrl = getClass().getResource(clearImagePath);     
+	    if (clearImageUrl != null) {    
+	        this.clearImage = new ImageIcon(clearImageUrl).getImage();     
+	    } else {     
+	        System.out.println("Errore nel caricamento dell'immagine : " + clearImagePath);    
+	    }     
+Impostazione gridBag ???    
+Si procede con l'implementazione dei diversi bottone con cui l'utente (giocatore o gestore) potrà interagire per svolgere determinate azioni. Viene inizialmente creato uno spazio vuoto, ottenuto grazie all'implementazione di un pannello invisibile (per distaccare il nome dell'applicazione dai pulsanti sottostanti).    
+Andando in ordine, sulla prima riga della griglia ????, compaiono due bottoni, uno a fianco all'altro: "registerGiocatore" e "registerGestore", che permettono la registrazione del Giocatore e del Gestore dei campi. Sono aggiunti a schermo rispettivamente con le seguenti istruzioni:    
+gbc.gridx = 0;    
+	    gbc.gridy = 1; // Riga successiva    
+	    gbc.gridwidth = 1; // Reset larghezza    
+	    gbc.anchor = GridBagConstraints.CENTER; // Allineamento centrale    
+	    Dimension largeButtonSize = new Dimension(250, 80);    
+	    JButton registerGiocatoreButton = createFlatButton("Register Giocatore",     
+	        e -> cardLayout.show(cardPanel, "playerRegister"), largeButtonSize);    
+	    panel.add(registerGiocatoreButton, gbc);    
+     
+gbc.gridx = 1; // Colonna successiva    
+	    gbc.gridy = 1;    
+	    JButton registerGestoreButton = createFlatButton("Register Gestore",     
+	        e -> cardLayout.show(cardPanel, "managerRegister"), largeButtonSize);    
+	    panel.add(registerGestoreButton, gbc);    
+Passando alla riga successiva, è presente il bottone "login", che permette il login sia ai giocatori che ai gestori (riconosciuti in base alle loro credenziali collegate nel Database):    
+gbc.gridx = 0;
+	    gbc.gridy = 2; // Riga successiva
+	    gbc.gridwidth = 2; // Occupa entrambe le colonne
+	    JButton loginButton = createFlatButton("Login", 
+	        e -> cardLayout.show(cardPanel, "login"), new Dimension(250, 80));
+	    panel.add(loginButton, gbc);
 
 ### 2.2 Requisiti GUI
 Spiegazione interfaccia grafica e diagramma macchina stati GUI   
