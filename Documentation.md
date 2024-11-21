@@ -35,9 +35,9 @@ In questo capitolo vengono introdotti i requisiti del progetto suddivisi in cate
 Spiegazione funzioni utilizzate
 Funzione per GUI:
 - **BackgroundPanel**   
-Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source Look and Feel per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati nel nostro caso sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.
-Successivamente si imposta la scritta visibile, con un intervallo di battito di 800 ms. 
-Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel. Si aggiungono i pannelli al Card Layout attraverso istruzioni del tipo: "cardPanel.add(NomePannello, "Nome") ". Viene impostata la HomePage come vista principale (con l'istruzione cardLayout.show(cardPanel, "home").
+Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source Look and Feel per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati nel nostro caso sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
+Successivamente si imposta la scritta visibile, con un intervallo di battito di 800 ms.   
+Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel. Si aggiungono i pannelli al Card Layout attraverso istruzioni del tipo: "cardPanel.add(NomePannello, "Nome") ". Viene impostata la HomePage come vista principale (con l'istruzione cardLayout.show(cardPanel, "home").   
 Viene impostato il Layout del pannello principale: setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER); e la sua dimensione iniziale: setPreferredSize(new Dimension(800, 600)); 
 
 ### 2.2 Requisiti GUI
