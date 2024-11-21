@@ -34,7 +34,7 @@ In questo capitolo vengono introdotti i requisiti del progetto suddivisi in cate
 ### 2.1 Requisiti funzionali   
 Spiegazione funzioni utilizzate
 Funzione per GUI:
-1)  **BackgroundPanel**   
+  **BackgroundPanel**   
 *  Metodo BackgroundPanel:      
 1. Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source Look and Feel per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati nel nostro caso sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
 2. Successivamente si imposta la scritta visibile, con un intervallo di battito di 800 ms.   
@@ -75,7 +75,6 @@ blinkTimer = new Timer(blinkInterval, e -> {
 			blinkInterval = isVisible ? 300 : 800;    
 			blinkTimer.setDelay(blinkInterval);    
 			repaint();   
-     
 blinkTimer.start();    
 Viene caricata l'immagine sfocata a schermo:    
 URL blurredImageUrl = getClass().getResource(blurredImagePath);    
@@ -88,7 +87,7 @@ Si aggiunge il mouseListener per l'input dell'utente:
 panel.addMouseListener(new java.awt.event.MouseAdapter() {    
 			public void mouseClicked(java.awt.event.MouseEvent e) {    
 				cardLayout.show(cardPanel, "main")    
-3) Metodo createMainPanel:    
+* Metodo createMainPanel:    
 1. Viene disegnata l'immagine nitida:    
 if (clearImage != null) {    
 	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);    
@@ -123,7 +122,35 @@ gbc.gridx = 0;
 	    gbc.gridwidth = 2; // Occupa entrambe le colonne
 	    JButton loginButton = createFlatButton("Login", 
 	        e -> cardLayout.show(cardPanel, "login"), new Dimension(250, 80));
-	    panel.add(loginButton, gbc);
+	    panel.add(loginButton, gbc);    
+Infine, sull'ultima riga, è presente il bottone "Quit", che permette all'utente di uscire dall'applicazione:    
+gbc.gridx = 0;    
+	    gbc.gridy = 3; // Riga successiva sotto il bottone "Login"    
+	    gbc.gridwidth = 2; // Centrare il bottone     
+	    JButton quitButton = createFlatButton("Quit",     
+	        e -> System.exit(0), new Dimension(300, 40)); // Azione per chiudere l'applicazione     
+	    quitButton.setForeground(Color.GRAY); // Sfondo grigio    
+        quitButton.setBackground(Color.DARK_GRAY); // Sfondo al passaggio del mouse     
+	    panel.add(quitButton, gbc);    
+*  Metodo showPanel:    
+Questo metodo permette di mostrare un pannello dato il suo nome:    
+ try {    
+			cardLayout.show(cardPanel, name);    
+		} catch (Exception e) {    
+			e.printStackTrace();    
+*   Metodo createFlatButton:    
+Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compatibili con il tema "FlatLaf" (viene anche aggiunto il listener per i bottoni):    
+  JButton button = new JButton(text);     
+	    button.addActionListener(action);     
+button.setFont(new Font("Arial", Font.BOLD, 22)); // Font più grande per i pulsanti più grandi    
+	    button.putClientProperty("JButton.buttonType", "roundRect"); // Tipo di bottone arrotondato     
+	    button.setBackground(new Color(32, 178, 170)); // Colore sfondo     
+	    button.putClientProperty("JButton.hoverBackgroundColor", new Color(28, 144, 138)); // Colore al passaggio del mouse     
+
+	    button.setForeground(new Color(220, 250, 245)); // Colore del testo    
+	    button.setFocusPainted(false); // Rimuove il bordo al click     
+	    button.setPreferredSize(size); // Dimensione personalizzata    
+	    return button;    
 
 ### 2.2 Requisiti GUI
 Spiegazione interfaccia grafica e diagramma macchina stati GUI   
