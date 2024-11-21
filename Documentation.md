@@ -34,13 +34,13 @@ In questo capitolo vengono introdotti i requisiti del progetto suddivisi in cate
 ### 2.1 Requisiti funzionali   
 Spiegazione funzioni utilizzate
 Funzione per GUI:
-  **BackgroundPanel**   
+  **BackgroundPanel** 
 *  Metodo BackgroundPanel:      
-1. Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source Look and Feel per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati nel nostro caso sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
+1. Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source _Look and Feel_ per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati nel nostro caso sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
 2. Successivamente si imposta la scritta visibile, con un intervallo di battito di 800 ms.   
-3. Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_. Si aggiungono i pannelli al Card Layout attraverso istruzioni del tipo:   
- "cardPanel.add(NomePannello, "Nome") ". Viene impostata la HomePage come vista principale (con l'istruzione cardLayout.show(cardPanel, "home").   
-4. Viene impostato il Layout del pannello principale: setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER); e la sua dimensione iniziale: setPreferredSize(new Dimension(800, 600)); 
+3. Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_. Si aggiungono i pannelli al "_Card Layout_" attraverso istruzioni del tipo:   
+ _cardPanel.add(NomePannello, "Nome")_ .    Viene impostata la "HomePage" come vista principale (con l'istruzione _cardLayout.show(cardPanel, "home")_.   
+4. Viene impostato il layout del pannello principale: _setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER);_ e la sua dimensione iniziale: _setPreferredSize(new Dimension(800, 600));_ 
 *  Metodo (Jpanel) createHomePanel:   
 Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione:   
  _if (backgroundImage != null) {    
@@ -49,8 +49,8 @@ Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell
 					System.out.println("Immagine sfocata non trovata!");    
 				}_      
 Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero e stile moderno:   
-Graphics2D g2d = (Graphics2D) g;    
-g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);   
+_Graphics2D g2d = (Graphics2D) g;    _
+_g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);_     
 Si imposta il font "SansSerif", in grassetto, con dimensione pari a "100":    
 Font modernFont = new Font("SansSerif", Font.BOLD, 100);   
 g2d.setFont(modernFont);    
