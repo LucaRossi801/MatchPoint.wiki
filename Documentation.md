@@ -34,7 +34,7 @@ In questo capitolo vengono introdotti i requisiti del progetto suddivisi in cate
 ### 2.1 Requisiti funzionali   
 Spiegazione funzioni utilizzate
 Funzione per GUI:
-- **BackgroundPanel**
+- **BackgroundPanel**   
 Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source Look and Feel per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati nel nostro caso sono (_FlatLaf_) _Light_e (_FlatLaf_) _Dark_.
 ### 2.2 Requisiti GUI
 Spiegazione interfaccia grafica e diagramma macchina stati GUI   
