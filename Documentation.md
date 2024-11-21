@@ -40,27 +40,27 @@ Funzione per GUI:
 2. Successivamente si imposta la scritta visibile, con un intervallo di battito di 800 ms.   
 3. Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_. Si aggiungono i pannelli al "_Card Layout_" attraverso istruzioni del tipo:   
  _cardPanel.add(NomePannello, "Nome")_ .    Viene impostata la "HomePage" come vista principale (con l'istruzione _cardLayout.show(cardPanel, "home")_.   
-4. Viene impostato il layout del pannello principale: _setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER);_ e la sua dimensione iniziale: _setPreferredSize(new Dimension(800, 600));_ 
+4. Viene impostato il layout del pannello principale: _setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER);_ e la sua dimensione iniziale: _setPreferredSize(new Dimension(800, 600));_    
 *  Metodo (Jpanel) createHomePanel:   
-Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione:   
+1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione:    
  _if (backgroundImage != null) {    
 					g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);   
 				} else {    
 					System.out.println("Immagine sfocata non trovata!");    
 				}_      
-Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero e stile moderno:   
+2. Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero e stile moderno:    
 _Graphics2D g2d = (Graphics2D) g;    _
 _g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);_     
-Si imposta il font "SansSerif", in grassetto, con dimensione pari a "100":    
-Font modernFont = new Font("SansSerif", Font.BOLD, 100);   
+3. Si imposta il font "SansSerif", in grassetto, con dimensione pari a "100":    
+_Font modernFont = new Font("SansSerif", Font.BOLD, 100);      
 g2d.setFont(modernFont);    
 String matchPointText = "MATCHPOINT";     
 				FontMetrics metrics = g2d.getFontMetrics(modernFont);     
 				int x = (getWidth() - metrics.stringWidth(matchPointText)) / 2;     
-				int y = 150;     
+				int y = 150;_     
 Abbiamo inserito anche delle espressioni per rendere l'ombra della scritta più visibile e per il colore e sfumatura della stessa.   
-Successivamente viene implementata la scritta "Clicca ovunque per continuare" (impostata in maiuscolo) che suggerisce all'utente di premere qualsiasi input sulla tastiera per procedere alla prossima schermata dell'applicazione. Il font è "Montserrat", il colore è nero (in grassetto):    
-if (isVisible) {    
+4. Successivamente viene implementata la scritta "Clicca ovunque per continuare" (impostata in maiuscolo) che suggerisce all'utente di premere qualsiasi input sulla tastiera per procedere alla prossima schermata dell'applicazione. Il font è "Montserrat", il colore è nero (in grassetto):    
+_if (isVisible) {    
 					g.setColor(Color.BLACK);    
 					g.setFont(new Font("Montserrat", Font.BOLD, 24));    
 					String text = "Clicca ovunque per continuare!".toUpperCase();    
@@ -68,79 +68,79 @@ if (isVisible) {
 					int xText = (getWidth() - metricsText.stringWidth(text)) / 2;    
 					int yText = (int) (getHeight() * 0.75);    
 					g.drawString(text, xText, yText);   
-				}    
+				}_    
 Si imposta il timer di lampeggiamento della scritta:    
-blinkTimer = new Timer(blinkInterval, e -> {    
+_blinkTimer = new Timer(blinkInterval, e -> {    
 			isVisible = !isVisible;    
 			blinkInterval = isVisible ? 300 : 800;    
 			blinkTimer.setDelay(blinkInterval);    
 			repaint();   
-blinkTimer.start();    
-Viene caricata l'immagine sfocata a schermo:    
-URL blurredImageUrl = getClass().getResource(blurredImagePath);    
+blinkTimer.start();_    
+5. Viene caricata l'immagine sfocata a schermo:    
+_URL blurredImageUrl = getClass().getResource(blurredImagePath);    
 		if (blurredImageUrl != null) {    
 			this.backgroundImage = new ImageIcon(blurredImageUrl).getImage();    
 		} else {    
 			System.out.println("Errore nel caricamento dell'immagine : " + blurredImagePath);    
-		}    
-Si aggiunge il mouseListener per l'input dell'utente:    
-panel.addMouseListener(new java.awt.event.MouseAdapter() {    
+		}_        
+6. Si aggiunge il _mouseListener_ per l'input dell'utente:    
+_panel.addMouseListener(new java.awt.event.MouseAdapter() {    
 			public void mouseClicked(java.awt.event.MouseEvent e) {    
-				cardLayout.show(cardPanel, "main")    
+				cardLayout.show(cardPanel, "main")_       
 * Metodo createMainPanel:    
 1. Viene disegnata l'immagine nitida:    
-if (clearImage != null) {    
-	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);    
-Viene disegnata la scritta "MATCHPOINT" (con le stesse caratteristiche del metodo precedente).    
-Si procede al caricamento dell'immagine nitida sullo schermo:    
- URL clearImageUrl = getClass().getResource(clearImagePath);     
+_if (clearImage != null) {    
+	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);_    
+2. Viene disegnata la scritta "MATCHPOINT" (con le stesse caratteristiche del metodo precedente).    
+3. Si procede al caricamento dell'immagine nitida sullo schermo:    
+ _URL clearImageUrl = getClass().getResource(clearImagePath);     
 	    if (clearImageUrl != null) {    
 	        this.clearImage = new ImageIcon(clearImageUrl).getImage();     
 	    } else {     
 	        System.out.println("Errore nel caricamento dell'immagine : " + clearImagePath);    
-	    }     
-Impostazione gridBag ???    
-Si procede con l'implementazione dei diversi bottone con cui l'utente (giocatore o gestore) potrà interagire per svolgere determinate azioni. Viene inizialmente creato uno spazio vuoto, ottenuto grazie all'implementazione di un pannello invisibile (per distaccare il nome dell'applicazione dai pulsanti sottostanti).    
-Andando in ordine, sulla prima riga della griglia ????, compaiono due bottoni, uno a fianco all'altro: "registerGiocatore" e "registerGestore", che permettono la registrazione del Giocatore e del Gestore dei campi. Sono aggiunti a schermo rispettivamente con le seguenti istruzioni:    
-gbc.gridx = 0;    
+	    }_      
+4. Impostazione gridBag ???    
+5. Si procede con l'implementazione dei diversi bottone con cui l'utente (giocatore o gestore) potrà interagire per svolgere determinate azioni. Viene inizialmente creato uno spazio vuoto, ottenuto grazie all'implementazione di un pannello invisibile (per distaccare il nome dell'applicazione dai pulsanti sottostanti).    
+5.1: Andando in ordine, sulla prima riga della griglia ????, compaiono due bottoni, uno a fianco all'altro: "_registerGiocatore_" e "_registerGestore_", che permettono la registrazione del Giocatore e del Gestore dei campi. Sono aggiunti a schermo rispettivamente con le seguenti istruzioni:    
+_gbc.gridx = 0;    
 	    gbc.gridy = 1; // Riga successiva    
 	    gbc.gridwidth = 1; // Reset larghezza    
 	    gbc.anchor = GridBagConstraints.CENTER; // Allineamento centrale    
 	    Dimension largeButtonSize = new Dimension(250, 80);    
 	    JButton registerGiocatoreButton = createFlatButton("Register Giocatore",     
 	        e -> cardLayout.show(cardPanel, "playerRegister"), largeButtonSize);    
-	    panel.add(registerGiocatoreButton, gbc);    
+	    panel.add(registerGiocatoreButton, gbc);_    
      
-gbc.gridx = 1; // Colonna successiva    
+_gbc.gridx = 1; // Colonna successiva    
 	    gbc.gridy = 1;    
 	    JButton registerGestoreButton = createFlatButton("Register Gestore",     
 	        e -> cardLayout.show(cardPanel, "managerRegister"), largeButtonSize);    
-	    panel.add(registerGestoreButton, gbc);    
-Passando alla riga successiva, è presente il bottone "login", che permette il login sia ai giocatori che ai gestori (riconosciuti in base alle loro credenziali collegate nel Database):    
-gbc.gridx = 0;
+	    panel.add(registerGestoreButton, gbc);_    
+5.2: Passando alla riga successiva, è presente il bottone "_login_", che permette il login sia ai giocatori che ai gestori (riconosciuti in base alle loro credenziali collegate nel Database):    
+_gbc.gridx = 0;
 	    gbc.gridy = 2; // Riga successiva
 	    gbc.gridwidth = 2; // Occupa entrambe le colonne
 	    JButton loginButton = createFlatButton("Login", 
 	        e -> cardLayout.show(cardPanel, "login"), new Dimension(250, 80));
-	    panel.add(loginButton, gbc);    
-Infine, sull'ultima riga, è presente il bottone "Quit", che permette all'utente di uscire dall'applicazione:    
-gbc.gridx = 0;    
+	    panel.add(loginButton, gbc);_        
+5.3: Infine, sull'ultima riga, è presente il bottone "_Quit_", che permette all'utente di uscire dall'applicazione:    
+_gbc.gridx = 0;    
 	    gbc.gridy = 3; // Riga successiva sotto il bottone "Login"    
 	    gbc.gridwidth = 2; // Centrare il bottone     
 	    JButton quitButton = createFlatButton("Quit",     
 	        e -> System.exit(0), new Dimension(300, 40)); // Azione per chiudere l'applicazione     
 	    quitButton.setForeground(Color.GRAY); // Sfondo grigio    
         quitButton.setBackground(Color.DARK_GRAY); // Sfondo al passaggio del mouse     
-	    panel.add(quitButton, gbc);    
+	    panel.add(quitButton, gbc);_        
 *  Metodo showPanel:    
 Questo metodo permette di mostrare un pannello dato il suo nome:    
- try {    
+ _try {    
 			cardLayout.show(cardPanel, name);    
 		} catch (Exception e) {    
-			e.printStackTrace();    
+			e.printStackTrace();_    
 *   Metodo createFlatButton:    
-Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compatibili con il tema "FlatLaf" (viene anche aggiunto il listener per i bottoni):    
-  JButton button = new JButton(text);     
+Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compatibili con il tema "_FlatLaf_" (viene anche aggiunto il _listener _per i bottoni):    
+  _JButton button = new JButton(text);     
 	    button.addActionListener(action);     
 button.setFont(new Font("Arial", Font.BOLD, 22)); // Font più grande per i pulsanti più grandi    
 	    button.putClientProperty("JButton.buttonType", "roundRect"); // Tipo di bottone arrotondato     
@@ -150,7 +150,8 @@ button.setFont(new Font("Arial", Font.BOLD, 22)); // Font più grande per i puls
 	    button.setForeground(new Color(220, 250, 245)); // Colore del testo    
 	    button.setFocusPainted(false); // Rimuove il bordo al click     
 	    button.setPreferredSize(size); // Dimensione personalizzata    
-	    return button;    
+	    return button;_   
+    
 
 ### 2.2 Requisiti GUI
 Spiegazione interfaccia grafica e diagramma macchina stati GUI   
