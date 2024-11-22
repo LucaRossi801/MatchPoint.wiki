@@ -61,15 +61,19 @@ _if (backgroundImage != null) {
 				}_     
 ```     
 2. Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero e stile moderno:    
-``` _Graphics2D g2d = (Graphics2D) g;    _
-_g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);_```     
+```     
+_Graphics2D g2d = (Graphics2D) g;    _
+_g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);_
+```      
 3. Si imposta il font "SansSerif", in grassetto, con dimensione pari a "100":    
-``` _Font modernFont = new Font("SansSerif", Font.BOLD, 100);      
+```     
+_Font modernFont = new Font("SansSerif", Font.BOLD, 100);     
 g2d.setFont(modernFont);    
 String matchPointText = "MATCHPOINT";     
 				FontMetrics metrics = g2d.getFontMetrics(modernFont);     
 				int x = (getWidth() - metrics.stringWidth(matchPointText)) / 2;     
-				int y = 150;_```          
+				int y = 150;_
+```       
 Abbiamo inserito anche delle espressioni per rendere l'ombra della scritta più visibile e per il colore e sfumatura della stessa.   
 4. Successivamente viene implementata la scritta "Clicca ovunque per continuare" (impostata in maiuscolo) che suggerisce all'utente di premere qualsiasi input sulla tastiera per procedere alla prossima schermata dell'applicazione. Il font è "Montserrat", il colore è nero (in grassetto):    
 ``` _if (isVisible) {    
