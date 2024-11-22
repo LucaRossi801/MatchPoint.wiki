@@ -54,17 +54,14 @@ e la sua dimensione iniziale:
 *  Metodo (Jpanel) createHomePanel:   
 1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione:    
 
-```   
- _if (backgroundImage != null) {    
+``` _if (backgroundImage != null) {    
 					g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);   
 				} else {    
 					System.out.println("Immagine sfocata non trovata!");    
-				}_      
-``` 
-
+				}_ ```     
 2. Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero e stile moderno:    
 ``` _Graphics2D g2d = (Graphics2D) g;    _
-_g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);_  ```    
+_g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);_```     
 3. Si imposta il font "SansSerif", in grassetto, con dimensione pari a "100":    
 ``` _Font modernFont = new Font("SansSerif", Font.BOLD, 100);      
 g2d.setFont(modernFont);    
