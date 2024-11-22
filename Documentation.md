@@ -53,11 +53,13 @@ e la sua dimensione iniziale:
 
 *  Metodo (Jpanel) createHomePanel:   
 1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione:    
-``` _if (backgroundImage != null) {    
+``` 
+_if (backgroundImage != null) {    
 					g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);   
 				} else {    
 					System.out.println("Immagine sfocata non trovata!");    
-				}_ ```     
+				}_     
+```     
 2. Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero e stile moderno:    
 ``` _Graphics2D g2d = (Graphics2D) g;    _
 _g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);_```     
@@ -78,40 +80,40 @@ Abbiamo inserito anche delle espressioni per rendere l'ombra della scritta più 
 					int xText = (getWidth() - metricsText.stringWidth(text)) / 2;    
 					int yText = (int) (getHeight() * 0.75);    
 					g.drawString(text, xText, yText);   
-				}_ ```     
+				}_      
 Si imposta il timer di lampeggiamento della scritta:    
 ``` _blinkTimer = new Timer(blinkInterval, e -> {    
 			isVisible = !isVisible;    
 			blinkInterval = isVisible ? 300 : 800;    
 			blinkTimer.setDelay(blinkInterval);    
 			repaint();   
-blinkTimer.start();_```     
+blinkTimer.start();_     
 5. Viene caricata l'immagine sfocata a schermo:    
-``` _URL blurredImageUrl = getClass().getResource(blurredImagePath);    
+ _URL blurredImageUrl = getClass().getResource(blurredImagePath);    
 		if (blurredImageUrl != null) {    
 			this.backgroundImage = new ImageIcon(blurredImageUrl).getImage();    
 		} else {    
 			System.out.println("Errore nel caricamento dell'immagine : " + blurredImagePath);    
-		}_ ```             
+		}_              
 6. Si aggiunge il _mouseListener_ per l'input dell'utente:    
-``` _panel.addMouseListener(new java.awt.event.MouseAdapter() {    
+ _panel.addMouseListener(new java.awt.event.MouseAdapter() {    
 			public void mouseClicked(java.awt.event.MouseEvent e) {    
-				cardLayout.show(cardPanel, "main")_ ```        
+				cardLayout.show(cardPanel, "main")_            
    
 ***
 
 * Metodo createMainPanel:    
 1. Viene disegnata l'immagine nitida:    
 ``` _if (clearImage != null) {    
-	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);_ ```        
+	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);_         
 2. Viene disegnata la scritta "MATCHPOINT" (con le stesse caratteristiche del metodo precedente).    
 3. Si procede al caricamento dell'immagine nitida sullo schermo:    
- ``` _URL clearImageUrl = getClass().getResource(clearImagePath);     
+  _URL clearImageUrl = getClass().getResource(clearImagePath);     
 	    if (clearImageUrl != null) {    
 	        this.clearImage = new ImageIcon(clearImageUrl).getImage();     
 	    } else {     
 	        System.out.println("Errore nel caricamento dell'immagine : " + clearImagePath);    
-	    }_ ```            
+	    }_             
 4. Impostazione gridBag ???    
 5. Si procede con l'implementazione dei diversi bottone con cui l'utente (giocatore o gestore) potrà interagire per svolgere determinate azioni. Viene inizialmente creato uno spazio vuoto, ottenuto grazie all'implementazione di un pannello invisibile (per distaccare il nome dell'applicazione dai pulsanti sottostanti).    
 5.1: Andando in ordine, sulla prima riga della griglia ????, compaiono due bottoni, uno a fianco all'altro: "_registerGiocatore_" e "_registerGestore_", che permettono la registrazione del Giocatore e del Gestore dei campi. Sono aggiunti a schermo rispettivamente con le seguenti istruzioni:    
