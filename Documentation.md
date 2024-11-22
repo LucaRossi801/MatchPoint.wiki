@@ -122,15 +122,18 @@ _URL blurredImageUrl = getClass().getResource(blurredImagePath);
 ```               
 2. Viene disegnata la scritta "MATCHPOINT" (con le stesse caratteristiche del metodo precedente).    
 3. Si procede al caricamento dell'immagine nitida sullo schermo:    
-  _URL clearImageUrl = getClass().getResource(clearImagePath);     
+  ```     
+_URL clearImageUrl = getClass().getResource(clearImagePath);     
 	    if (clearImageUrl != null) {    
 	        this.clearImage = new ImageIcon(clearImageUrl).getImage();     
 	    } else {     
 	        System.out.println("Errore nel caricamento dell'immagine : " + clearImagePath);    
-	    }_             
+	    }_
+```                  
 4. Impostazione gridBag ???    
 5. Si procede con l'implementazione dei diversi bottone con cui l'utente (giocatore o gestore) potrà interagire per svolgere determinate azioni. Viene inizialmente creato uno spazio vuoto, ottenuto grazie all'implementazione di un pannello invisibile (per distaccare il nome dell'applicazione dai pulsanti sottostanti).    
-5.1: Andando in ordine, sulla prima riga della griglia ????, compaiono due bottoni, uno a fianco all'altro: "_registerGiocatore_" e "_registerGestore_", che permettono la registrazione del Giocatore e del Gestore dei campi. Sono aggiunti a schermo rispettivamente con le seguenti istruzioni:    
+5.1: Andando in ordine, sulla prima riga della griglia ????, compaiono due bottoni, uno a fianco all'altro: "_registerGiocatore_" e "_registerGestore_", che permettono la registrazione del Giocatore e del Gestore dei campi. Sono aggiunti a schermo rispettivamente con le seguenti istruzioni:     
+```         
 _gbc.gridx = 0;    
 	    gbc.gridy = 1; // Riga successiva    
 	    gbc.gridwidth = 1; // Reset larghezza    
@@ -139,12 +142,15 @@ _gbc.gridx = 0;
 	    JButton registerGiocatoreButton = createFlatButton("Register Giocatore",     
 	        e -> cardLayout.show(cardPanel, "playerRegister"), largeButtonSize);    
 	    panel.add(registerGiocatoreButton, gbc);_    
-     
+```     
+
+```      
 _gbc.gridx = 1; // Colonna successiva    
 	    gbc.gridy = 1;    
 	    JButton registerGestoreButton = createFlatButton("Register Gestore",     
 	        e -> cardLayout.show(cardPanel, "managerRegister"), largeButtonSize);    
-	    panel.add(registerGestoreButton, gbc);_    
+	    panel.add(registerGestoreButton, gbc);_
+```         
 5.2: Passando alla riga successiva, è presente il bottone "_login_", che permette il login sia ai giocatori che ai gestori (riconosciuti in base alle loro credenziali collegate nel Database):    
 _gbc.gridx = 0;
 	    gbc.gridy = 2; // Riga successiva
