@@ -42,10 +42,10 @@ Funzione per GUI:
 2. Successivamente si imposta la scritta visibile, con un intervallo di battito di 800 ms.   
 3. Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_. Si aggiungono i pannelli al "_Card Layout_" attraverso istruzioni del tipo:   
 ```  _cardPanel.add(NomePannello, "Nome")_ ``` .    Viene impostata la "HomePage" come vista principale:    
-```  _cardLayout.show(cardPanel, "home"_ ``` .   
+```  _cardLayout.show(cardPanel, "home"_ ``` .    
 4. Viene impostato il layout del pannello principale:    
-```  _setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER);_  ```     
-e la sua dimensione iniziale: 
+```  _setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER);_  ```      
+e la sua dimensione iniziale:     
 ```  _setPreferredSize(new Dimension(800, 600));_ ```    
 
 
@@ -63,18 +63,18 @@ e la sua dimensione iniziale:
 ``` 
 
 2. Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero e stile moderno:    
-_Graphics2D g2d = (Graphics2D) g;    _
-_g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);_     
+``` _Graphics2D g2d = (Graphics2D) g;    _
+_g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);_  ```    
 3. Si imposta il font "SansSerif", in grassetto, con dimensione pari a "100":    
-_Font modernFont = new Font("SansSerif", Font.BOLD, 100);      
+``` _Font modernFont = new Font("SansSerif", Font.BOLD, 100);      
 g2d.setFont(modernFont);    
 String matchPointText = "MATCHPOINT";     
 				FontMetrics metrics = g2d.getFontMetrics(modernFont);     
 				int x = (getWidth() - metrics.stringWidth(matchPointText)) / 2;     
-				int y = 150;_     
+				int y = 150;_```          
 Abbiamo inserito anche delle espressioni per rendere l'ombra della scritta più visibile e per il colore e sfumatura della stessa.   
 4. Successivamente viene implementata la scritta "Clicca ovunque per continuare" (impostata in maiuscolo) che suggerisce all'utente di premere qualsiasi input sulla tastiera per procedere alla prossima schermata dell'applicazione. Il font è "Montserrat", il colore è nero (in grassetto):    
-_if (isVisible) {    
+``` _if (isVisible) {    
 					g.setColor(Color.BLACK);    
 					g.setFont(new Font("Montserrat", Font.BOLD, 24));    
 					String text = "Clicca ovunque per continuare!".toUpperCase();    
@@ -82,40 +82,40 @@ _if (isVisible) {
 					int xText = (getWidth() - metricsText.stringWidth(text)) / 2;    
 					int yText = (int) (getHeight() * 0.75);    
 					g.drawString(text, xText, yText);   
-				}_    
+				}_ ```     
 Si imposta il timer di lampeggiamento della scritta:    
-_blinkTimer = new Timer(blinkInterval, e -> {    
+``` _blinkTimer = new Timer(blinkInterval, e -> {    
 			isVisible = !isVisible;    
 			blinkInterval = isVisible ? 300 : 800;    
 			blinkTimer.setDelay(blinkInterval);    
 			repaint();   
-blinkTimer.start();_    
+blinkTimer.start();_```     
 5. Viene caricata l'immagine sfocata a schermo:    
-_URL blurredImageUrl = getClass().getResource(blurredImagePath);    
+``` _URL blurredImageUrl = getClass().getResource(blurredImagePath);    
 		if (blurredImageUrl != null) {    
 			this.backgroundImage = new ImageIcon(blurredImageUrl).getImage();    
 		} else {    
 			System.out.println("Errore nel caricamento dell'immagine : " + blurredImagePath);    
-		}_        
+		}_ ```             
 6. Si aggiunge il _mouseListener_ per l'input dell'utente:    
-_panel.addMouseListener(new java.awt.event.MouseAdapter() {    
+``` _panel.addMouseListener(new java.awt.event.MouseAdapter() {    
 			public void mouseClicked(java.awt.event.MouseEvent e) {    
-				cardLayout.show(cardPanel, "main")_    
+				cardLayout.show(cardPanel, "main")_ ```        
    
 ***
 
 * Metodo createMainPanel:    
 1. Viene disegnata l'immagine nitida:    
-_if (clearImage != null) {    
-	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);_    
+``` _if (clearImage != null) {    
+	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);_ ```        
 2. Viene disegnata la scritta "MATCHPOINT" (con le stesse caratteristiche del metodo precedente).    
 3. Si procede al caricamento dell'immagine nitida sullo schermo:    
- _URL clearImageUrl = getClass().getResource(clearImagePath);     
+ ``` _URL clearImageUrl = getClass().getResource(clearImagePath);     
 	    if (clearImageUrl != null) {    
 	        this.clearImage = new ImageIcon(clearImageUrl).getImage();     
 	    } else {     
 	        System.out.println("Errore nel caricamento dell'immagine : " + clearImagePath);    
-	    }_      
+	    }_ ```            
 4. Impostazione gridBag ???    
 5. Si procede con l'implementazione dei diversi bottone con cui l'utente (giocatore o gestore) potrà interagire per svolgere determinate azioni. Viene inizialmente creato uno spazio vuoto, ottenuto grazie all'implementazione di un pannello invisibile (per distaccare il nome dell'applicazione dai pulsanti sottostanti).    
 5.1: Andando in ordine, sulla prima riga della griglia ????, compaiono due bottoni, uno a fianco all'altro: "_registerGiocatore_" e "_registerGestore_", che permettono la registrazione del Giocatore e del Gestore dei campi. Sono aggiunti a schermo rispettivamente con le seguenti istruzioni:    
