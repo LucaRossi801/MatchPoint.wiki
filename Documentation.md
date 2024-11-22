@@ -41,7 +41,7 @@ Metodi per GUI:
 1. Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source _Look and Feel_ per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati in questo progetto sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
 2. Per la gestione delle varie viste viene creato un "Card Layout", attraverso il quale si possono mostrare i pannelli desiderati al momento opportuno.  
 3. Vengono poi creati i pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_ ...... . Si aggiungono quindi i pannelli al "_Card Layout_" attraverso istruzioni del tipo:   
-```  _cardPanel.add(NomePannello, "Nome")_ ```.  La vista principale viene direttamente mostrata.    
+```  _cardPanel.add(NomePannello, "Nome")_ ``` .  La vista principale viene direttamente mostrata.    
 4. Viene impostato il layout della finestra:    
 ```  _setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER);_  ```      
 ***
