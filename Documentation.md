@@ -48,11 +48,15 @@ Funzione per GUI:
 
 *  Metodo (Jpanel) createHomePanel:   
 1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione:    
+
+```   
  _if (backgroundImage != null) {    
 					g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);   
 				} else {    
 					System.out.println("Immagine sfocata non trovata!");    
 				}_      
+``` 
+
 2. Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero e stile moderno:    
 _Graphics2D g2d = (Graphics2D) g;    _
 _g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);_     
@@ -97,12 +101,8 @@ _panel.addMouseListener(new java.awt.event.MouseAdapter() {
 
 * Metodo createMainPanel:    
 1. Viene disegnata l'immagine nitida:    
-    
-    
 _if (clearImage != null) {    
 	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);_    
-    
-     
 2. Viene disegnata la scritta "MATCHPOINT" (con le stesse caratteristiche del metodo precedente).    
 3. Si procede al caricamento dell'immagine nitida sullo schermo:    
  _URL clearImageUrl = getClass().getResource(clearImagePath);     
