@@ -133,7 +133,8 @@ _URL clearImageUrl = getClass().getResource(clearImagePath);
 4. Impostazione gridBag ???    
 5. Si procede con l'implementazione dei diversi bottone con cui l'utente (giocatore o gestore) potrà interagire per svolgere determinate azioni. Viene inizialmente creato uno spazio vuoto, ottenuto grazie all'implementazione di un pannello invisibile (per distaccare il nome dell'applicazione dai pulsanti sottostanti).    
 5.1: Andando in ordine, sulla prima riga della griglia ????, compaiono due bottoni, uno a fianco all'altro: "_registerGiocatore_" e "_registerGestore_", che permettono la registrazione del Giocatore e del Gestore dei campi. Sono aggiunti a schermo rispettivamente con le seguenti istruzioni:     
-```         
+```      
+//Bottone registerGiocatore     
 _gbc.gridx = 0;    
 	    gbc.gridy = 1; // Riga successiva    
 	    gbc.gridwidth = 1; // Reset larghezza    
@@ -144,21 +145,29 @@ _gbc.gridx = 0;
 	    panel.add(registerGiocatoreButton, gbc);_    
 ```     
 
-```      
+```    
+//Bottone registerGestore        
 _gbc.gridx = 1; // Colonna successiva    
 	    gbc.gridy = 1;    
 	    JButton registerGestoreButton = createFlatButton("Register Gestore",     
 	        e -> cardLayout.show(cardPanel, "managerRegister"), largeButtonSize);    
 	    panel.add(registerGestoreButton, gbc);_
 ```         
-5.2: Passando alla riga successiva, è presente il bottone "_login_", che permette il login sia ai giocatori che ai gestori (riconosciuti in base alle loro credenziali collegate nel Database):    
+5.2: Passando alla riga successiva, è presente il bottone "_login_", che permette il login sia ai giocatori che ai gestori (riconosciuti in base alle loro credenziali collegate nel Database):     
+    
+```   
+//Bottone login     
 _gbc.gridx = 0;
 	    gbc.gridy = 2; // Riga successiva
 	    gbc.gridwidth = 2; // Occupa entrambe le colonne
 	    JButton loginButton = createFlatButton("Login", 
 	        e -> cardLayout.show(cardPanel, "login"), new Dimension(250, 80));
-	    panel.add(loginButton, gbc);_        
+	    panel.add(loginButton, gbc);_
+```             
+
 5.3: Infine, sull'ultima riga, è presente il bottone "_Quit_", che permette all'utente di uscire dall'applicazione:    
+```     
+//Bottone quit     
 _gbc.gridx = 0;    
 	    gbc.gridy = 3; // Riga successiva sotto il bottone "Login"    
 	    gbc.gridwidth = 2; // Centrare il bottone     
@@ -172,10 +181,11 @@ _gbc.gridx = 0;
 
 *  Metodo showPanel:    
 Questo metodo permette di mostrare un pannello dato il suo nome:    
- _try {    
+ ```     _try {    
 			cardLayout.show(cardPanel, name);    
 		} catch (Exception e) {    
-			e.printStackTrace();_    
+			e.printStackTrace();_
+```         
 
 ***
 
