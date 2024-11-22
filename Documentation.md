@@ -97,8 +97,10 @@ _panel.addMouseListener(new java.awt.event.MouseAdapter() {
 
 * Metodo createMainPanel:    
 1. Viene disegnata l'immagine nitida:    
+    
 _if (clearImage != null) {    
 	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);_    
+    
 2. Viene disegnata la scritta "MATCHPOINT" (con le stesse caratteristiche del metodo precedente).    
 3. Si procede al caricamento dell'immagine nitida sullo schermo:    
  _URL clearImageUrl = getClass().getResource(clearImagePath);     
