@@ -55,8 +55,7 @@ Si imposta quindi il timer di lampeggiamento della scritta a 800ms visibile e 20
 5. Viene caricata l'immagine sfocata e impostata come sfondo della finestra.                       
 6. Si aggiunge il _mouseListener_ per il click del mouse da parte dell'utente, l'azione associata al listener è:     
 ```             
-cardLayout.show(cardPanel, "main")_
-``` per mostrare la schermata principale dell'applicazione.                
+cardLayout.show(cardPanel, "main")```  per mostrare la schermata principale dell'applicazione.                
    
 ***
 
