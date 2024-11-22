@@ -105,17 +105,21 @@ _URL blurredImageUrl = getClass().getResource(blurredImagePath);
 			System.out.println("Errore nel caricamento dell'immagine : " + blurredImagePath);    
 		}_
 ```                    
-6. Si aggiunge il _mouseListener_ per l'input dell'utente:    
+6. Si aggiunge il _mouseListener_ per l'input dell'utente:     
+```          
  _panel.addMouseListener(new java.awt.event.MouseAdapter() {    
 			public void mouseClicked(java.awt.event.MouseEvent e) {    
-				cardLayout.show(cardPanel, "main")_            
+				cardLayout.show(cardPanel, "main")_
+```                  
    
 ***
 
 * Metodo createMainPanel:    
 1. Viene disegnata l'immagine nitida:    
-``` _if (clearImage != null) {    
-	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);_         
+```     
+ _if (clearImage != null) {    
+	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);_
+```               
 2. Viene disegnata la scritta "MATCHPOINT" (con le stesse caratteristiche del metodo precedente).    
 3. Si procede al caricamento dell'immagine nitida sullo schermo:    
   _URL clearImageUrl = getClass().getResource(clearImagePath);     
