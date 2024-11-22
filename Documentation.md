@@ -76,7 +76,8 @@ String matchPointText = "MATCHPOINT";
 ```       
 Abbiamo inserito anche delle espressioni per rendere l'ombra della scritta più visibile e per il colore e sfumatura della stessa.   
 4. Successivamente viene implementata la scritta "Clicca ovunque per continuare" (impostata in maiuscolo) che suggerisce all'utente di premere qualsiasi input sulla tastiera per procedere alla prossima schermata dell'applicazione. Il font è "Montserrat", il colore è nero (in grassetto):    
-``` _if (isVisible) {    
+```     
+ _if (isVisible) {    
 					g.setColor(Color.BLACK);    
 					g.setFont(new Font("Montserrat", Font.BOLD, 24));    
 					String text = "Clicca ovunque per continuare!".toUpperCase();    
@@ -84,21 +85,26 @@ Abbiamo inserito anche delle espressioni per rendere l'ombra della scritta più 
 					int xText = (getWidth() - metricsText.stringWidth(text)) / 2;    
 					int yText = (int) (getHeight() * 0.75);    
 					g.drawString(text, xText, yText);   
-				}_      
+				}_
+```           
 Si imposta il timer di lampeggiamento della scritta:    
-``` _blinkTimer = new Timer(blinkInterval, e -> {    
+```     
+_blinkTimer = new Timer(blinkInterval, e -> {    
 			isVisible = !isVisible;    
 			blinkInterval = isVisible ? 300 : 800;    
 			blinkTimer.setDelay(blinkInterval);    
 			repaint();   
-blinkTimer.start();_     
+blinkTimer.start();_
+```       
 5. Viene caricata l'immagine sfocata a schermo:    
- _URL blurredImageUrl = getClass().getResource(blurredImagePath);    
+```     
+_URL blurredImageUrl = getClass().getResource(blurredImagePath);    
 		if (blurredImageUrl != null) {    
 			this.backgroundImage = new ImageIcon(blurredImageUrl).getImage();    
 		} else {    
 			System.out.println("Errore nel caricamento dell'immagine : " + blurredImagePath);    
-		}_              
+		}_
+```                    
 6. Si aggiunge il _mouseListener_ per l'input dell'utente:    
  _panel.addMouseListener(new java.awt.event.MouseAdapter() {    
 			public void mouseClicked(java.awt.event.MouseEvent e) {    
