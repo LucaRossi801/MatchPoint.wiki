@@ -58,68 +58,26 @@ Si imposta quindi il timer di lampeggiamento della scritta a 800ms visibile e 20
    
 ***
 
-* Metodo createMainPanel: 
+* Metodo createMainPanel:  
 Metodo annidato paintComponent:   
 1.   Si crea un pannello a griglia di tipo `GridBagLayout` per la gestione ottimale degli spazi. 
-2.   Viene quindi disegnata l'immagine di sfondo (nitida) e visualizzata la scritta con il nome del programma (avente le medesime caratteristiche della precedente vista); 
+2.   Viene quindi disegnata l'immagine di sfondo (nitida) e visualizzata la scritta con il nome del programma (avente le medesime caratteristiche della precedente vista);    
              
-4. Impostazione gridBag ???    
-5. Si procede con l'implementazione dei diversi bottone con cui l'utente (giocatore o gestore) potrà interagire per svolgere determinate azioni. Viene inizialmente creato uno spazio vuoto, ottenuto grazie all'implementazione di un pannello invisibile (per distaccare il nome dell'applicazione dai pulsanti sottostanti).    
-5.1: Andando in ordine, sulla prima riga della griglia ????, compaiono due bottoni, uno a fianco all'altro: "_registerGiocatore_" e "_registerGestore_", che permettono la registrazione del Giocatore e del Gestore dei campi. Sono aggiunti a schermo rispettivamente con le seguenti istruzioni:     
-```      
-//Bottone registerGiocatore     
-_gbc.gridx = 0;    
-	    gbc.gridy = 1; // Riga successiva    
-	    gbc.gridwidth = 1; // Reset larghezza    
-	    gbc.anchor = GridBagConstraints.CENTER; // Allineamento centrale    
-	    Dimension largeButtonSize = new Dimension(250, 80);    
-	    JButton registerGiocatoreButton = createFlatButton("Register Giocatore",     
-	        e -> cardLayout.show(cardPanel, "playerRegister"), largeButtonSize);    
-	    panel.add(registerGiocatoreButton, gbc);_    
-```     
-
-```    
-//Bottone registerGestore        
-_gbc.gridx = 1; // Colonna successiva    
-	    gbc.gridy = 1;    
-	    JButton registerGestoreButton = createFlatButton("Register Gestore",     
-	        e -> cardLayout.show(cardPanel, "managerRegister"), largeButtonSize);    
-	    panel.add(registerGestoreButton, gbc);_
-```         
-5.2: Passando alla riga successiva, è presente il bottone "_login_", che permette il login sia ai giocatori che ai gestori (riconosciuti in base alle loro credenziali collegate nel Database):     
-    
-```   
-//Bottone login     
-_gbc.gridx = 0;
-	    gbc.gridy = 2; // Riga successiva
-	    gbc.gridwidth = 2; // Occupa entrambe le colonne
-	    JButton loginButton = createFlatButton("Login", 
-	        e -> cardLayout.show(cardPanel, "login"), new Dimension(250, 80));
-	    panel.add(loginButton, gbc);_
-```             
-
-5.3: Infine, sull'ultima riga, è presente il bottone "_Quit_", che permette all'utente di uscire dall'applicazione:    
-```     
-//Bottone quit     
-_gbc.gridx = 0;    
-	    gbc.gridy = 3; // Riga successiva sotto il bottone "Login"    
-	    gbc.gridwidth = 2; // Centrare il bottone     
-	    JButton quitButton = createFlatButton("Quit",     
-	        e -> System.exit(0), new Dimension(300, 40)); // Azione per chiudere l'applicazione     
-	    quitButton.setForeground(Color.GRAY); // Sfondo grigio    
-        quitButton.setBackground(Color.DARK_GRAY); // Sfondo al passaggio del mouse     
-	    panel.add(quitButton, gbc);_        
-```     
-
+3. All'interno del metodo principale viene caricata l'immagine di sfondo e viene impostato il GridBagLayout con alcuni vincoli di spazio e margini.
+4. Si procede con l'implementazione dei 5 bottoni che determinano le azioni da eseguire nel programma. Viene inizialmente creato uno spazio vuoto, ottenuto grazie all'implementazione di un pannello invisibile (per distaccare il nome dell'applicazione dai pulsanti sottostanti).    
+5.1: Andando in ordine, sulla prima riga del GridBagLayout, compaiono due bottoni, uno accanto all'altro: "_registerGiocatore_" e "_registerGestore_", che permettono la registrazione dei Giocatori e dei Gestori.
+5.2: Passando alla riga successiva, è presente il bottone di "_login_", che permette il login sia ai giocatori che ai gestori (riconosciuti in base alle loro credenziali collegate nel Database).
+5.3: Infine, nell'ultima riga, è presente il bottone "_Quit_", che permette all'utente di uscire dall'applicazione.  
+Tutti i pulsanti sono implementati similmente tranne che per l'azione da eseguire al click e in alcuni il colore e la dimensione; su tutti è implementato il cambio del colore al passaggio del cursore. I pulsanti vengono creati ed aggiunti con questa tipologia di codice:  `
+	    gbc.gridx = x; //numero colonna
+	    gbc.gridy = y;//numero riga
+	    JButton button= createFlatButton("Scritta button", //creazione button
+	        e -> cardLayout.show(cardPanel, "pannello desiderato"), largeButtonSize); //inserimento azione da eseguire
+	    panel.add(registerGestoreButton, gbc); //aggiunta al layout`
 ***
 
 *  Metodo showPanel:    
-Questo metodo permette di mostrare un pannello dato il suo nome:    
- ```     _try {    
-			cardLayout.show(cardPanel, name);    
-		} catch (Exception e) {    
-			e.printStackTrace();_
-```         
+Questo metodo statico permette di mostrare un pannello presente nel card layout dato il suo nome, è statico perchè può essere invocato da classi esterne a BackgroundPanel
 
 ***
 
