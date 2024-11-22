@@ -176,6 +176,7 @@ _gbc.gridx = 0;
 	    quitButton.setForeground(Color.GRAY); // Sfondo grigio    
         quitButton.setBackground(Color.DARK_GRAY); // Sfondo al passaggio del mouse     
 	    panel.add(quitButton, gbc);_        
+```     
 
 ***
 
