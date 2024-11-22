@@ -58,22 +58,11 @@ Si imposta quindi il timer di lampeggiamento della scritta a 800ms visibile e 20
    
 ***
 
-* Metodo createMainPanel:    
-1. Viene disegnata l'immagine nitida:    
-```     
- _if (clearImage != null) {    
-	                g.drawImage(clearImage, 0, 0, getWidth(), getHeight(), this);_
-```               
-2. Viene disegnata la scritta "MATCHPOINT" (con le stesse caratteristiche del metodo precedente).    
-3. Si procede al caricamento dell'immagine nitida sullo schermo:    
-  ```     
-_URL clearImageUrl = getClass().getResource(clearImagePath);     
-	    if (clearImageUrl != null) {    
-	        this.clearImage = new ImageIcon(clearImageUrl).getImage();     
-	    } else {     
-	        System.out.println("Errore nel caricamento dell'immagine : " + clearImagePath);    
-	    }_
-```                  
+* Metodo createMainPanel: 
+Metodo annidato paintComponent:   
+1.   Si crea un pannello a griglia di tipo `GridBagLayout` per la gestione ottimale degli spazi. 
+2.   Viene quindi disegnata l'immagine di sfondo (nitida) e visualizzata la scritta con il nome del programma (avente le medesime caratteristiche della precedente vista); 
+             
 4. Impostazione gridBag ???    
 5. Si procede con l'implementazione dei diversi bottone con cui l'utente (giocatore o gestore) potrà interagire per svolgere determinate azioni. Viene inizialmente creato uno spazio vuoto, ottenuto grazie all'implementazione di un pannello invisibile (per distaccare il nome dell'applicazione dai pulsanti sottostanti).    
 5.1: Andando in ordine, sulla prima riga della griglia ????, compaiono due bottoni, uno a fianco all'altro: "_registerGiocatore_" e "_registerGestore_", che permettono la registrazione del Giocatore e del Gestore dei campi. Sono aggiunti a schermo rispettivamente con le seguenti istruzioni:     
