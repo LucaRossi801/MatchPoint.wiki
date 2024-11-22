@@ -36,77 +36,27 @@ In questo capitolo vengono introdotti i requisiti del progetto suddivisi in cate
 ### 2.1 Requisiti funzionali   
 Spiegazione dei metodi utilizzati:
 Metodi per GUI:
-###  **BackgroundPanel** 
-*  Classe BackgroundPanel:    
+###  Classe**BackgroundPanel** 
+*  Costruttore di BackgroundPanel:    
 1. Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source _Look and Feel_ per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati in questo progetto sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
-2. Successivamente si imposta la scritta con il nome dell'applicazione visibile, con un intervallo di visibilità di 800 ms.   
-3. Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_. Si aggiungono i pannelli al "_Card Layout_" attraverso istruzioni del tipo:   
-```  _cardPanel.add(NomePannello, "Nome")_ ``` .    Viene impostata la "HomePage" come vista principale:    
-```  _cardLayout.show(cardPanel, "home"_ ``` .    
-4. Viene impostato il layout del pannello principale:    
+2. Per la gestione delle varie viste viene creato un "Card Layout", attraverso il quale si possono mostrare i pannelli desiderati al momento opportuno.  
+3. Vengono poi creati i pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_ ...... . Si aggiungono quindi i pannelli al "_Card Layout_" attraverso istruzioni del tipo:   
+```  _cardPanel.add(NomePannello, "Nome")_ ```.  La vista principale viene direttamente mostrata.    
+4. Viene impostato il layout della finestra:    
 ```  _setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER);_  ```      
-e la sua dimensione iniziale:     
-```  _setPreferredSize(new Dimension(800, 600));_ ```    
-
-
 ***
-
 *  Metodo createHomePanel:   
-1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione   
-```   
-g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);    
-```     
-2. Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero:    
-```     
-_Graphics2D g2d = (Graphics2D) g;    _
-_g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);_
-```      
-3. Si imposta il font "SansSerif", in grassetto, con dimensione pari a "100":    
-```     
-_Font modernFont = new Font("SansSerif", Font.BOLD, 100);     
-g2d.setFont(modernFont);    
-String matchPointText = "MATCHPOINT";     
-				FontMetrics metrics = g2d.getFontMetrics(modernFont);     
-				int x = (getWidth() - metrics.stringWidth(matchPointText)) / 2;     
-				int y = 150;_
-```       
-Abbiamo inserito anche delle espressioni per rendere l'ombra della scritta più visibile e per il colore e sfumatura della stessa.   
-4. Successivamente viene implementata la scritta "Clicca ovunque per continuare" (impostata in maiuscolo) che suggerisce all'utente di premere qualsiasi input sulla tastiera per procedere alla prossima schermata dell'applicazione. Il font è "Montserrat", il colore è nero (in grassetto):    
-```     
- _if (isVisible) {    
-					g.setColor(Color.BLACK);    
-					g.setFont(new Font("Montserrat", Font.BOLD, 24));    
-					String text = "Clicca ovunque per continuare!".toUpperCase();    
-					FontMetrics metricsText = g.getFontMetrics();    
-					int xText = (getWidth() - metricsText.stringWidth(text)) / 2;    
-					int yText = (int) (getHeight() * 0.75);    
-					g.drawString(text, xText, yText);   
-				}_
-```           
-Si imposta il timer di lampeggiamento della scritta:    
-```     
-_blinkTimer = new Timer(blinkInterval, e -> {    
-			isVisible = !isVisible;    
-			blinkInterval = isVisible ? 300 : 800;    
-			blinkTimer.setDelay(blinkInterval);    
-			repaint();   
-blinkTimer.start();_
-```       
-5. Viene caricata l'immagine sfocata a schermo:    
-```     
-_URL blurredImageUrl = getClass().getResource(blurredImagePath);    
-		if (blurredImageUrl != null) {    
-			this.backgroundImage = new ImageIcon(blurredImageUrl).getImage();    
-		} else {    
-			System.out.println("Errore nel caricamento dell'immagine : " + blurredImagePath);    
-		}_
-```                    
-6. Si aggiunge il _mouseListener_ per l'input dell'utente:     
-```          
- _panel.addMouseListener(new java.awt.event.MouseAdapter() {    
-			public void mouseClicked(java.awt.event.MouseEvent e) {    
-				cardLayout.show(cardPanel, "main")_
-```                  
+1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso il comando '''g.drawImage(...)'''.    
+2. Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero; alla scritta viene applicato il font SanSerif grassetto a dimensione 100, vengono poi definite le misure, il colore del font e la bordatura nera della scritta.  
+Sono state anche delle linee di codice per rendere l'ombra della scritta più visibile e per sfumare leggermente i colori.   
+4. Successivamente viene implementata la scritta lampeggiante "Clicca ovunque per continuare" (impostata in maiuscolo) che chiede all'utente di eseguire l'azione riportata per accedere all'applicazione. Il font è "Montserrat", il colore è nero in grassetto:    
+Si imposta quindi il timer di lampeggiamento della scritta a 800ms visibile e 200ms non visibile.
+
+5. Viene caricata l'immagine sfocata e impostata come sfondo della finestra.                       
+6. Si aggiunge il _mouseListener_ per il click del mouse da parte dell'utente, l'azione associata al listener è:     
+```             
+cardLayout.show(cardPanel, "main")_
+``` per mostrare la schermata principale dell'applicazione.                
    
 ***
 
