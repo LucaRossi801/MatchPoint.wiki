@@ -43,10 +43,11 @@ Funzione per GUI:
 3. Vengono poi creati diversi pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_. Si aggiungono i pannelli al "_Card Layout_" attraverso istruzioni del tipo:   
  _cardPanel.add(NomePannello, "Nome")_ .    Viene impostata la "HomePage" come vista principale (con l'istruzione _cardLayout.show(cardPanel, "home")_.   
 4. Viene impostato il layout del pannello principale: _setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER);_ e la sua dimensione iniziale: _setPreferredSize(new Dimension(800, 600));_    
-*  Metodo (Jpanel) createHomePanel:   
-1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione:    `
+
 ***
-`
+
+*  Metodo (Jpanel) createHomePanel:   
+1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione:    
  _if (backgroundImage != null) {    
 					g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);   
 				} else {    
@@ -90,7 +91,10 @@ _URL blurredImageUrl = getClass().getResource(blurredImagePath);
 6. Si aggiunge il _mouseListener_ per l'input dell'utente:    
 _panel.addMouseListener(new java.awt.event.MouseAdapter() {    
 			public void mouseClicked(java.awt.event.MouseEvent e) {    
-				cardLayout.show(cardPanel, "main")_       
+				cardLayout.show(cardPanel, "main")_    
+   
+***
+
 * Metodo createMainPanel:    
 1. Viene disegnata l'immagine nitida:    
 _if (clearImage != null) {    
@@ -136,12 +140,18 @@ _gbc.gridx = 0;
 	    quitButton.setForeground(Color.GRAY); // Sfondo grigio    
         quitButton.setBackground(Color.DARK_GRAY); // Sfondo al passaggio del mouse     
 	    panel.add(quitButton, gbc);_        
+
+***
+
 *  Metodo showPanel:    
 Questo metodo permette di mostrare un pannello dato il suo nome:    
  _try {    
 			cardLayout.show(cardPanel, name);    
 		} catch (Exception e) {    
 			e.printStackTrace();_    
+
+***
+
 *   Metodo createFlatButton:    
 Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compatibili con il tema "_FlatLaf_" (viene anche aggiunto il _listener _per i bottoni):    
 
