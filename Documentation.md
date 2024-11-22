@@ -53,7 +53,6 @@ e la sua dimensione iniziale:
 
 *  Metodo (Jpanel) createHomePanel:   
 1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso l'istruzione:    
-
 ``` _if (backgroundImage != null) {    
 					g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);   
 				} else {    
