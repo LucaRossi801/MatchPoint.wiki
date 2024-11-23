@@ -82,19 +82,9 @@ Questo metodo statico permette di mostrare un pannello presente nel card layout 
 ***
 
 *   Metodo createFlatButton:    
-Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compatibili con il tema "_FlatLaf_" (viene anche aggiunto il _listener_ per i bottoni):    
-```     
-  _JButton button = new JButton(text);     
-	    button.addActionListener(action);     
-button.setFont(new Font("Arial", Font.BOLD, 22)); // Font più grande per i pulsanti più grandi    
-	    button.putClientProperty("JButton.buttonType", "roundRect"); // Tipo di bottone arrotondato     
-	    button.setBackground(new Color(32, 178, 170)); // Colore sfondo     
-	    button.putClientProperty("JButton.hoverBackgroundColor", new Color(28, 144, 138)); // Colore al passaggio del mouse     
-	    button.setForeground(new Color(220, 250, 245)); // Colore del testo    
-	    button.setFocusPainted(false); // Rimuove il bordo al click     
-	    button.setPreferredSize(size); // Dimensione personalizzata    
-	    return button;_     
-```     
+Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compatibili con il tema "_FlatLaf_". è statico perchè può essere invocato da classi esterne e BackgroundPanel. 
+ Viene anche aggiunto il _listener_ per i bottoni.      
+     
 ###  **CreateGestorePanel**   
 
 ### 2.2 Requisiti GUI
