@@ -84,8 +84,10 @@ Questo metodo statico permette di mostrare un pannello presente nel card layout 
 *   Metodo createFlatButton:    
 Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compatibili con il tema "_FlatLaf_". è statico perchè può essere invocato da classi esterne e BackgroundPanel. 
  Viene anche aggiunto il _listener_ per i bottoni.      
+
+***
      
-###  **CreateGestorePanel**      
+###  Classe**CreateGestorePanel**      
 * Costruttore di CreateGestorePanel:     
 1. È un metodo pubblico che permette la creazione di un pannello per l'interazione da parte del gestore con l'appicazione.      
 2. Per prima cosa viene caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini.     
@@ -96,6 +98,18 @@ Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compa
 3.4: Infine, l'ultimo bottone presente è il "Back", che permette al gestore di tornare alla schermata precedente (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
+* Metodo caricaIcona:    
+1. Metodo privato che permette il ridimensionamento ad icona dell'immagine il cui percorso è stato passato come parametro.
+2. Ritorna la nuova immagine ridimensionata.    
+
+***
+
+*Metodo paintComponent:
+Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??
+
+***
+
+
 
 
 
