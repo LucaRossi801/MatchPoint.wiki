@@ -46,6 +46,7 @@ Metodi per GUI:
 ```  _setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER);_  ```      
 ***
 *  Metodo createHomePanel:   
+Metodo privato.     
 1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso il comando '''g.drawImage(...)'''.    
 2. Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero; alla scritta viene applicato il font SanSerif grassetto a dimensione 100, vengono poi definite le misure, il colore del font e la bordatura nera della scritta.  
 Sono state anche delle linee di codice per rendere l'ombra della scritta più visibile e per sfumare leggermente i colori.   
@@ -58,7 +59,8 @@ Si imposta quindi il timer di lampeggiamento della scritta a 800ms visibile e 20
    
 ***
 
-* Metodo createMainPanel:  
+* Metodo createMainPanel:     
+Metodo privato.    
 Metodo annidato paintComponent:   
 1.   Si crea un pannello a griglia di tipo `GridBagLayout` per la gestione ottimale degli spazi. 
 2.   Viene quindi disegnata l'immagine di sfondo (nitida) e visualizzata la scritta con il nome del programma (avente le medesime caratteristiche della precedente vista);    
@@ -77,11 +79,13 @@ Tutti i pulsanti sono implementati similmente tranne che per l'azione da eseguir
 ***
 
 *  Metodo showPanel:    
+Metodo statico protetto.    
 Questo metodo statico permette di mostrare un pannello presente nel card layout dato il suo nome, è statico perchè può essere invocato da classi esterne a BackgroundPanel
 
 ***
 
 *   Metodo createFlatButton:    
+Metodo statico pubblico.    
 Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compatibili con il tema "_FlatLaf_". è statico perchè può essere invocato da classi esterne e BackgroundPanel. 
  Viene anche aggiunto il _listener_ per i bottoni.      
 
@@ -99,6 +103,7 @@ Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compa
 
 ***
 * Metodo caricaIcona:    
+Metodo privato.     
 1. Metodo privato che permette il ridimensionamento ad icona dell'immagine il cui percorso è stato passato come parametro.
 2. Ritorna la nuova immagine ridimensionata.    
 
@@ -161,22 +166,51 @@ Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno 
 3. Viene inizializzato l'ID utente dalla sessione.
 4. Viene generato un nuovo pannello superiore (denominato "selezionePanel") con specifiche di colore e dimensione, contentente:    
 4.1: un'etichetta "Selezione Centro".
-4.2: Un JComboBox, ovvero un menù a tendina che permette al gestore di selezionare il centro sportivo già inserito che vorrebbe successivamente modificare.    
+4.2: Un JComboBox (CentriComboBox), ovvero un menù a tendina che permette al gestore di selezionare il centro sportivo già inserito che vorrebbe successivamente modificare.    
 5. Successivamente viene generato un pannello centrale, denominato "dettagliPanel". Si imposta il GridBagLayout e il colore dello sfondo.    
-5.1: Vengono implementate 3 etichette (che corrispondono a quelle presenti nel pannello di inserimento del centro sportivo), in ordine: "Nome", "Provincia", "Comune".    
+5.1: Vengono implementate 3 etichette (che corrispondono a quelle presenti nel pannello di inserimento del centro sportivo), in ordine: "_Nome_", "_Provincia_", "_Comune_".    
 5.2: Vengono aggiunti i rispettivi campi di testo da compilare per la modifica del centro.    
 6. Viene generato un pannello inferiore, denominato "buttonPanel". Si imposta il flowLayout ed il colore dello sfondo. Si compone di due bottoni (ed i corrispettivi Action listeners) sulla stessa riga del GridBagLayout:     
-6.1: "Salva Modifiche", per il salvataggio delle modifiche al centro.    
-6.2: "Modifica Campi", per l'accesso alla sezione di modifica dei campi.    
+6.1: "_Salva Modifiche_", per il salvataggio delle modifiche al centro.    
+6.2: "_Modifica Campi_", per l'accesso alla sezione di modifica dei campi.    
 7. Back??
 8. Richiama il metodo CaricaCentriGestiti
 
 ***
 
 * Metodo CaricaCentriGestiti:    
-Metodo privato.
-1. Controlla se l'utente è loggato     
-2. 
+Metodo privato.     
+1. Controlla se l'utente è loggato.     
+2.1: Se l'utente è loggato, ottiene i centri sportivi gestiti da quest'ultimo con l'istruzione (e richiama il metodo: aggiornaDettaglioCentro):    
+```  
+centriGestiti = dataBase.getCentriSportiviGestiti(utenteId);     
+```    
+2.2: Se il gestore non è loggato e/o se non ha ancora inserito centri sportivi, viene mostrato un corrispettivo messaggio di errore.     
+3. Viene svuotato il ComboBox per renderlo disponibile ai prossimi inserimenti.     ???
+
+***
+
+* Metodo AggiornaDettagliCentro:     
+Metodo privato.    
+Permette l'aggiornamento dei dati del centro sportivo selezionato dal gestore.    
+
+***
+
+
+* Metodo modificaCampi:    
+Metodo privato.  
+Consente l'effettiva modifica dei campi del centro sportivo, interagendo con la classe ModificaCampiDialog. Per confermare le modifiche effettuate, il gestore dovrà interagire con il pulsante "_Salva Modifiche_".    
+
+***
+
+* Metodo SalvaModifiche:     
+Metodo privato.    
+Permette il salvataggio delle modifiche effettuate su un determinato centro sportivo precedentemente selezionato, modificando di conseguenza anche i dati all'interno del Database.     
+Se le modifiche saranno effettuate con successo, comparirà un messaggio di conferma: "_Modifiche salvate con successo!_".    
+Al contrario, verrà visualizzato a schermo: "_Errore nel salvataggio delle modifiche_".      
+
+
+
 
 
 
@@ -189,11 +223,6 @@ Metodo privato.
    
 
     
-
-
-In particolare viene creato un JScrollpane che permette lo scorrimento dei contenuti del pannello se questi non risultano visibili (e altre specifiche dello scoll pane e della barra di scorrimento).    
-
-
 
 
 
