@@ -85,7 +85,19 @@ Questo metodo statico permette di mostrare un pannello presente nel card layout 
 Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compatibili con il tema "_FlatLaf_". è statico perchè può essere invocato da classi esterne e BackgroundPanel. 
  Viene anche aggiunto il _listener_ per i bottoni.      
      
-###  **CreateGestorePanel**   
+###  **CreateGestorePanel**      
+* Costruttore di CreateGestorePanel:     
+1. È un metodo pubblico che permette la creazione di un pannello per l'interazione da parte del gestore con l'appicazione.      
+2. Per prima cosa viene caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini.     
+3. Successivamente vengono implementati i 4 pulsanti che determinano le azioni possibili da svolgere nel programma.        
+3.1: Andando in ordine, sulla prima riga del GridBagLayout, compare il bottone "Inserisci Centro", che permette al gestore di inserire un nuovo centro sportivo sull'applicazione (viene inoltre aggiunta l'icona del pulsante con diverse specifiche).     
+3.2: Passando alla riga successiva, è presente il bottone "Modifica Centro", che permette la modifica e/o la cancellazione di un determinato centro sportivo già inserito nell'applicazione (viene aggiunta l'icona del pulsante con diverse specifiche).     
+3.3: Procedendo è presente il bottone "Vedi Prenotazioni", che permette al gestore di monitorare le prenotazioni ai centri sportivi che ha precedentemente inserito (viene aggiunta l'icona del pulsante con diverse specifiche).       
+3.4: Infine, l'ultimo bottone presente è il "Back", che permette al gestore di tornare alla schermata precedente (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
+
+***
+
+
 
 ### 2.2 Requisiti GUI
 Spiegazione interfaccia grafica e diagramma macchina stati GUI   
