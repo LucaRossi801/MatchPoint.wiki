@@ -133,9 +133,11 @@ Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno 
 3.1: A sinistra sono presenti 3 etichette che indicano l'input che il gestore dovrà inserire, dall'alto verso il basso: "_NomeCentro_", "_Provincia_", "_Comune_".      
 3.2: Sulla destra vengono invece creati i rispettivi campi di testo (JTextField) che verranno riempiti dalle informazioni inserite dal gestore.     
 4. Per salvare le informazioni inserite, e di conseguenza il centro sportivo nel suo insieme, il gestore dovrà premere il pulsante "_Inserisci Centro_", situato alla penultima riga del GridBagLayout. All'interazione con quest'ultimo, verranno recuperati i dati inseriti dal gestore e verranno inseriti nel Database. Inoltre è presente un controllo che verifica che tutti i campi siano stati compilati:       
-```if (nomeCentro.isEmpty() || provincia.isEmpty() || comune.isEmpty()) {
+```      
+if (nomeCentro.isEmpty() || provincia.isEmpty() || comune.isEmpty()) {
                     JOptionPane.showMessageDialog(this, "Compila tutti i campi!", "Errore", JOptionPane.ERROR_MESSAGE);
-                    return;```    
+                    return;
+```     
 5. Nel caso in cui il gestore voglia inserire uno o più un campi sportivi, è presente il bottone "_Inserisci Campo_". Una volta interagito con quest'ultimo, comparirà a schermo una finestra (riepilogoPanel) dove:     
 5.1: Sulla sinistra sono presenti 5 etichette, dall'alto verso il basso: "_Tipologia Campo_", "_CostoOraNotturna_", "_CostoOraDiurna_", "_Lunghezza_", "_Larghezza_".           
 5.2: Sulla destra i rispettivi campi di testo nei quali il gestore dovrà digitare le informazioni del campo sportivo che vorrà aggiungere al Database, tranne nel caso di "_Tipologia Campo_". Questo campo è infatti implementato come un menù a tendina dove il gestore può selezionare tra diverse opzioni, quali: "_calcioA5_", "_calcioA7_", "_calcioA9_", "_calcioA11_", "_basket_", "_tennis_", "_padel_", "_volley_", "_golf_" e "_badminton_".     
