@@ -120,7 +120,27 @@ Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno 
 
 ***
 
-     
+*Metodo paintComponent:     
+Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??     
+
+***
+
+### Classe**InserisciCentroPanel**:    
+* Costruttore InserisciCentroPanel:    
+1. Garantisce l'implementazione di un pannello per l'inserimento dei dati relativi ad un centro sportivo da parte del gestore. 
+2. Viene inizialmente caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini. Viene poi caricato il titolo ("Inserisci Centro").    
+3. Successivamente si genera una mappa che divide il pannello in due colonne:    
+3.1: A sinistra sono presenti 3 etichette che indicano l'input che il gestore dovrà inserire, ad esempio: "NomeCentro", "Provincia", "Comune".      
+3.2: Sulla destra vengono invece creati i campi di testo (JTextField) che verranno riempiti dalle informazioni inserite dal gestore.     
+4. Per salvare le informazioni inserite, e di conseguenza il centro sportivo nel suo insieme, il gestore dovrà premere il pulsante "Inserisci Centro", situato alla penultima riga del GridBagLayout. All'interazione con quest'ultimo, verranno recuperati i dati inseriti dal gestore e verranno inseriti nel Database. Inoltre è presente un controllo che verifica che tutti i campi siano stati compilati.     
+
+
+In particolare viene creato un JScrollpane che permette lo scorrimento dei contenuti del pannello se questi non risultano visibili (e altre specifiche dello scoll pane e della barra di scorrimento).    
+
+
+
+
+
 
 
 
