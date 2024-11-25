@@ -89,7 +89,7 @@ Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compa
      
 ###  Classe**CreateGestorePanel**      
 * Costruttore di CreateGestorePanel:     
-1. È un metodo pubblico che permette la creazione di un pannello per l'interazione da parte del gestore con l'appicazione.      
+1. Permette la creazione di un pannello per l'interazione da parte del gestore con l'appicazione.      
 2. Per prima cosa viene caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini.     
 3. Successivamente vengono implementati i 4 pulsanti che determinano le azioni possibili da svolgere nel programma.        
 3.1: Andando in ordine, sulla prima riga del GridBagLayout, compare il bottone "_Inserisci Centro_", che permette al gestore di inserire un nuovo centro sportivo sull'applicazione (viene inoltre aggiunta l'icona del pulsante con diverse specifiche).     
@@ -109,6 +109,10 @@ Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno 
 
 ***
 
+###  Classe**CreateGiocatorePanel**
+* Costruttore CreateGiocatorePanel:    
+ Permette la creazione di un pannello per l'interazione del giocatore
+Viene caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini.
 
 
 
