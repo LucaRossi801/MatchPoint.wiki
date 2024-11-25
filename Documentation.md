@@ -95,7 +95,7 @@ Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compa
 3.1: Andando in ordine, sulla prima riga del GridBagLayout, compare il bottone "_Inserisci Centro_", che permette al gestore di inserire un nuovo centro sportivo sull'applicazione (viene inoltre aggiunta l'icona del pulsante con diverse specifiche).     
 3.2: Passando alla riga successiva, è presente il bottone "_Modifica Centro_", che permette la modifica e/o la cancellazione di un determinato centro sportivo già inserito nell'applicazione (viene aggiunta l'icona del pulsante con diverse specifiche).     
 3.3: Procedendo alla prossima riga è presente il bottone "_Vedi Prenotazioni_", che permette al gestore di monitorare le prenotazioni ai centri sportivi che ha precedentemente inserito (viene aggiunta l'icona del pulsante con diverse specifiche).       
-3.4: Infine, l'ultimo bottone presente è il "_Back_", che permette al gestore di tornare alla schermata precedente (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
+3.4: Infine, l'ultimo bottone presente è il "_Back_", che permette al gestore di tornare alla schermata precedente di login (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
 * Metodo caricaIcona:    
@@ -111,8 +111,16 @@ Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno 
 
 ###  Classe**CreateGiocatorePanel**
 * Costruttore CreateGiocatorePanel:    
- Permette la creazione di un pannello per l'interazione del giocatore
-Viene caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini.
+1. Permette la creazione di un pannello per l'interazione del giocatore con l'applicazione.     
+2. Viene inizialmente caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini.     
+3. Successivamente vengono implementati 3 pulsanti, andando in ordine:     
+3.1: Sulla prima riga del GridBagLayout è presente il pulsante "_Prenota_" che permette al giocatore di prenotare uno o più campi tra quelli disponibili (viene inoltre aggiunta l'icona del pulsante con diverse specifiche).     
+3.2: Successivamente si trova il pulsante "_Vedi Prenotazioni_", che consente al giocatore di controllare e monitorare la sue prenotazioni ai campi sportivi.     
+3.3: Infine, sull'ultima riga si trova il pulsante "_Back_" che permette al giocatore di tornare alla schermata di login (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
+
+***
+
+     
 
 
 
