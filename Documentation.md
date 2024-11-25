@@ -36,7 +36,7 @@ In questo capitolo vengono introdotti i requisiti del progetto suddivisi in cate
 ### 2.1 Requisiti funzionali   
 Spiegazione dei metodi utilizzati:
 Metodi per GUI:
-###  Classe**BackgroundPanel** 
+###  Classe **BackgroundPanel** 
 *  Costruttore di BackgroundPanel:    
 1. Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source _Look and Feel_ per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati in questo progetto sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
 2. Per la gestione delle varie viste viene creato un "Card Layout", attraverso il quale si possono mostrare i pannelli desiderati al momento opportuno.  
@@ -54,7 +54,7 @@ Si imposta quindi il timer di lampeggiamento della scritta a 800ms visibile e 20
 
 5. Viene caricata l'immagine sfocata e impostata come sfondo della finestra.                       
 6. Si aggiunge il _mouseListener_ per il click del mouse da parte dell'utente, l'azione associata al listener è:     
-`cardLayout.show(cardPanel, "main")`  per mostrare la schermata principale dell'applicazione.                
+```cardLayout.show(cardPanel, "main")```  per mostrare la schermata principale dell'applicazione.                
    
 ***
 
@@ -87,7 +87,7 @@ Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compa
 
 ***
      
-###  Classe**CreateGestorePanel**      
+###  Classe **CreateGestorePanel**      
 * Costruttore di CreateGestorePanel:     
 1. Permette la creazione di un pannello per l'interazione da parte del gestore con l'appicazione.      
 2. Per prima cosa viene caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini.     
@@ -109,7 +109,7 @@ Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno 
 
 ***
 
-###  Classe**CreateGiocatorePanel**
+###  Classe **CreateGiocatorePanel**
 * Costruttore CreateGiocatorePanel:    
 1. Permette la creazione di un pannello per l'interazione del giocatore con l'applicazione.     
 2. Viene inizialmente caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini.     
@@ -125,14 +125,42 @@ Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno 
 
 ***
 
-### Classe**InserisciCentroPanel**:    
+### Classe **InserisciCentroPanel**:    
 * Costruttore InserisciCentroPanel:    
 1. Garantisce l'implementazione di un pannello per l'inserimento dei dati relativi ad un centro sportivo da parte del gestore. 
-2. Viene inizialmente caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini. Viene poi caricato il titolo ("Inserisci Centro").    
-3. Successivamente si genera una mappa che divide il pannello in due colonne:    
-3.1: A sinistra sono presenti 3 etichette che indicano l'input che il gestore dovrà inserire, ad esempio: "NomeCentro", "Provincia", "Comune".      
-3.2: Sulla destra vengono invece creati i campi di testo (JTextField) che verranno riempiti dalle informazioni inserite dal gestore.     
-4. Per salvare le informazioni inserite, e di conseguenza il centro sportivo nel suo insieme, il gestore dovrà premere il pulsante "Inserisci Centro", situato alla penultima riga del GridBagLayout. All'interazione con quest'ultimo, verranno recuperati i dati inseriti dal gestore e verranno inseriti nel Database. Inoltre è presente un controllo che verifica che tutti i campi siano stati compilati.     
+2. Viene inizialmente caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini. Viene poi caricato il titolo ("_Inserisci Centro_").    
+3. Successivamente il pannello si divide in due colonne:    
+3.1: A sinistra sono presenti 3 etichette che indicano l'input che il gestore dovrà inserire, dall'alto verso il basso: "_NomeCentro_", "_Provincia_", "_Comune_".      
+3.2: Sulla destra vengono invece creati i rispettivi campi di testo (JTextField) che verranno riempiti dalle informazioni inserite dal gestore.     
+4. Per salvare le informazioni inserite, e di conseguenza il centro sportivo nel suo insieme, il gestore dovrà premere il pulsante "_Inserisci Centro_", situato alla penultima riga del GridBagLayout. All'interazione con quest'ultimo, verranno recuperati i dati inseriti dal gestore e verranno inseriti nel Database. Inoltre è presente un controllo che verifica che tutti i campi siano stati compilati:       
+```if (nomeCentro.isEmpty() || provincia.isEmpty() || comune.isEmpty()) {
+                    JOptionPane.showMessageDialog(this, "Compila tutti i campi!", "Errore", JOptionPane.ERROR_MESSAGE);
+                    return;```    
+5. Nel caso in cui il gestore voglia inserire uno o più un campi sportivi, è presente il bottone "_Inserisci Campo_". Una volta interagito con quest'ultimo, comparirà a schermo una finestra (riepilogoPanel) dove:     
+5.1: Sulla sinistra sono presenti 5 etichette, dall'alto verso il basso: "_Tipologia Campo_", "_CostoOraNotturna_", "_CostoOraDiurna_", "_Lunghezza_", "_Larghezza_".           
+5.2: Sulla destra i rispettivi campi di testo nei quali il gestore dovrà digitare le informazioni del campo sportivo che vorrà aggiungere al Database, tranne nel caso di "_Tipologia Campo_". Questo campo è infatti implementato come un menù a tendina dove il gestore può selezionare tra diverse opzioni, quali: "_calcioA5_", "_calcioA7_", "_calcioA9_", "_calcioA11_", "_basket_", "_tennis_", "_padel_", "_volley_", "_golf_" e "_badminton_".     
+5.3: Al dì sotto è inoltre presente un tasto d'opzione (sì/no) con cui il gestore può interagire per confermare se il campo sia "_Coperto_" o meno.     
+5.4: Infine il gestore può salvare il campo interagendo con il pulsante "_Salva_", situato all'ultima riga.      
+5.5: Nel caso in cui il gestore voglia uscire dalla finestra, è possibile premere il pulsante di uscita "_X_" situato nell'angolo in alto a destra.    
+6. I campi salvati verranno visualizzati all'interno di un'area sottostante al pulsante "_Aggiungi Campo_" (JTextArea). Per permettere la loro corretta visualizzazione (soprattutto se sono più di uno), viene implementato un Jscrollpane che permette lo scorrimento dei suoi contenuti tramite una barra di scorrimento e la loro eliminazione (specifiche varie dello scroll pane e della barra di scorrimento sono poi definite).     
+7. Infine, all'ultima riga del pannello intitolato "_Inserisci Centro_", è presente il bottone "_Back_" che consente al gestore di tornare alla schermata precedente (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
+
+***
+
+* Metodo paintComponent:     
+Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??     
+
+***
+
+
+     
+ 
+
+
+ 
+   
+
+    
 
 
 In particolare viene creato un JScrollpane che permette lo scorrimento dei contenuti del pannello se questi non risultano visibili (e altre specifiche dello scoll pane e della barra di scorrimento).    
