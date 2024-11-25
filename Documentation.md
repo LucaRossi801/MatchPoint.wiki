@@ -127,7 +127,7 @@ Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno 
 
 ### Classe **InserisciCentroPanel**:    
 * Costruttore InserisciCentroPanel:    
-1. Garantisce l'implementazione di un pannello per l'inserimento dei dati relativi ad un centro sportivo da parte del gestore. 
+1. Garantisce l'implementazione di un pannello per l'inserimento dei dati relativi ad un centro sportivo e/o di un campo sportivo da parte del gestore. 
 2. Viene inizialmente caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini. Viene poi caricato il titolo ("_Inserisci Centro_").    
 3. Successivamente il pannello si divide in due colonne:    
 3.1: A sinistra sono presenti 3 etichette che indicano l'input che il gestore dovrà inserire, dall'alto verso il basso: "_NomeCentro_", "_Provincia_", "_Comune_".      
@@ -138,13 +138,13 @@ if (nomeCentro.isEmpty() || provincia.isEmpty() || comune.isEmpty()) {
                     JOptionPane.showMessageDialog(this, "Compila tutti i campi!", "Errore", JOptionPane.ERROR_MESSAGE);
                     return;
 ```     
-5. Nel caso in cui il gestore voglia inserire uno o più un campi sportivi, è presente il bottone "_Inserisci Campo_". Una volta interagito con quest'ultimo, comparirà a schermo una finestra (riepilogoPanel) dove:     
+5. Nel caso in cui il gestore voglia inserire uno o più un campi sportivi, è presente il bottone "_Inserisci Campo_". Una volta interagito con quest'ultimo, comparirà a schermo una finestra dove:     
 5.1: Sulla sinistra sono presenti 5 etichette, dall'alto verso il basso: "_Tipologia Campo_", "_CostoOraNotturna_", "_CostoOraDiurna_", "_Lunghezza_", "_Larghezza_".           
 5.2: Sulla destra i rispettivi campi di testo nei quali il gestore dovrà digitare le informazioni del campo sportivo che vorrà aggiungere al Database, tranne nel caso di "_Tipologia Campo_". Questo campo è infatti implementato come un menù a tendina dove il gestore può selezionare tra diverse opzioni, quali: "_calcioA5_", "_calcioA7_", "_calcioA9_", "_calcioA11_", "_basket_", "_tennis_", "_padel_", "_volley_", "_golf_" e "_badminton_".     
 5.3: Al dì sotto è inoltre presente un tasto d'opzione (sì/no) con cui il gestore può interagire per confermare se il campo sia "_Coperto_" o meno.     
 5.4: Infine il gestore può salvare il campo interagendo con il pulsante "_Salva_", situato all'ultima riga.      
 5.5: Nel caso in cui il gestore voglia uscire dalla finestra, è possibile premere il pulsante di uscita "_X_" situato nell'angolo in alto a destra.    
-6. I campi salvati verranno visualizzati all'interno di un'area sottostante al pulsante "_Aggiungi Campo_" (JTextArea). Per permettere la loro corretta visualizzazione (soprattutto se sono più di uno), viene implementato un Jscrollpane che permette lo scorrimento dei suoi contenuti tramite una barra di scorrimento e la loro eliminazione (specifiche varie dello scroll pane e della barra di scorrimento sono poi definite).     
+6. I campi salvati verranno visualizzati all'interno di un'area sottostante al pulsante "_Aggiungi Campo_" (Jscrollpane con all'interno un pannello chiamato "riepilogoPanel". Questo permettere la corretta visualizzazione dei campi (soprattutto se sono più di uno). Contemporaneamente il Jscrollpane permette lo scorrimento dei suoi contenuti tramite una barra di scorrimento e la loro eliminazione (specifiche varie dello scroll pane e della barra di scorrimento sono poi definite).     
 7. Infine, all'ultima riga del pannello intitolato "_Inserisci Centro_", è presente il bottone "_Back_" che consente al gestore di tornare alla schermata precedente (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
@@ -153,6 +153,32 @@ if (nomeCentro.isEmpty() || provincia.isEmpty() || comune.isEmpty()) {
 Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??     
 
 ***
+
+### Classe **ModificaCentroPanel**:     
+* Costruttore ModificaCentroPanel:     
+1. Permette la modifica dei dati corrispondenti ad un determinato centro sportivo da parte del gestore.    
+2. Viene inizialmente impostato il colore dello sfondo (tedente al verde acqua) ed il layout (flowLayout).     
+3. Viene inizializzato l'ID utente dalla sessione.
+4. Viene generato un nuovo pannello superiore (denominato "selezionePanel") con specifiche di colore e dimensione, contentente:    
+4.1: un'etichetta "Selezione Centro".
+4.2: Un JComboBox, ovvero un menù a tendina che permette al gestore di selezionare il centro sportivo già inserito che vorrebbe successivamente modificare.    
+5. Successivamente viene generato un pannello centrale, denominato "dettagliPanel". Si imposta il GridBagLayout e il colore dello sfondo.    
+5.1: Vengono implementate 3 etichette (che corrispondono a quelle presenti nel pannello di inserimento del centro sportivo), in ordine: "Nome", "Provincia", "Comune".    
+5.2: Vengono aggiunti i rispettivi campi di testo da compilare per la modifica del centro.    
+6. Viene generato un pannello inferiore, denominato "buttonPanel". Si imposta il flowLayout ed il colore dello sfondo. Si compone di due bottoni (ed i corrispettivi Action listeners) sulla stessa riga del GridBagLayout:     
+6.1: "Salva Modifiche", per il salvataggio delle modifiche al centro.    
+6.2: "Modifica Campi", per l'accesso alla sezione di modifica dei campi.    
+7. Back??
+8. Richiama il metodo CaricaCentriGestiti
+
+***
+
+* Metodo CaricaCentriGestiti:    
+Metodo privato.
+1. Controlla se l'utente è loggato     
+2. 
+
+
 
 
      
