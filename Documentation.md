@@ -164,9 +164,9 @@ Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno 
 1. Permette la modifica dei dati corrispondenti ad un determinato centro sportivo da parte del gestore.    
 2. Viene inizialmente impostato il colore dello sfondo (tedente al verde acqua) ed il layout (flowLayout).     
 3. Viene inizializzato l'ID utente dalla sessione.
-4. Viene generato un nuovo pannello superiore (denominato "selezionePanel") con specifiche di colore e dimensione, contentente:    
-4.1: un'etichetta "Selezione Centro".
-4.2: Un JComboBox (CentriComboBox), ovvero un menù a tendina che permette al gestore di selezionare il centro sportivo già inserito che vorrebbe successivamente modificare.    
+4. Viene generato un nuovo pannello superiore (denominato "selezionePanel") con specifiche di colore e dimensione, contentente:      
+4.1: un'etichetta "Selezione Centro".     
+4.2: Un JComboBox (CentriComboBox), ovvero un menù a tendina che permette al gestore di selezionare il centro sportivo già inserito che vorrebbe successivamente modificare.      
 5. Successivamente viene generato un pannello centrale, denominato "dettagliPanel". Si imposta il GridBagLayout e il colore dello sfondo.    
 5.1: Vengono implementate 3 etichette (che corrispondono a quelle presenti nel pannello di inserimento del centro sportivo), in ordine: "_Nome_", "_Provincia_", "_Comune_".    
 5.2: Vengono aggiunti i rispettivi campi di testo da compilare per la modifica del centro.    
