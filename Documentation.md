@@ -98,7 +98,7 @@ Nel caso del gestore:
 1. Viene impostato lo sfondo e il GridBagLayout. Viene aggiunto il titolo "Registrazione Gestore" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).        
 2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):      
 2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "Nome", "Cognome", "DataNascita", "Email", "Username", "Password", "Certificazione", "Competenze".     
-2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "Password" è un JPasswordField, mentre "DataNascita" è visualizzato come un calendario, realizzato con le seguenti istruzioni:     
+2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "Password" è un JPasswordField, mentre "DataNascita" è visualizzato come un calendario (preceduto da: "Seleziona da calendario"), realizzato con le seguenti istruzioni:     
 ```      
 UtilDateModel model = new UtilDateModel();
 	            Properties properties = new Properties();
@@ -120,7 +120,7 @@ Se invece l'utente a volersi registrare è un giocatore:
 1. Viene impostato lo sfondo e il GridBagLayout. Viene aggiunto il titolo "Registrazione Giocatore" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).             
 2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):     
 2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "Nome", "Cognome", "DataNascita", "Email", "Username", "Password", "NomeSquadra".    
-2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "Password" è un JPasswordField, mentre "DataNascita" è visualizzato come un calendario (stesse istruzioni utilizzate per il gestore).    
+2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "Password" è un JPasswordField, mentre "DataNascita" è visualizzato come un calendario (preceduto da: "Seleziona da calendario", stesse istruzioni utilizzate per il gestore).    
 3. Successivamente, alla penultima riga del GridBagLayout è presente il pulsante "Register" (creato tramite metodo createFlatButton, con specifiche di colore, dimensione, font), che permette la lettura ed il salvataggio dei dati inseriti dall'utente all'interno del Database, consentendogli così di accedere alle funzionalità dell'applicazione. Per gli accessi futuri all'utente sarà chiaramente necessario effettuare solo il login. Inoltre:      
 3.1: Vengono controllati i campi di input affinche non ce ne siano di vuoti (o erroneamente compilati). In caso di errore viene visualizzato il messaggio: "Tutti i campi devono essere compilati!" (restituisce false).          
 3.2: Viene controllato se lo "Username" appena inserito sia già presente nel Database, in caso affermativo viene visualizzato il messaggio: "Lo username 'Username' è già in uso!" (restituisce false). Di seguito le relative istruzioni:     
@@ -142,9 +142,22 @@ String sql = "SELECT Password FROM Gestore WHERE Username ='" + username +
 	                }
 ```       
 4. Se la registrazion è andata a buon fine, comparirà a schermo il messaggio: "Registrazione completata per il Gestore!" oppure "Registrazione completata per il Giocatore!" (restituisce true). Altrimenti verrà visualizzato: "Errore durante la registrazione" (restituisce false).     
+5. Infine, all'ultima riga è presente il bottone "_Back_", che permette all'utente di tornare alla schermata principale dell'applicazione (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
 
+* Metodo createBackButton:     
+Metodo protetto statico.        
+1. Permette la creazione del bottone "_Back_" grazie a: createFlatButton. Vengono impostate specifiche di colore, dimensione, interazioni con il mouse.    
+2. Una volta che l'utente ci interagisce, svuota i campi del login e apre la schermata principale dell'applicazione.    
+
+***
+
+* Metodo DateLabelFormatter:    
+Metodo pubblico statico che estende JFormattedTextField.AbstractFormatter.     
+1. Permette la formattazione dell'oggeto "DataNascita", dal formato: yyyy-mm-dd (year-month-day) generato come stringa e poi convertito come oggetto Date, al formato: dd-mm-yyyy (day-month-year).     
+
+***
 
 ### Classe **Login**    
 * Metodo createLoginPanel:    
