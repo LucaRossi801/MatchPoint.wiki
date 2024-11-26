@@ -60,8 +60,7 @@ Si imposta quindi il timer di lampeggiamento della scritta a 800ms visibile e 20
 ***
 
 * Metodo createMainPanel:     
-Metodo privato.    
-Metodo annidato paintComponent:   
+Metodo privato e annidato con metodo paintComponent:   
 1.   Si crea un pannello a griglia di tipo `GridBagLayout` per la gestione ottimale degli spazi. 
 2.   Viene quindi disegnata l'immagine di sfondo (nitida) e visualizzata la scritta con il nome del programma (avente le medesime caratteristiche della precedente vista);    
              
@@ -90,7 +89,41 @@ Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compa
  Viene anche aggiunto il _listener_ per i bottoni.      
 
 ***
- 
+
+### Classe **Register**     
+* Metodo createRegisterPanel:     
+Metodo protetto statico annidato a metodo paintComponent.    
+Permette di generare un pannello per la registrazione dell'utente, con delle differenze se quest'ultimo ha il ruolo di "Gestore" o "Giocatore".   
+Nel caso del gestore:             
+1. Viene impostato lo sfondo e il GridBagLayout. Viene aggiunto il titolo "Registrazione Gestore" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).        
+2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):      
+2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "Nome", "Cognome", "DataNascita", "Email", "Username", "Password", "Certificazione", "Competenze".     
+2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "Password" è un JPasswordField, mentre "DataNascita" è visualizzato come un calendario, realizzato con le seguenti istruzioni:     
+```      
+UtilDateModel model = new UtilDateModel();
+	            Properties properties = new Properties();
+	            properties.put("text.today", "Giorno");
+	            properties.put("text.month", "Mese");
+	            properties.put("text.year", "Anno");
+	            // Crea il pannello del selettore di data
+	            JDatePanelImpl datePanel = new JDatePanelImpl(model, properties);
+	            // Crea il date picker con il formatter personalizzato
+	            JDatePickerImpl datePicker = new JDatePickerImpl(datePanel, new DateLabelFormatter());
+	            datePicker.getJFormattedTextField().setFont(new Font("Arial", Font.PLAIN, 18));
+
+	            inputField = datePicker;
+	        } else {
+	            inputField = new JTextField(20);
+	        }      
+```      
+Se invece l'utente a volersi registrare è un giocatore:     
+1. Viene impostato lo sfondo e il GridBagLayout. Viene aggiunto il titolo "Registrazione Giocatore" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).             
+2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):     
+2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "Nome", "Cognome", "DataNascita", "Email", "Username", "Password", "NomeSquadra".    
+2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "Password" è un JPasswordField, mentre "DataNascita" è visualizzato come un calendario (stesse istruzioni utilizzate per il gestore).    
+3. Successivamente, alla penultima riga del GridBagLayout è presente il pulsante "Register", che permette il salvataggio dei dati inseriti dall'utente all'interno del Database, consentendogli così di accedere alle funzionalità dell'applicazione. Per gli accessi futuri all'utente sarà chiaramente necessario effettuare solo il login.     
+
+
 ### Classe **Login**    
 * Metodo createLoginPanel:    
 Metodo protetto statico annidato con il metodo paintComponent.          
