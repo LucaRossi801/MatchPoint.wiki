@@ -90,6 +90,37 @@ Metodo statico pubblico.
 
 ***
 
+### Classe **HomePage**      
+* Metodo main:    
+Metodo pubblico statico annodato con metodo run.    
+Permette l'avvio dell'interfaccia utente.     
+
+***
+
+* Costruttore HomePage:    
+Richiama metodo initialize.     
+
+***
+
+* Metodo initialize:    
+Metodo pubblico.    
+1. Verifica e carica l'icona dell'applicazione.    
+2. Genera il BackgroundPanel.    
+
+***
+
+* Metodo createLoginPanel:    
+Metodo privato.    
+1. Permette la creazione del pannello di login.    
+
+***
+
+* Metodo createRegisterPanel:    
+Metodo privato.     
+1. Permette la creazione del pannello di registrazione. ????    
+
+***    
+
 ### Classe **Register**     
 * Metodo createRegisterPanel:     
 Metodo protetto statico annidato a metodo paintComponent.    
