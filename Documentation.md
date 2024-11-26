@@ -90,7 +90,97 @@ Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compa
  Viene anche aggiunto il _listener_ per i bottoni.      
 
 ***
-     
+ 
+### Classe **Login**    
+* Metodo createLoginPanel:    
+Metodo protetto statico annidato con il metodo paintComponent.          
+Questa metodo permette la generazione di un pannello di login per l'utente, dove quest'ultimo dovrà inserire username e password per accedere alle altre sezioni personali dell'applicazione.       
+1. Viene impostato il GridBagLayout ed il titolo "_Login_" (con specifiche di font, dimensione e colore). Procedendo in ordine:      
+2.1: Compaiono a schermo due etichette, dall'alto verso il basso: "_Username_", "_Password_".     
+2.2: Vengono implementati i corrispettivi campi di testo da riempire con le informazioni dell'utente (JTextFiled per "_Username_" e JPasswordField per "_Password_").     
+3. Alla penultima riga del GridBagLayout compare il pulsante "_Login_" che permette il login all'interno dell'applicazione. Una volta che l'utente interagisce con il bottone, vengono controllati i campi affinchè non siano vuoti, e viene richiamato il metodo ValidateCredentials che, accedendo al Database, controlla la corrispondenza dei dati inseriti con quelli registrati precedentemente.     
+4. Se il login è effettuato correttamente, apparirà a schermo: "_Login effettuato con successo!_" e verrà mostrato di conseguenza il corrispettivo pannello a secondo che il ruolo dell'utente sia "_Gestore_" o "_Giocatore_" (il ruolo dell'utente viene ottenuto tramite il database). Al contrario, apparirà il messaggio di errore: "_Username o Password errati!_" e l'utente potrà inserire nuovamente i dati.    
+```
+String ruolo = Utente.getRuoloUtente(username, password); // Funzione per ottenere il ruolo dal database
+	                    
+	                    login(username, ruolo);
+	                    Utente.login(username, password);     
+```     
+5. Infine, all'ultima riga è presente il bottoe "_Back_", che permette all'utente di tornare alla schermata principale dell'applicazione (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
+
+***
+
+* Metodo CheckEmptyFields:     
+Metodo privato statico.     
+1. Ottiene i campi del login e controlla se sono vuoti. In caso affermativo restituisce _false _e mostra:    
+1.1: "_Il campo 'Username' non può essere vuoto!_".     
+1.2: "_Il campo 'Password' non può essere vuoto!_".     
+2. Altrimenti restituisce _true_.     
+
+***
+
+* Metodo resetFields:     
+Metodo pubblico statico.     
+Permette di svuotare i campi di login e/o password (a meno che non siano già vuoti).     
+
+***
+
+* Metodo CreateBackButton:     
+Metodo protetto statico.     
+1. Permette la creazione del bottone "_Back_" grazie a: createFlatButton. Vengono impostate specifiche di colore, dimensione, interazioni con il mouse.    
+2. Una volta che l'utente ci interagisce, svuota i campi del login e apre la schermata principale dell'applicazione.     
+
+***
+
+* Costruttore Login:     
+Esegue il login (e aggiorna ModificaCentroPanel):       
+```    
+Sessione.login(username, tipologia);   
+```      
+
+***
+
+* Metodo ValidateCredentials:     
+Metodo privato statico.     
+1. Permette l'accesso al Database controllando che i campi inseriti dall'utente all'interno del pannello di login corrispondano a quelli già presenti (nel Database). In particolare: 
+1.1: Si connette al Database utilizzando l'url.    
+1.2: Con una query cerca se esistono i dati inseriti dall'utente. Ritorna _true_ se esiste almeno un risultato. Ritorna _false _se le credenziali non sono valide o c'è stato un errore di connessione con il Database.     
+Codice:     
+
+```    
+String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db";
+
+	    String query = "SELECT COUNT(*) FROM (" +
+	                   "    SELECT Username, Password FROM Gestore " +
+	                   "    UNION ALL " +
+	                   "    SELECT Username, Password FROM Giocatore" +
+	                   ") AS Utenti " +
+	                   "WHERE Username = ? AND Password = ?";
+
+	    try (Connection conn = DriverManager.getConnection(url)) {
+	        try (PreparedStatement pstmt = conn.prepareStatement(query)) {
+	            pstmt.setString(1, username);
+	            pstmt.setString(2, password);
+
+	            ResultSet rs = pstmt.executeQuery();
+	            if (rs.next()) {
+	                return rs.getInt(1) > 0; // Ritorna true se esiste almeno un risultato
+	            }
+	        }
+	    } catch (SQLException e) {
+	        JOptionPane.showMessageDialog(null,
+	            "Errore nel connettersi al database: " + e.getMessage(),
+	            "Errore",
+	            JOptionPane.ERROR_MESSAGE);
+	        e.printStackTrace();
+	    }
+	    return false;
+```     
+ 
+
+***
+
+    
 ###  Classe **CreateGestorePanel**      
 * Costruttore di CreateGestorePanel:     
 1. Permette la creazione di un pannello per l'interazione da parte del gestore con l'appicazione.      
@@ -143,6 +233,7 @@ if (nomeCentro.isEmpty() || provincia.isEmpty() || comune.isEmpty()) {
                     JOptionPane.showMessageDialog(this, "Compila tutti i campi!", "Errore", JOptionPane.ERROR_MESSAGE);
                     return;
 ```     
+ In caso di inserimento corretto, apparirà a schermo: "Centro inserito correttamente!".    
 5. Nel caso in cui il gestore voglia inserire uno o più un campi sportivi, è presente il bottone "_Inserisci Campo_". Una volta interagito con quest'ultimo, comparirà a schermo una finestra dove:     
 5.1: Sulla sinistra sono presenti 5 etichette, dall'alto verso il basso: "_Tipologia Campo_", "_CostoOraNotturna_", "_CostoOraDiurna_", "_Lunghezza_", "_Larghezza_".           
 5.2: Sulla destra i rispettivi campi di testo nei quali il gestore dovrà digitare le informazioni del campo sportivo che vorrà aggiungere al Database, tranne nel caso di "_Tipologia Campo_". Questo campo è infatti implementato come un menù a tendina dove il gestore può selezionare tra diverse opzioni, quali: "_calcioA5_", "_calcioA7_", "_calcioA9_", "_calcioA11_", "_basket_", "_tennis_", "_padel_", "_volley_", "_golf_" e "_badminton_".     
@@ -161,20 +252,19 @@ Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno 
 
 ### Classe **ModificaCentroPanel**:     
 * Costruttore ModificaCentroPanel:     
-1. Permette la modifica dei dati corrispondenti ad un determinato centro sportivo da parte del gestore.    
-2. Viene inizialmente impostato il colore dello sfondo (tedente al verde acqua) ed il layout (flowLayout).     
-3. Viene inizializzato l'ID utente dalla sessione.
-4. Viene generato un nuovo pannello superiore (denominato "selezionePanel") con specifiche di colore e dimensione, contentente:      
-4.1: un'etichetta "Selezione Centro".     
-4.2: Un JComboBox (CentriComboBox), ovvero un menù a tendina che permette al gestore di selezionare il centro sportivo già inserito che vorrebbe successivamente modificare.      
-5. Successivamente viene generato un pannello centrale, denominato "dettagliPanel". Si imposta il GridBagLayout e il colore dello sfondo.    
-5.1: Vengono implementate 3 etichette (che corrispondono a quelle presenti nel pannello di inserimento del centro sportivo), in ordine: "_Nome_", "_Provincia_", "_Comune_".    
-5.2: Vengono aggiunti i rispettivi campi di testo da compilare per la modifica del centro.    
-6. Viene generato un pannello inferiore, denominato "buttonPanel". Si imposta il flowLayout ed il colore dello sfondo. Si compone di due bottoni (ed i corrispettivi Action listeners) sulla stessa riga del GridBagLayout:     
-6.1: "_Salva Modifiche_", per il salvataggio delle modifiche al centro.    
-6.2: "_Modifica Campi_", per l'accesso alla sezione di modifica dei campi.    
-7. Back??
-8. Richiama il metodo CaricaCentriGestiti
+1. Permette la modifica dei dati corrispondenti ad un determinato centro sportivo e/o ccampo sportivo da parte del gestore.         
+2. Viene inizializzato l'ID utente dalla sessione.
+3. Viene generato un nuovo pannello superiore (denominato "selezionePanel") con specifiche di colore e layout, contenente:      
+3.1: un'etichetta "Seleziona Centro".     
+3.2: Un JComboBox ("CentriComboBox"), ovvero un menù a tendina che permette al gestore di selezionare il centro sportivo già inserito che vorrebbe successivamente modificare.      
+4. Successivamente viene generato un pannello centrale, denominato "dettagliPanel". Si imposta il GridBagLayout e il colore dello sfondo.    
+4.1: Vengono implementate 3 etichette (che corrispondono a quelle presenti nel pannello di inserimento del centro sportivo), in ordine: "_Nome_", "_Provincia_", "_Comune_".    
+4.2: Vengono aggiunti i rispettivi campi di testo da compilare per la modifica del centro.    
+5. Viene generato un pannello inferiore, denominato "buttonPanel". Si imposta il flowLayout ed il colore dello sfondo. Si compone di due bottoni (ed i corrispettivi Action listeners) sulla stessa riga del GridBagLayout:     
+5.1: "_Salva Modifiche_", per il salvataggio delle modifiche al centro.    
+5.2: "_Modifica Campi_", per l'accesso alla sezione di modifica dei campi.    
+6. Back??
+7. Richiama il metodo CaricaCentriGestiti
 
 ***
 
@@ -209,23 +299,7 @@ Permette il salvataggio delle modifiche effettuate su un determinato centro spor
 Se le modifiche saranno effettuate con successo, comparirà un messaggio di conferma: "_Modifiche salvate con successo!_".    
 Al contrario, verrà visualizzato a schermo: "_Errore nel salvataggio delle modifiche_".      
 
-
-
-
-
-
-
-     
- 
-
-
- 
-   
-
-    
-
-
-
+***
 
 
 
