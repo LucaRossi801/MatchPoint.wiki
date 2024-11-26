@@ -111,7 +111,7 @@ String ruolo = Utente.getRuoloUtente(username, password); // Funzione per ottene
 ***
 
 * Metodo CheckEmptyFields:     
-Metodo privato statico.     
+Metodo privato statico.         
 1. Ottiene i campi del login e controlla se sono vuoti. In caso affermativo restituisce _false _e mostra:    
 1.1: "_Il campo 'Username' non può essere vuoto!_".     
 1.2: "_Il campo 'Password' non può essere vuoto!_".     
@@ -126,7 +126,7 @@ Permette di svuotare i campi di login e/o password (a meno che non siano già vu
 ***
 
 * Metodo CreateBackButton:     
-Metodo protetto statico.     
+Metodo protetto statico.        
 1. Permette la creazione del bottone "_Back_" grazie a: createFlatButton. Vengono impostate specifiche di colore, dimensione, interazioni con il mouse.    
 2. Una volta che l'utente ci interagisce, svuota i campi del login e apre la schermata principale dell'applicazione.     
 
@@ -141,7 +141,7 @@ Sessione.login(username, tipologia);
 ***
 
 * Metodo ValidateCredentials:     
-Metodo privato statico.     
+Metodo privato statico.    
 1. Permette l'accesso al Database controllando che i campi inseriti dall'utente all'interno del pannello di login corrispondano a quelli già presenti (nel Database). In particolare: 
 1.1: Si connette al Database utilizzando l'url.    
 1.2: Con una query cerca se esistono i dati inseriti dall'utente. Ritorna _true_ se esiste almeno un risultato. Ritorna _false _se le credenziali non sono valide o c'è stato un errore di connessione con il Database.     
