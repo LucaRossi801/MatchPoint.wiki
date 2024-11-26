@@ -120,7 +120,7 @@ Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno 
 2. Viene inizialmente caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini.     
 3. Successivamente vengono implementati 3 pulsanti, andando in ordine:     
 3.1: Sulla prima riga del GridBagLayout è presente il pulsante "_Prenota_" che permette al giocatore di prenotare uno o più campi tra quelli disponibili (viene inoltre aggiunta l'icona del pulsante con diverse specifiche).     
-3.2: Successivamente si trova il pulsante "_Vedi Prenotazioni_", che consente al giocatore di controllare e monitorare la sue prenotazioni ai campi sportivi.     
+3.2: Successivamente si trova il pulsante "_Vedi Prenotazioni_", che consente al giocatore di controllare e monitorare la sue prenotazioni ai campi sportivi (viene inoltre aggiunta l'icona del pulsante con diverse specifiche).          
 3.3: Infine, sull'ultima riga si trova il pulsante "_Back_" che permette al giocatore di tornare alla schermata di login (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
@@ -149,7 +149,7 @@ if (nomeCentro.isEmpty() || provincia.isEmpty() || comune.isEmpty()) {
 5.3: Al dì sotto è inoltre presente un tasto d'opzione (sì/no) con cui il gestore può interagire per confermare se il campo sia "_Coperto_" o meno.     
 5.4: Infine il gestore può salvare il campo interagendo con il pulsante "_Salva_", situato all'ultima riga.      
 5.5: Nel caso in cui il gestore voglia uscire dalla finestra, è possibile premere il pulsante di uscita "_X_" situato nell'angolo in alto a destra.    
-6. I campi salvati verranno visualizzati all'interno di un'area sottostante al pulsante "_Aggiungi Campo_" (Jscrollpane con all'interno un pannello chiamato "riepilogoPanel". Questo permettere la corretta visualizzazione dei campi (soprattutto se sono più di uno). Contemporaneamente il Jscrollpane permette lo scorrimento dei suoi contenuti tramite una barra di scorrimento e la loro eliminazione (specifiche varie dello scroll pane e della barra di scorrimento sono poi definite).     
+6. I campi salvati verranno visualizzati all'interno di un'area sottostante al pulsante "_Aggiungi Campo_" (Jscrollpane con all'interno un pannello chiamato "riepilogoPanel"). Questo permettere la corretta visualizzazione dei campi (soprattutto se sono più di uno), lo scorrimento dei suoi contenuti tramite una barra di scorrimento e la loro eliminazione (specifiche varie dello scroll pane e della barra di scorrimento sono poi definite).     
 7. Infine, all'ultima riga del pannello intitolato "_Inserisci Centro_", è presente il bottone "_Back_" che consente al gestore di tornare alla schermata precedente (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
