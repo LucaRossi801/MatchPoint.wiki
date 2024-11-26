@@ -97,8 +97,8 @@ Permette di generare un pannello per la registrazione dell'utente, con delle dif
 Nel caso del gestore:             
 1. Viene impostato lo sfondo e il GridBagLayout. Viene aggiunto il titolo "Registrazione Gestore" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).        
 2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):      
-2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "Nome", "Cognome", "DataNascita", "Email", "Username", "Password", "Certificazione", "Competenze".     
-2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "Password" è un JPasswordField, mentre "DataNascita" è visualizzato come un calendario (preceduto da: "Seleziona da calendario"), realizzato con le seguenti istruzioni:     
+2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "_Nome_", "_Cognome_", "_DataNascita_", "_Email_", "_Username_", "_Password_", "_Certificazione_", "_Competenze_".     
+2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "_Password_" è un JPasswordField, mentre "_DataNascita_" è visualizzato come un calendario (preceduto da: "_Seleziona da calendario_"), realizzato con le seguenti istruzioni:     
 ```      
 UtilDateModel model = new UtilDateModel();
 	            Properties properties = new Properties();
@@ -119,11 +119,11 @@ UtilDateModel model = new UtilDateModel();
 Se invece l'utente a volersi registrare è un giocatore:     
 1. Viene impostato lo sfondo e il GridBagLayout. Viene aggiunto il titolo "Registrazione Giocatore" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).             
 2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):     
-2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "Nome", "Cognome", "DataNascita", "Email", "Username", "Password", "NomeSquadra".    
-2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "Password" è un JPasswordField, mentre "DataNascita" è visualizzato come un calendario (preceduto da: "Seleziona da calendario", stesse istruzioni utilizzate per il gestore).    
-3. Successivamente, alla penultima riga del GridBagLayout è presente il pulsante "Register" (creato tramite metodo createFlatButton, con specifiche di colore, dimensione, font), che permette la lettura ed il salvataggio dei dati inseriti dall'utente all'interno del Database, consentendogli così di accedere alle funzionalità dell'applicazione. Per gli accessi futuri all'utente sarà chiaramente necessario effettuare solo il login. Inoltre:      
-3.1: Vengono controllati i campi di input affinche non ce ne siano di vuoti (o erroneamente compilati). In caso di errore viene visualizzato il messaggio: "Tutti i campi devono essere compilati!" (restituisce false).          
-3.2: Viene controllato se lo "Username" appena inserito sia già presente nel Database, in caso affermativo viene visualizzato il messaggio: "Lo username 'Username' è già in uso!" (restituisce false). Di seguito le relative istruzioni:     
+2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "_Nome_", "_Cognome_", "_DataNascita_", "_Email_", "_Username_", "_Password_", "_NomeSquadra_".    
+2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "_Password_" è un JPasswordField, mentre "_DataNascita_" è visualizzato come un calendario (preceduto da: "Seleziona da calendario", stesse istruzioni utilizzate per il gestore).    
+3. Successivamente, alla penultima riga del GridBagLayout è presente il pulsante "_Register_" (creato tramite metodo createFlatButton, con specifiche di colore, dimensione, font), che permette la lettura ed il salvataggio dei dati inseriti dall'utente all'interno del Database, consentendogli così di accedere alle funzionalità dell'applicazione. Per gli accessi futuri all'utente sarà chiaramente necessario effettuare solo il login. Inoltre:      
+3.1: Vengono controllati i campi di input affinche non ce ne siano di vuoti (o erroneamente compilati). In caso di errore viene visualizzato il messaggio: "_Tutti i campi devono essere compilati!_" (restituisce _false_).          
+3.2: Viene controllato se lo "_Username_" appena inserito sia già presente nel Database, in caso affermativo viene visualizzato il messaggio: "_Lo username 'Username' è già in uso!_" (restituisce _false_). Di seguito le relative istruzioni:     
 ```    
 String sql = "SELECT Password FROM Gestore WHERE Username ='" + username +
 	                             "' UNION SELECT Password FROM Giocatore WHERE Username ='" + username + "'";
@@ -141,7 +141,7 @@ String sql = "SELECT Password FROM Gestore WHERE Username ='" + username +
 	                    return;
 	                }
 ```       
-4. Se la registrazion è andata a buon fine, comparirà a schermo il messaggio: "Registrazione completata per il Gestore!" oppure "Registrazione completata per il Giocatore!" (restituisce true). Altrimenti verrà visualizzato: "Errore durante la registrazione" (restituisce false).     
+4. Se la registrazion è andata a buon fine, comparirà a schermo il messaggio: "_Registrazione completata per il Gestore!_" oppure "_Registrazione completata per il Giocatore!_" (restituisce _true_). Altrimenti verrà visualizzato: "_Errore durante la registrazione_" (restituisce _false_).     
 5. Infine, all'ultima riga è presente il bottone "_Back_", che permette all'utente di tornare alla schermata principale dell'applicazione (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
@@ -155,7 +155,7 @@ Metodo protetto statico.
 
 * Metodo DateLabelFormatter:    
 Metodo pubblico statico che estende JFormattedTextField.AbstractFormatter.     
-1. Permette la formattazione dell'oggeto "DataNascita", dal formato: yyyy-mm-dd (year-month-day) generato come stringa e poi convertito come oggetto Date, al formato: dd-mm-yyyy (day-month-year).     
+1. Permette la formattazione dell'oggeto "_DataNascita_", dal formato: _yyyy-mm-dd_ (year-month-day) generato come stringa e poi convertito come oggetto Date, al formato: _dd-mm-yyyy_ (day-month-year).     
 
 ***
 
@@ -369,7 +369,30 @@ Metodo privato.
 
 ***
 
+### Classe **OutlinedLabel**     
+* Costruttore OutlinedLabel:    
+Metodo per impostare le specifiche di colore alle scritte (sopratutto titoli).    
+1. Viene impostato come font: "Montserrat", in grassetto, con dimensione: 20.    
+2. Il colore sia del testo che del contorno viene impostato in base al parametro passato in questo metodo (che è anch'esso un colore).    
 
+***
+
+* Metodo paintComponent:    
+Metodo protetto.     
+1. Metodo utilizzato per disegnare il testo e il bordo.    
+
+***
+
+### Classe **CustomMessage**     
+* Metodo show:    
+Metodo pubblico statico.     
+Permette l'implementazione di una finestra di messaggio che compare dopo aver eseguito correttamente e con successo diverse azioni, quali: registrazione, login, ecc.      
+1. Vengono impostate specifiche per la finestra, come: dimensione della finestra, colore di sfondo della finestra (verde per successo, rosso per fallimento), finestra sempre in primo piano (sempre visibile sul resto delle finestre), logo (corrispondente al logo dell'applicazione).         
+2. Il messaggio varia a seconda del metodo da cui viene richiamata. Ad esempio, nel caso di effettuazione corretta del login, apparirà a schermo: "_Login effettuato con successo!_".     
+<img width="289" alt="image" src="https://github.com/user-attachments/assets/2f04d3aa-9e95-40d8-a5e0-57c962787f78">      
+3. Viene poi generato un pannello trasparente (per adattarsi al colore dello sfondo) sui cui è centrato un bottone "_OK_", che una volta premuto permette di proseguire nell'utilizzo dell'applicazione (sono definite poi varie specifiche per il pulsante).     
+
+***
 
 
 ### 2.2 Requisiti GUI
