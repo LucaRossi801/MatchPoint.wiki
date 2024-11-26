@@ -389,7 +389,9 @@ Metodo pubblico statico.
 Permette l'implementazione di una finestra di messaggio che compare dopo aver eseguito correttamente e con successo diverse azioni, quali: registrazione, login, ecc.      
 1. Vengono impostate specifiche per la finestra, come: dimensione della finestra, colore di sfondo della finestra (verde per successo, rosso per fallimento), finestra sempre in primo piano (sempre visibile sul resto delle finestre), logo (corrispondente al logo dell'applicazione).         
 2. Il messaggio varia a seconda del metodo da cui viene richiamata. Ad esempio, nel caso di effettuazione corretta del login, apparirà a schermo: "_Login effettuato con successo!_".     
-<img width="289" alt="image" src="https://github.com/user-attachments/assets/2f04d3aa-9e95-40d8-a5e0-57c962787f78">      
+<img width="289" alt="image" src="https://github.com/user-attachments/assets/2f04d3aa-9e95-40d8-a5e0-57c962787f78"> 
+<img width="290" alt="image" src="https://github.com/user-attachments/assets/f18f579d-f000-4742-a609-c72ec767426c">      
+      
 3. Viene poi generato un pannello trasparente (per adattarsi al colore dello sfondo) sui cui è centrato un bottone "_OK_", che una volta premuto permette di proseguire nell'utilizzo dell'applicazione (sono definite poi varie specifiche per il pulsante).     
 
 ***
