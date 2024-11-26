@@ -79,14 +79,14 @@ Tutti i pulsanti sono implementati similmente tranne che per l'azione da eseguir
 
 *  Metodo showPanel:    
 Metodo statico protetto.    
-Questo metodo statico permette di mostrare un pannello presente nel card layout dato il suo nome, è statico perchè può essere invocato da classi esterne a BackgroundPanel
+1. Questo metodo statico permette di mostrare un pannello presente nel card layout dato il suo nome, è statico perchè può essere invocato da classi esterne a BackgroundPanel
 
 ***
 
 *   Metodo createFlatButton:    
 Metodo statico pubblico.    
-Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compatibili con il tema "_FlatLaf_". è statico perchè può essere invocato da classi esterne e BackgroundPanel. 
- Viene anche aggiunto il _listener_ per i bottoni.      
+1. Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compatibili con il tema "_FlatLaf_". è statico perchè può essere invocato da classi esterne e BackgroundPanel. 
+2. Viene anche aggiunto il _listener_ per i bottoni.      
 
 ***
 
@@ -189,7 +189,7 @@ Metodo privato statico.
 
 * Metodo resetFields:     
 Metodo pubblico statico.     
-Permette di svuotare i campi di login e/o password (a meno che non siano già vuoti).     
+1. Permette di svuotare i campi di login e/o password (a meno che non siano già vuoti).     
 
 ***
 
@@ -201,7 +201,7 @@ Metodo protetto statico.
 ***
 
 * Costruttore Login:     
-Esegue il login (e aggiorna ModificaCentroPanel):       
+1. Esegue il login (e aggiorna ModificaCentroPanel):       
 ```    
 Sessione.login(username, tipologia);   
 ```      
@@ -268,7 +268,7 @@ Metodo privato.
 ***
 
 *Metodo paintComponent:     
-Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??
+1. Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??
 
 ***
 
@@ -284,7 +284,7 @@ Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno 
 ***
 
 *Metodo paintComponent:     
-Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??     
+1. Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??     
 
 ***
 
@@ -314,7 +314,7 @@ if (nomeCentro.isEmpty() || provincia.isEmpty() || comune.isEmpty()) {
 ***
 
 * Metodo paintComponent:     
-Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??     
+1. Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??     
 
 ***
 
@@ -350,22 +350,22 @@ centriGestiti = dataBase.getCentriSportiviGestiti(utenteId);
 
 * Metodo AggiornaDettagliCentro:     
 Metodo privato.    
-Permette l'aggiornamento dei dati del centro sportivo selezionato dal gestore.    
+1. Permette l'aggiornamento dei dati del centro sportivo selezionato dal gestore.    
 
 ***
 
 
 * Metodo modificaCampi:    
 Metodo privato.  
-Consente l'effettiva modifica dei campi del centro sportivo, interagendo con la classe ModificaCampiDialog. Per confermare le modifiche effettuate, il gestore dovrà interagire con il pulsante "_Salva Modifiche_".    
+1. Consente l'effettiva modifica dei campi del centro sportivo, interagendo con la classe ModificaCampiDialog. Per confermare le modifiche effettuate, il gestore dovrà interagire con il pulsante "_Salva Modifiche_".    
 
 ***
 
 * Metodo SalvaModifiche:     
 Metodo privato.    
-Permette il salvataggio delle modifiche effettuate su un determinato centro sportivo precedentemente selezionato, modificando di conseguenza anche i dati all'interno del Database.     
-Se le modifiche saranno effettuate con successo, comparirà un messaggio di conferma: "_Modifiche salvate con successo!_".    
-Al contrario, verrà visualizzato a schermo: "_Errore nel salvataggio delle modifiche_".      
+1. Permette il salvataggio delle modifiche effettuate su un determinato centro sportivo precedentemente selezionato, modificando di conseguenza anche i dati all'interno del Database.     
+1.1: Se le modifiche saranno effettuate con successo, comparirà un messaggio di conferma: "_Modifiche salvate con successo!_".    
+1.2: Al contrario, verrà visualizzato a schermo: "_Errore nel salvataggio delle modifiche_".      
 
 ***
 
