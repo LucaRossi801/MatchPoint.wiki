@@ -121,7 +121,29 @@ Se invece l'utente a volersi registrare è un giocatore:
 2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):     
 2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "Nome", "Cognome", "DataNascita", "Email", "Username", "Password", "NomeSquadra".    
 2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "Password" è un JPasswordField, mentre "DataNascita" è visualizzato come un calendario (stesse istruzioni utilizzate per il gestore).    
-3. Successivamente, alla penultima riga del GridBagLayout è presente il pulsante "Register", che permette il salvataggio dei dati inseriti dall'utente all'interno del Database, consentendogli così di accedere alle funzionalità dell'applicazione. Per gli accessi futuri all'utente sarà chiaramente necessario effettuare solo il login.     
+3. Successivamente, alla penultima riga del GridBagLayout è presente il pulsante "Register" (creato tramite metodo createFlatButton, con specifiche di colore, dimensione, font), che permette la lettura ed il salvataggio dei dati inseriti dall'utente all'interno del Database, consentendogli così di accedere alle funzionalità dell'applicazione. Per gli accessi futuri all'utente sarà chiaramente necessario effettuare solo il login. Inoltre:      
+3.1: Vengono controllati i campi di input affinche non ce ne siano di vuoti (o erroneamente compilati). In caso di errore viene visualizzato il messaggio: "Tutti i campi devono essere compilati!" (restituisce false).          
+3.2: Viene controllato se lo "Username" appena inserito sia già presente nel Database, in caso affermativo viene visualizzato il messaggio: "Lo username 'Username' è già in uso!" (restituisce false). Di seguito le relative istruzioni:     
+```    
+String sql = "SELECT Password FROM Gestore WHERE Username ='" + username +
+	                             "' UNION SELECT Password FROM Giocatore WHERE Username ='" + username + "'";
+	                String ris = "";
+	                try (Connection conn = DriverManager.getConnection(url)) {
+	                    ris = DataBase.eseguiSelect(conn, sql);
+	                } catch (SQLException ex) {
+	                    ex.printStackTrace();
+	                    CustomMessage.show("Errore di connessione al DataBase", "Errore", false);
+	                    return;
+	                }
+
+	                if (!ris.isEmpty()) {
+	                	CustomMessage.show("Lo username '" + username + "' è già in uso!", "Errore", false);
+	                    return;
+	                }
+```       
+4. Se la registrazion è andata a buon fine, comparirà a schermo il messaggio: "Registrazione completata per il Gestore!" oppure "Registrazione completata per il Giocatore!" (restituisce true). Altrimenti verrà visualizzato: "Errore durante la registrazione" (restituisce false).     
+
+***
 
 
 ### Classe **Login**    
