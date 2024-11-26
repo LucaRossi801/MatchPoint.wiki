@@ -106,7 +106,7 @@ String ruolo = Utente.getRuoloUtente(username, password); // Funzione per ottene
 	                    login(username, ruolo);
 	                    Utente.login(username, password);     
 ```     
-5. Infine, all'ultima riga è presente il bottoe "_Back_", che permette all'utente di tornare alla schermata principale dell'applicazione (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
+5. Infine, all'ultima riga è presente il bottone "_Back_", che permette all'utente di tornare alla schermata principale dell'applicazione (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
 
