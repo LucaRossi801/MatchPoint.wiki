@@ -351,31 +351,34 @@ if (nomeCentro.isEmpty() || provincia.isEmpty() || comune.isEmpty()) {
 
 ### Classe **ModificaCentroPanel**:     
 * Costruttore ModificaCentroPanel:     
-1. Permette la modifica dei dati corrispondenti ad un determinato centro sportivo e/o ccampo sportivo da parte del gestore.         
+1. Permette al gestore di effettuare una sequenza di operazioni dopo aver selezionato un centro sportivo precedente inserito in applicazione, andando in ordine:     
+1.1: Modificare i campi del centro sportivo.     
+1.2: Aggiungere uno o più campi al centro sportivo.     
+1.3: Eliminare il centro sportivo selezionato.     
+1.4: Salvare le modifiche effettuato.     
+1.5: Tornare alla schermata precedente.             
 2. Viene inizializzato l'ID utente dalla sessione.
 3. Viene generato un nuovo pannello superiore (denominato "selezionePanel") con specifiche di colore e layout, contenente:      
 3.1: un'etichetta "Seleziona Centro".     
 3.2: Un JComboBox ("CentriComboBox"), ovvero un menù a tendina che permette al gestore di selezionare il centro sportivo già inserito che vorrebbe successivamente modificare.      
-4. Successivamente viene generato un pannello centrale, denominato "dettagliPanel". Si imposta il GridBagLayout e il colore dello sfondo.    
+4. Successivamente si imposta il GridBagLayout per visualizzare i dati relativi al centro sportivo selezionato:    
 4.1: Vengono implementate 3 etichette (che corrispondono a quelle presenti nel pannello di inserimento del centro sportivo), in ordine: "_Nome_", "_Provincia_", "_Comune_".    
-4.2: Vengono aggiunti i rispettivi campi di testo da compilare per la modifica del centro.    
-5. Viene generato un pannello inferiore, denominato "buttonPanel". Si imposta il flowLayout ed il colore dello sfondo. Si compone di due bottoni (ed i corrispettivi Action listeners) sulla stessa riga del GridBagLayout:     
-5.1: "_Salva Modifiche_", per il salvataggio delle modifiche al centro.    
-5.2: "_Modifica Campi_", per l'accesso alla sezione di modifica dei campi.    
-6. Back??
-7. Richiama il metodo CaricaCentriGestiti
+4.2: Viene impostato un campo di testo dove comparirà il "_Nome_" del centro sportivo.     
+4.3: Vengono implementate due ComboBox dove verranno visualizzate la "_Provincia_" e il "_Comune_" del determinato centro sportivo selezionato.     
+5. Vengono aggiunti 5 pulsanti al GridBagLayout, in ordine:     
+5.1: Viene implementato il pulsante "_Modifica Campi_", che permette di modificare un campo sportivo appartenente al centro sportivo precedentemente selezionato.        
+5.2: "_Aggiungi Campo_", per aggiungere un nuovo campo al centro sportivo precedentemente selezionato.         
+5.3: "_Elimina Centro Selezionato_", per eliminare dal Database il centro selezionato.      
+5.4: "_Salva Modifiche_", per salvare tutte le operazioni effettuate su questo pannello.     
+5.5: "_Back_", per tornare alla schermata precedente (Pannello del gestore).     
 
 ***
 
 * Metodo CaricaCentriGestiti:    
 Metodo privato.     
 1. Controlla se l'utente è loggato.     
-2.1: Se l'utente è loggato, ottiene i centri sportivi gestiti da quest'ultimo con l'istruzione (e richiama il metodo: aggiornaDettaglioCentro):    
-```  
-centriGestiti = dataBase.getCentriSportiviGestiti(utenteId);     
-```    
+2.1: Se l'utente è loggato, ottiene i centri sportivi gestiti da quest'ultimo (e richiama il metodo per aggiornare i dati del centro).          
 2.2: Se il gestore non è loggato e/o se non ha ancora inserito centri sportivi, viene mostrato un corrispettivo messaggio di errore.     
-3. Viene svuotato il ComboBox per renderlo disponibile ai prossimi inserimenti.     ???
 
 ***
 
@@ -388,15 +391,39 @@ Metodo privato.
 
 * Metodo modificaCampi:    
 Metodo privato.  
-1. Consente l'effettiva modifica dei campi del centro sportivo, interagendo con la classe ModificaCampiDialog. Per confermare le modifiche effettuate, il gestore dovrà interagire con il pulsante "_Salva Modifiche_".    
+1. Verifica se il centro ha dei campi già associati. In caso negativo, verrà visualizzato un messaggio: "Nessun campo disponibile per il centro selezionato".     
+2. Altrimenti, verrà caricato il pannello per la modifica dei campi del centro sportivo selezionato.       
+
+***
+
+* Metodo eliminaCentro:     
+Metodo privato.    
+1. Permette l'eliminazione del centro sportivo selezionato dal gestore.    
+2. Ottiene il nome del centro sportivo dalla ComboBox, e chiede conferma all'utente se voglia procedere all'eliminazione del suddetto centro sportivo.     
+3. In caso di risposta affermativa, elimina il centro (dal Database e quindi anche dall'applicazione) e verrà visualizzato il messaggio "Centro eliminato con successo" (viene inoltre eseguito un controllo sulla selezione del centro nella ComboBox. Se l'utente non avrà selezionato il centro e procederà con l'eliminazione, verrà visualizzato il messaggio di errore: "Nessun centro selezionato").      
+4. Altrimenti l'utente rimarrà sul pannello.     
 
 ***
 
 * Metodo SalvaModifiche:     
 Metodo privato.    
-1. Permette il salvataggio delle modifiche effettuate su un determinato centro sportivo precedentemente selezionato, modificando di conseguenza anche i dati all'interno del Database.     
-1.1: Se le modifiche saranno effettuate con successo, comparirà un messaggio di conferma: "_Modifiche salvate con successo!_".    
+1. Permette il salvataggio delle modifiche effettuate su un determinato centro sportivo precedentemente selezionato, e/o il salvataggio dell'inserimento di un nuovo campo, modificando di conseguenza anche i dati all'interno del Database.     
+1.1: Se le modifiche saranno effettuate con successo, comparirà un messaggio di conferma: "_Modifiche salvate con successo!_" e/o "_Campo inserito con successo!_".         
 1.2: Al contrario, verrà visualizzato a schermo: "_Errore nel salvataggio delle modifiche_".      
+
+***
+
+* Metodo caricaProvincieEComuni:     
+Metodo privato.    
+1. Questo metodo permette il caricamento delle "Provincie" e dei "Comuni" all'interno dei due rispettivi ComboBox.    
+2. Viene generata una mappa con delle stringhe ed una lista di stringhe. Viene letto un file dove sono presenti tutte le provincie e i comuni.    
+3. Vengono visualizzate le provincie ed i comuni nei ComboBox.     
+
+***
+
+* Metodo aggiornaComuni:     
+Metodo privato.     
+1. Permette il filtraggio e la visualizzazione dei comuni in base alla provincia del centro sportivo selezionato.    
 
 ***
 
