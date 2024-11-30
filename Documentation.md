@@ -441,6 +441,52 @@ Metodo protetto.
 
 ***
 
+*
+
+### Classe **ModificaCampoPanel**      
+* Costruttore ModificaCampoPanel:     
+Permette la modifica o l'eliminazione di un campo appartenente al centro sportivo selezionato nel pannello precedente.     
+1. Viene caricata l'immagine di sfondo ed impostato il layout GridBagLayout.          
+2. Viene generato un pannello superiore (con specifiche di dimensione e colore) contenente:     
+2.1: Una etichetta "Seleziona Campo:".     
+2.2: Una ComboBox dove vengono visualizzati i nomi dei campi relativi al centro sportivo selezionato precedentemente.    
+3. Successivamente vengono visualizzati i dati del campo selezionato:           
+3.1: Vengono implementate 5 etichette, in ordine: "Tipologia", "Costo Ora Notturna", "Costo Ora Diurna", "Lunghezza", "Larghezza".     
+3.2: Vengono implementate 4 campi di testo dove vengono raffigurate le corrispondenti informazioni. Per "Tipologia", viene implementata invece una ComboBox con diverse possibilità di scelta, quali: "CalcioA5", "CalcioA7", "CalcioA9", "CalcioA11", "Basket", "Tennis", "Padel", "Volley", "Golf", "Badminton".     
+3.3: Viene generato uno switch per l'opzione (campo) coperto (preceduta dalla relativa etichetta "Coperto").     
+4. Vengono poi generati 3 bottoni sulle ultime 3 righe del GridBagLayout, rispettivamente:     
+4.1: "Elimina Campo selezionato", che permette l'eliminazione del campo selezionato nella ComboBox.    
+4.2: "Salva Modifiche", che garantisce il salvataggio (nel Database) di tutte le modifiche effettuate nel pannello.     
+4.3: "Back", che permette di tornare alla schermata precedente (SelezionaCentroPanel).     
+
+***
+
+* Metodo creaCampo:     
+Metodo privato.     
+Permette la creazione di un campo (utilizzando la classe OutlinedLabel per le specifiche grafiche).    
+
+***
+
+* Metodo caricaCampi:     
+Metodo privato.     
+Permette il caricamento dei campi relativi al centro sportivo selezionato.     
+1. Recupera i campi associati dal Database.     
+2. Controlla se ci sono effettivamente dei campi associati. Altrimenti, viene visualizzato a schermo: "Nessun campo trovato per il centro selezionato".     
+
+***
+
+* Metodo aggiornaComboBox:     
+Metodo privato.     
+Permette l'effettiva aggiunta dei campi nel menù a tendina.    
+1. Svuota la ComboBox.    
+2. Aggiunge i campi alla ComboBox.     
+
+***
+
+* Metodo aggiornaDettagliCampo:    
+Metodo privato.    
+
+
 ### Classe **CustomMessage**     
 * Metodo show:    
 Metodo pubblico statico.     
