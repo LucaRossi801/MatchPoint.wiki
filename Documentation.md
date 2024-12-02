@@ -427,6 +427,18 @@ Metodo privato.
 
 ***
 
+### Classe **AggiungiCampoDialog**:      
+* Costruttore AggiungiCampoDialog:     
+Permette la creazione di una finestra per l'aggiunta di un campo (con tutte le relative informazioni) al centro sportivo selezionato precedentemente.     
+1. Viene impostato il GridBagLayout.      
+2. Sulla colonna di sinistra sono presenti le diverse etichette: "_Tipologia Campo_", "_Costo Ora Notturna_", "_Costo Ora Diurna_", "_Lunghezza_", "_Larghezza_".    
+3. Sulla colonna di destra vengono implementati i relativi campi di testo che il gestore dovrà compilare. In particolare, per la "_Tipologia Campo_", viene implementata una ComboBox dalla quale selezionare tra le diverse opzioni: "_CalcioA5_", "_CalcioA7_", "_CalcioA9_", "_CalcioA11_", "_Basket_", "_Tennis_", "_Padel_", "_Volley_", "_Golf_", "_Badminton_".    
+4. Viene generato uno switch per l'opzione (campo) "_Coperto_" (preceduto dalla relativa etichetta).    
+5. Infine, sull'ultima riga del GridBagLayout, è presente il pulsante "_Salva_", che permette il salvataggio delle modifiche, e  di conseguenza l'aggiunta di un nuovo campo nel Database.   
+6. È inoltre presente un bottone "_X_" nell'angolo in alto a destra per permettere al gestore di uscire dalla finestra quando meglio preferisce.          
+
+***
+
 ### Classe **OutlinedLabel**     
 * Costruttore OutlinedLabel:    
 Metodo per impostare le specifiche di colore alle scritte (sopratutto titoli).    
