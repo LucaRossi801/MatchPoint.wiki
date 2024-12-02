@@ -501,7 +501,32 @@ Permette l'aggiornamento delle modifiche eseguite ai dati relativi al campo sele
 
 ***
 
-### Classe **
+### Classe **VediPrenotazioniGestorePanel** 
+Classe nidificata con classe "ModernScrollBarUI".         
+* Costruttore VediPrenotazioniGestorePanel:    
+Permette al gestore di controllare le prenotazioni effettuate ai centri sportivi e/o campi inseriti in applicazione.    
+1. Viene caricata l'immagine di sfondo ed impostato il GridBagLayout.    
+2. Viene generato un pannello superiore contenente:     
+2.1: 2 etichette, ordinatamente: "Seleziona Centro Sportivo:" e "Seleziona Campo:" (precedute da due immagini esplicative).     
+2.2: 2 menù a tendina (ComboBox) per la selezione del centro sportivo e/o del campo, affinché il gestore possa controllare le prenotazioni relative.    
+3. Successivamente viene implementata un'area per la visualizzazione delle prenotazioni (JTextArea + JScollPane), intitolata: "Prenotazioni giorno per giorno". Sono definite la specifiche di dimensione, colore, sfondo per quest'area del pannello.    
+4. Infine, sull'ultima riga del GridBagLayout è presente il bottone "Back", che permette al gestore di tornare alla schermata precedente (e vengono di conseguenza svuotate le selezioni svolte).     
+
+***
+
+* Metodo loadScaledIcon:    
+Metodo privato.    
+Permette il corretto caricamento e formattazione delle immagini (icone) poste prima delle due ComboBox.       
+
+* Classe annidata "ModernScrollBarUI":     
+Permette la personalizzazione della sbarra di scorrimento presente nel JScrollPane (per la visualizzazione delle prenotazioni).    
+
+* Metodo caricaCentriSportivi:     
+Metodo privato.     
+Permette il caricamento all'interno della ComboBox dei centri sportivi precedentemente inseriti in applicazione dal gestore.     
+
+* Metodo aggiornaCampi:    
+
 
 ### Classe **CustomMessage**     
 * Metodo show:    
