@@ -448,16 +448,16 @@ Metodo protetto.
 Permette la modifica o l'eliminazione di un campo appartenente al centro sportivo selezionato nel pannello precedente.     
 1. Viene caricata l'immagine di sfondo ed impostato il layout GridBagLayout.          
 2. Viene generato un pannello superiore (con specifiche di dimensione e colore) contenente:     
-2.1: Una etichetta "Seleziona Campo:".     
+2.1: Una etichetta "_Seleziona Campo:_".     
 2.2: Una ComboBox dove vengono visualizzati i nomi dei campi relativi al centro sportivo selezionato precedentemente.    
 3. Successivamente vengono visualizzati i dati del campo selezionato:           
-3.1: Vengono implementate 5 etichette, in ordine: "Tipologia", "Costo Ora Notturna", "Costo Ora Diurna", "Lunghezza", "Larghezza".     
-3.2: Vengono implementate 4 campi di testo dove vengono raffigurate le corrispondenti informazioni. Per "Tipologia", viene implementata invece una ComboBox con diverse possibilità di scelta, quali: "CalcioA5", "CalcioA7", "CalcioA9", "CalcioA11", "Basket", "Tennis", "Padel", "Volley", "Golf", "Badminton".     
-3.3: Viene generato uno switch per l'opzione (campo) coperto (preceduta dalla relativa etichetta "Coperto").     
+3.1: Vengono implementate 5 etichette, in ordine: "_Tipologia_", "_Costo Ora Notturna_", "_Costo Ora Diurna_", "_Lunghezza_", "_Larghezza_".     
+3.2: Vengono implementate 4 campi di testo dove vengono raffigurate le corrispondenti informazioni. Per "_Tipologia_", viene implementata invece una ComboBox con diverse possibilità di scelta, quali: "_CalcioA5_", "_CalcioA7_", "_CalcioA9_", "_CalcioA11_", "_Basket_", "_Tennis_", "_Padel_", "_Volley_", "_Golf_", "_Badminton_".     
+3.3: Viene generato uno switch per l'opzione (campo) coperto (preceduta dalla relativa etichetta "_Coperto_").     
 4. Vengono poi generati 3 bottoni sulle ultime 3 righe del GridBagLayout, rispettivamente:     
-4.1: "Elimina Campo selezionato", che permette l'eliminazione del campo selezionato nella ComboBox.    
-4.2: "Salva Modifiche", che garantisce il salvataggio (nel Database) di tutte le modifiche effettuate nel pannello.     
-4.3: "Back", che permette di tornare alla schermata precedente (SelezionaCentroPanel).     
+4.1: "_Elimina Campo selezionato_", che permette l'eliminazione del campo selezionato nella ComboBox.    
+4.2: "_Salva Modifiche_", che garantisce il salvataggio (nel Database) di tutte le modifiche effettuate nel pannello.     
+4.3: "_Back_", che permette di tornare alla schermata precedente (SelezionaCentroPanel).     
 
 ***
 
@@ -471,7 +471,7 @@ Permette la creazione di un campo (utilizzando la classe OutlinedLabel per le sp
 Metodo privato.     
 Permette il caricamento dei campi relativi al centro sportivo selezionato.     
 1. Recupera i campi associati dal Database.     
-2. Controlla se ci sono effettivamente dei campi associati. Altrimenti, viene visualizzato a schermo: "Nessun campo trovato per il centro selezionato".     
+2. Controlla se ci sono effettivamente dei campi associati. Altrimenti, viene visualizzato a schermo: "_Nessun campo trovato per il centro selezionato_".     
 
 ***
 
@@ -485,7 +485,21 @@ Permette l'effettiva aggiunta dei campi nel menù a tendina.
 
 * Metodo aggiornaDettagliCampo:    
 Metodo privato.    
+Permette l'effettivo aggiornamento dei dati relativi al campo (aggiorna anche lo switch per l'attributo "_Coperto_").     
 
+*
+
+Metodo eliminaCampo:     
+Metodo privato.     
+Permette l'eliminazione del campo selezionato nella ComboBox (dal Database  di conseguenza dall'applicazione). Se l'eliminazione è andata a buon fine, comparirà a schermo: "_Campo eliminato correttamente!_", altrimenti: "__Errore nell'eliminazione del campo__".      
+
+*
+
+Metodo salvaModificheCampo:     
+Metodo privato.    
+Permette l'aggiornamento delle modifiche eseguite ai dati relativi al campo selezionato e il loro salvataggio nel Database. In caso di esecuzione positiva, apparirà a schermo: "_Modifiche salvate con successo_", altrimenti: "_Errore nel salvataggio delle modifiche_".     
+
+***
 
 ### Classe **CustomMessage**     
 * Metodo show:    
