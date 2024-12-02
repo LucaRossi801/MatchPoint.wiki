@@ -501,6 +501,8 @@ Permette l'aggiornamento delle modifiche eseguite ai dati relativi al campo sele
 
 ***
 
+### Classe **
+
 ### Classe **CustomMessage**     
 * Metodo show:    
 Metodo pubblico statico.     
