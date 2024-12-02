@@ -20,7 +20,7 @@ Inoltre si sono spesi tempo ed energie, prima della fase di programmazione, nell
 17/11/2024 - 24/11/2024    
 In questo Sprint si sono dedicate molte energie per il perfezionamento dei primi due capitoli della documentazione, inoltre il team si è focalizzato molto sulla creazione di una prima bozza di interfaccia grafica: dopo aver scelto accuratamente il logo e lo sfondo dell'interfaccia è stata implementata una schermata di esso sfocata con la scritta "Clicca ovunque per continuare", una volta cliccato con il mouse la sfocatura scompare e al suo posto si presentano tre bottoni uno per il login e due per i due casi di registrazione (Gestore e Giocatore). In questa fase ci si è fermati fino all'inserimento dei dati nella fase di register e login con conseguente controllo della correttezza di essi. Per fare ciò il team di sviluppo ha deciso di utilizzare DB Browser for SQLite che ha permesso di avere un DataBase su cui affidarsi per le uniche operazioni implementate finora, ovvero login e register (maggiori dettagli sull'interfaccia grafica verranno forniti nel capitolo 2.2 ("Requisiti GUI").   
 ### 1.4 Implementazione GUI   
-25/11/2024 - 12/2024   
+25/11/2024 - 05/12/2024   
 In questo sprint più lungo degli altri si ha lavorato moltissimo sull'interfaccia grafica e ovviamente sull'aggiunta, ove necessario, di metodi utili per il lato grafico. Il team non si è limitato a fare un'interfaccia basilare, ma ha investito molte energie per renderla quantomeno gradevole alla vista oltre a essere ovviamente funzionale. Sono state implementate tutte le funzionalità del software, ciononostante manca ancora un'ultima fase di verifica e l'inserimento di ulteriori vincoli per evitare lo svilupparsi di errori anomali.
     
     
