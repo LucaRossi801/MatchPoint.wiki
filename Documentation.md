@@ -507,10 +507,10 @@ Classe nidificata con classe "ModernScrollBarUI".
 Permette al gestore di controllare le prenotazioni effettuate ai campi inseriti in applicazione.    
 1. Viene caricata l'immagine di sfondo ed impostato il GridBagLayout.    
 2. Viene generato un pannello superiore contenente:     
-2.1: 2 etichette, ordinatamente: "Seleziona Centro Sportivo:" e "Seleziona Campo:" (precedute da due immagini esplicative).     
+2.1: 2 etichette, ordinatamente: "_Seleziona Centro Sportivo:_" e "_Seleziona Campo:_" (precedute da due immagini esplicative).     
 2.2: 2 menù a tendina (ComboBox) per la selezione del centro sportivo e/o del campo, affinché il gestore possa controllare le prenotazioni relative.    
-3. Successivamente viene implementata un'area per la visualizzazione delle prenotazioni (JTextArea + JScollPane), intitolata: "Prenotazioni giorno per giorno". Sono definite la specifiche di dimensione, colore, sfondo per quest'area del pannello.    
-4. Infine, sull'ultima riga del GridBagLayout è presente il bottone "Back", che permette al gestore di tornare alla schermata precedente (e vengono di conseguenza svuotate le selezioni svolte).     
+3. Successivamente viene implementata un'area per la visualizzazione delle prenotazioni (JTextArea + JScollPane), intitolata: "_Prenotazioni giorno per giorno_". Sono definite la specifiche di dimensione, colore, sfondo per quest'area del pannello.    
+4. Infine, sull'ultima riga del GridBagLayout è presente il bottone "_Back_", che permette al gestore di tornare alla schermata precedente (e vengono di conseguenza svuotate le selezioni svolte).     
 
 ***
 
@@ -534,9 +534,32 @@ Metodo privato.
 Permette la corretta visualizzazione delle prenotazioni all'interno dello JScrollPane.    
 1. Vengono recuperate la selezioni (centro sportivo e campo) effettuate dal gestore nei menù a tendina.    
 2. Vengono recuperate dal Database le prenotazioni relative al campo (grazie all'ID del centro e alla selezione del campo).    
-3. Se non sono presenti prenotazioni, apparirà a schermo: "Nessuna prenotazione per questo campo".    
-4. Altrimenti, verranno visualizzate le diverse prenotazioni:    
-4.1: Viene indicata la data di prenotazione. Sono ordinate in ordine decrescente 
+3. Se non sono presenti prenotazioni, apparirà a schermo: "_Nessuna prenotazione per questo campo_".    
+4. Altrimenti, verranno visualizzate le diverse prenotazioni, ognuno rappresentata con un proprio pannello separato dalle altre:    
+4.1: Viene indicata la data di prenotazione (giorno in cui si presenta il giocatore al campo) preceduta dall'etichetta: "_Prenotazione per il giorno:_". Sono ordinate in ordine decrescente, a partire dalla più recente.    
+4.2: Vengono visualizzati i dati della prenotazione, in ordine: "_Orario_", "_Durata_", "_Costo_".    
+4.3: (Se sono presenti più prenotazioni per lo stesso giorno, vengono visualizzate nello stesso pannello).    
+5. Infine, sull'ultima riga del GridBagLayout è presente il bottone "_Back_", che permette al gestore di tornare alla schermata precedente (e vengono di conseguenza svuotate le selezioni svolte).     
+
+***
+
+* Metodo creaCardPrenotazione:     
+Metodo privato.     
+Permette la creazione di un pannello per la rappresentazione delle prenotazioni all'interno del pannello a scorrimento.     
+1. Vengono recuperati i dati dal Database della/delle prenotazioni relative al campo selezionato.     
+2. Viene generato il pannello (con specifiche di sfondo, dimensione, linee separatrici) e viene impostato il CardLayout.     
+3. Vengono inseriti nel pannello i dati della prenotazione ("_Orario_", "_Durata_", "_Costo_").     
+
+***
+
+* Metodo RaggruppaPrenotazioniPerGiorno:     
+Metodo privato.    
+Permette il raggruppamento delle prenotazioni giorno per giorno (definendo una mappa di: _Stringhe_, _Lista di prenotazioni_).     
+
+* Metodo paintComponent:      
+Metodo protetto.     
+Permette l'effettivo disegno dello sfondo e del pannello di scorrimento.     
+  
 
    
 
