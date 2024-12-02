@@ -504,7 +504,7 @@ Permette l'aggiornamento delle modifiche eseguite ai dati relativi al campo sele
 ### Classe **VediPrenotazioniGestorePanel** 
 Classe nidificata con classe "ModernScrollBarUI".         
 * Costruttore VediPrenotazioniGestorePanel:    
-Permette al gestore di controllare le prenotazioni effettuate ai centri sportivi e/o campi inseriti in applicazione.    
+Permette al gestore di controllare le prenotazioni effettuate ai campi inseriti in applicazione.    
 1. Viene caricata l'immagine di sfondo ed impostato il GridBagLayout.    
 2. Viene generato un pannello superiore contenente:     
 2.1: 2 etichette, ordinatamente: "Seleziona Centro Sportivo:" e "Seleziona Campo:" (precedute da due immagini esplicative).     
@@ -523,9 +523,24 @@ Permette la personalizzazione della sbarra di scorrimento presente nel JScrollPa
 
 * Metodo caricaCentriSportivi:     
 Metodo privato.     
-Permette il caricamento all'interno della ComboBox dei centri sportivi precedentemente inseriti in applicazione dal gestore.     
+Permette il caricamento all'interno della ComboBox dei centri sportivi precedentemente inseriti in applicazione dal gestore (ottenendoli dal Database grazia all'ID del gestore).     
 
 * Metodo aggiornaCampi:    
+Metodo privato.    
+Permette il caricamento all'interno della ComboBox dei campi precedentemente inseriti in applicazione dal gestore (ottenendoli dal Database grazie all'ID del gestore).    
+
+*  Metodo aggiornaPrenotazioni:    
+Metodo privato.    
+Permette la corretta visualizzazione delle prenotazioni all'interno dello JScrollPane.    
+1. Vengono recuperate la selezioni (centro sportivo e campo) effettuate dal gestore nei menù a tendina.    
+2. Vengono recuperate dal Database le prenotazioni relative al campo (grazie all'ID del centro e alla selezione del campo).    
+3. Se non sono presenti prenotazioni, apparirà a schermo: "Nessuna prenotazione per questo campo".    
+4. Altrimenti, verranno visualizzate le diverse prenotazioni:    
+4.1: Viene indicata la data di prenotazione. Sono ordinate in ordine decrescente 
+
+   
+
+
 
 
 ### Classe **CustomMessage**     
