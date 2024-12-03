@@ -44,14 +44,12 @@ Metodi per GUI:
 *  Costruttore di BackgroundPanel:    
 1. Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source _Look and Feel_ per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati in questo progetto sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
 2. Per la gestione delle varie viste viene creato un "Card Layout", attraverso il quale si possono mostrare i pannelli desiderati al momento opportuno.  
-3. Vengono poi creati i pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_ ...... . Si aggiungono quindi i pannelli al "_Card Layout_" attraverso istruzioni del tipo:   
-```  _cardPanel.add(NomePannello, "Nome")_ ``` .  La vista principale viene direttamente mostrata.    
+3. Vengono poi creati i pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_ ...... . Si aggiungono quindi i pannelli al "_Card Layout_" attraverso istruzioni del tipo: La vista principale viene direttamente mostrata.    
 4. Viene impostato il layout della finestra:    
-```  _setLayout(new BorderLayout()); add(cardPanel, BorderLayout.CENTER);_  ```      
 ***
 *  Metodo createHomePanel:   
 Metodo privato.     
-1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso il comando '''g.drawImage(...)'''.    
+1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso il comando     
 2. Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero; alla scritta viene applicato il font SanSerif grassetto a dimensione 100, vengono poi definite le misure, il colore del font e la bordatura nera della scritta.  
 Sono state anche delle linee di codice per rendere l'ombra della scritta più visibile e per sfumare leggermente i colori.   
 4. Successivamente viene implementata la scritta lampeggiante "Clicca ovunque per continuare" (impostata in maiuscolo) che chiede all'utente di eseguire l'azione riportata per accedere all'applicazione. Il font è "Montserrat", il colore è nero in grassetto:    
@@ -59,7 +57,7 @@ Si imposta quindi il timer di lampeggiamento della scritta a 800ms visibile e 20
 
 5. Viene caricata l'immagine sfocata e impostata come sfondo della finestra.                       
 6. Si aggiunge il _mouseListener_ per il click del mouse da parte dell'utente, l'azione associata al listener è:     
-```cardLayout.show(cardPanel, "main")```  per mostrare la schermata principale dell'applicazione.                
+  per mostrare la schermata principale dell'applicazione.                
    
 ***
 
@@ -74,11 +72,7 @@ Metodo privato e annidato con metodo paintComponent:
 5.2: Passando alla riga successiva, è presente il bottone di "_login_", che permette il login sia ai giocatori che ai gestori (riconosciuti in base alle loro credenziali collegate nel Database).
 5.3: Infine, nell'ultima riga, è presente il bottone "_Quit_", che permette all'utente di uscire dall'applicazione.  
 Tutti i pulsanti sono implementati similmente tranne che per l'azione da eseguire al click e in alcuni il colore e la dimensione; su tutti è implementato il cambio del colore al passaggio del cursore. I pulsanti vengono creati ed aggiunti con questa tipologia di codice:  `
-	    gbc.gridx = x; //numero colonna
-	    gbc.gridy = y;//numero riga
-	    JButton button= createFlatButton("Scritta button", //creazione button
-	        e -> cardLayout.show(cardPanel, "pannello desiderato"), largeButtonSize); //inserimento azione da eseguire
-	    panel.add(registerGestoreButton, gbc); //aggiunta al layout`
+	
 ***
 
 *  Metodo showPanel:    
@@ -134,23 +128,6 @@ Nel caso del gestore:
 2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):      
 2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "_Nome_", "_Cognome_", "_DataNascita_", "_Email_", "_Username_", "_Password_", "_Certificazione_", "_Competenze_".     
 2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "_Password_" è un JPasswordField, mentre "_DataNascita_" è visualizzato come un calendario (preceduto da: "_Seleziona da calendario_"), realizzato con le seguenti istruzioni:     
-```      
-UtilDateModel model = new UtilDateModel();
-	            Properties properties = new Properties();
-	            properties.put("text.today", "Giorno");
-	            properties.put("text.month", "Mese");
-	            properties.put("text.year", "Anno");
-	            // Crea il pannello del selettore di data
-	            JDatePanelImpl datePanel = new JDatePanelImpl(model, properties);
-	            // Crea il date picker con il formatter personalizzato
-	            JDatePickerImpl datePicker = new JDatePickerImpl(datePanel, new DateLabelFormatter());
-	            datePicker.getJFormattedTextField().setFont(new Font("Arial", Font.PLAIN, 18));
-
-	            inputField = datePicker;
-	        } else {
-	            inputField = new JTextField(20);
-	        }      
-```      
 Se invece l'utente a volersi registrare è un giocatore:     
 1. Viene impostato lo sfondo e il GridBagLayout. Viene aggiunto il titolo "Registrazione Giocatore" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).             
 2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):     
@@ -159,23 +136,7 @@ Se invece l'utente a volersi registrare è un giocatore:
 3. Successivamente, alla penultima riga del GridBagLayout è presente il pulsante "_Register_" (creato tramite metodo createFlatButton, con specifiche di colore, dimensione, font), che permette la lettura ed il salvataggio dei dati inseriti dall'utente all'interno del Database, consentendogli così di accedere alle funzionalità dell'applicazione. Per gli accessi futuri all'utente sarà chiaramente necessario effettuare solo il login. Inoltre:      
 3.1: Vengono controllati i campi di input affinche non ce ne siano di vuoti (o erroneamente compilati). In caso di errore viene visualizzato il messaggio: "_Tutti i campi devono essere compilati!_" (restituisce _false_).          
 3.2: Viene controllato se lo "_Username_" appena inserito sia già presente nel Database, in caso affermativo viene visualizzato il messaggio: "_Lo username 'Username' è già in uso!_" (restituisce _false_). Di seguito le relative istruzioni:     
-```    
-String sql = "SELECT Password FROM Gestore WHERE Username ='" + username +
-	                             "' UNION SELECT Password FROM Giocatore WHERE Username ='" + username + "'";
-	                String ris = "";
-	                try (Connection conn = DriverManager.getConnection(url)) {
-	                    ris = DataBase.eseguiSelect(conn, sql);
-	                } catch (SQLException ex) {
-	                    ex.printStackTrace();
-	                    CustomMessage.show("Errore di connessione al DataBase", "Errore", false);
-	                    return;
-	                }
 
-	                if (!ris.isEmpty()) {
-	                	CustomMessage.show("Lo username '" + username + "' è già in uso!", "Errore", false);
-	                    return;
-	                }
-```       
 4. Se la registrazion è andata a buon fine, comparirà a schermo il messaggio: "_Registrazione completata per il Gestore!_" oppure "_Registrazione completata per il Giocatore!_" (restituisce _true_). Altrimenti verrà visualizzato: "_Errore durante la registrazione_" (restituisce _false_).     
 5. Infine, all'ultima riga è presente il bottone "_Back_", che permette all'utente di tornare alla schermata principale dell'applicazione (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
@@ -203,12 +164,7 @@ Questa metodo permette la generazione di un pannello di login per l'utente, dove
 2.2: Vengono implementati i corrispettivi campi di testo da riempire con le informazioni dell'utente (JTextFiled per "_Username_" e JPasswordField per "_Password_").     
 3. Alla penultima riga del GridBagLayout compare il pulsante "_Login_" che permette il login all'interno dell'applicazione. Una volta che l'utente interagisce con il bottone, vengono controllati i campi affinchè non siano vuoti, e viene richiamato il metodo ValidateCredentials che, accedendo al Database, controlla la corrispondenza dei dati inseriti con quelli registrati precedentemente.     
 4. Se il login è effettuato correttamente, apparirà a schermo: "_Login effettuato con successo!_" e verrà mostrato di conseguenza il corrispettivo pannello a secondo che il ruolo dell'utente sia "_Gestore_" o "_Giocatore_" (il ruolo dell'utente viene ottenuto tramite il database). Al contrario, apparirà il messaggio di errore: "_Username o Password errati!_" e l'utente potrà inserire nuovamente i dati.    
-```
-String ruolo = Utente.getRuoloUtente(username, password); // Funzione per ottenere il ruolo dal database
-	                    
-	                    login(username, ruolo);
-	                    Utente.login(username, password);     
-```     
+
 5. Infine, all'ultima riga è presente il bottone "_Back_", che permette all'utente di tornare alla schermata principale dell'applicazione (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
@@ -237,9 +193,7 @@ Metodo protetto statico.
 
 * Costruttore Login:     
 1. Esegue il login (e aggiorna ModificaCentroPanel):       
-```    
-Sessione.login(username, tipologia);   
-```      
+      
 
 ***
 
@@ -247,39 +201,7 @@ Sessione.login(username, tipologia);
 Metodo privato statico.    
 1. Permette l'accesso al Database controllando che i campi inseriti dall'utente all'interno del pannello di login corrispondano a quelli già presenti (nel Database). In particolare: 
 1.1: Si connette al Database utilizzando l'url.    
-1.2: Con una query cerca se esistono i dati inseriti dall'utente. Ritorna _true_ se esiste almeno un risultato. Ritorna _false _se le credenziali non sono valide o c'è stato un errore di connessione con il Database.     
-Codice:     
-
-```    
-String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db";
-
-	    String query = "SELECT COUNT(*) FROM (" +
-	                   "    SELECT Username, Password FROM Gestore " +
-	                   "    UNION ALL " +
-	                   "    SELECT Username, Password FROM Giocatore" +
-	                   ") AS Utenti " +
-	                   "WHERE Username = ? AND Password = ?";
-
-	    try (Connection conn = DriverManager.getConnection(url)) {
-	        try (PreparedStatement pstmt = conn.prepareStatement(query)) {
-	            pstmt.setString(1, username);
-	            pstmt.setString(2, password);
-
-	            ResultSet rs = pstmt.executeQuery();
-	            if (rs.next()) {
-	                return rs.getInt(1) > 0; // Ritorna true se esiste almeno un risultato
-	            }
-	        }
-	    } catch (SQLException e) {
-	        JOptionPane.showMessageDialog(null,
-	            "Errore nel connettersi al database: " + e.getMessage(),
-	            "Errore",
-	            JOptionPane.ERROR_MESSAGE);
-	        e.printStackTrace();
-	    }
-	    return false;
-```     
- 
+1.2: Con una query cerca se esistono i dati inseriti dall'utente. Ritorna _true_ se esiste almeno un risultato. Ritorna _false _se le credenziali non sono valide o c'è stato un errore di connessione con il Database.    
 
 ***
 
@@ -331,11 +253,6 @@ Metodo privato.
 3.1: A sinistra sono presenti 3 etichette che indicano l'input che il gestore dovrà inserire, dall'alto verso il basso: "_NomeCentro_", "_Provincia_", "_Comune_".      
 3.2: Sulla destra vengono invece creati i rispettivi campi di testo (JTextField) che verranno riempiti dalle informazioni inserite dal gestore.     
 4. Per salvare le informazioni inserite, e di conseguenza il centro sportivo nel suo insieme, il gestore dovrà premere il pulsante "_Inserisci Centro_", situato alla penultima riga del GridBagLayout. All'interazione con quest'ultimo, verranno recuperati i dati inseriti dal gestore e verranno inseriti nel Database. Inoltre è presente un controllo che verifica che tutti i campi siano stati compilati:       
-```      
-if (nomeCentro.isEmpty() || provincia.isEmpty() || comune.isEmpty()) {
-                    JOptionPane.showMessageDialog(this, "Compila tutti i campi!", "Errore", JOptionPane.ERROR_MESSAGE);
-                    return;
-```     
  In caso di inserimento corretto, apparirà a schermo: "Centro inserito correttamente!".    
 5. Nel caso in cui il gestore voglia inserire uno o più un campi sportivi, è presente il bottone "_Inserisci Campo_". Una volta interagito con quest'ultimo, comparirà a schermo una finestra dove:     
 5.1: Sulla sinistra sono presenti 5 etichette, dall'alto verso il basso: "_Tipologia Campo_", "_CostoOraNotturna_", "_CostoOraDiurna_", "_Lunghezza_", "_Larghezza_".           
@@ -588,8 +505,6 @@ Metodo pubblico statico.
 Permette l'implementazione di una finestra di messaggio che compare dopo aver eseguito correttamente e con successo diverse azioni, quali: registrazione, login, ecc.      
 1. Vengono impostate specifiche per la finestra, come: dimensione della finestra, colore di sfondo della finestra (verde per successo, rosso per fallimento), finestra sempre in primo piano (sempre visibile sul resto delle finestre), logo (corrispondente al logo dell'applicazione).         
 2. Il messaggio varia a seconda del metodo da cui viene richiamata. Ad esempio, nel caso di effettuazione corretta del login, apparirà a schermo: "_Login effettuato con successo!_".     
-<img width="289" alt="image" src="https://github.com/user-attachments/assets/2f04d3aa-9e95-40d8-a5e0-57c962787f78"> 
-<img width="290" alt="image" src="https://github.com/user-attachments/assets/f18f579d-f000-4742-a609-c72ec767426c">      
       
 3. Viene poi generato un pannello trasparente (per adattarsi al colore dello sfondo) sui cui è centrato un bottone "_OK_", che una volta premuto permette di proseguire nell'utilizzo dell'applicazione (sono definite poi varie specifiche per il pulsante).     
 
