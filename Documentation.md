@@ -491,13 +491,36 @@ Permette il raggruppamento delle prenotazioni giorno per giorno (definendo una m
 
 * Metodo paintComponent:      
 Metodo protetto.     
-Permette l'effettivo disegno dello sfondo e del pannello di scorrimento.     
+Permette l'effettivo disegno dello sfondo e del pannello di scorrimento.      
   
+***
 
-   
+### Classe **InserisciPrenotazionePanel**     
+* Costruttore InserisciPrenotazionePanel:    
+Permette la generazione di un pannello dedicato al giocatore, dove quest'ultimo è in grado di effettuare una (o più) prenotazioni ad uno (o più) campi sportivi.     
+1. Viene caricata l'immagine di sfondo e viene impostato il GridBagLayout.    
+2. Viene inserito il titolo: "Inserisci Prenotazione".     
+3. Vengono implementati due bottoni, in ordine:    
+3.1: sulla seconda riga del GridBagLayout, compare il bottone "Seleziona Centro", che permette al giocatore di selezionare il centro sportivo sul quale effettuare la prenotazione.    
+3.2: sulla terza riga, compare il pulsante "Seleziona Campo", che permette la selezione di un campo tra quelli appartenenti al centro sportivo precedentemente selezionato.    
+4. Successivamente sono implementate 3 etichette, ordinatamente: "Data:", "Ora Inizio:", "Ora Fine:".
+5. Per inserire i dati della prenotazione vengono generati:    
+5.1: un date picker per l'attributo "Data".    
+5.2: due spinner per gli attributi "Ora Inizio" ed "Ora Fine".    
+6. Successivamente, alla penultima riga del GridBagLayout, si trova il bottone "Riepilogo", che consente al giocatore di visualizzare un riassunto della prenotazione. Questo gli permette di controllare le informazioni inserite e se necessario modificarle.    
+7. Infine, all'ultima riga, è presente il pulsante "Back", che permette al giocatore di tornare alla schermata precedente.     
 
+***
 
+* Metodo ApriSelezioneCentroDialog:     
+Metodo privato.    
+Permette l'apertura della finestra per la selezione dei centri sportivi sui quali effettuare la prenotazione.     
+1. Vengono caricate le provincie ed i comuni ed inserite all'interno del menù a tendina.     
+2. Per ogni provincia selezionata, vengono visualizzati i centri sportivi memorizzati in applicazione.   
 
+***
+
+* Metodo ApriSelezioneCampoDialog:   
 
 ### Classe **CustomMessage**     
 * Metodo show:    
