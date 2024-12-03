@@ -112,9 +112,9 @@ Le risorse tecnologiche utilizzate sono le seguenti:
 -	DB Browser (SQLite) per il DataBase
 -	Java Swing e SwingX per la parte di GUI
 -	Papyrus per la modellazione e i grafici UML
--	GitHub per il versioning e la gestione collaborativa del repository
--       Junit per il testing  
-
+-	GitHub per il versioning e la gestione collaborativa del repository  
+-	Junit per il testing  
+    
 Vengono inoltre impiegate delle risorse materiali, ovvero i portatili dei tre studenti ed i loro tablet, oltre che i testi del corso di ingegneria del software (software engineering e UML@Classroom)  
 
 Le risorse economiche non rientrano in questo project plan in quanto vengono utilizzate piattaforme e strumenti open source o comunque gratuite e il progetto è a scopo accademico.  
