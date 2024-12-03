@@ -16,9 +16,13 @@ In questo Sprint il team si è focalizzato principalmente sulla creazione di dia
 (La spiegazione dettagliata di essi verrà fornita nel capitolo 3.1).   
   
 Inoltre si sono spesi tempo ed energie, prima della fase di programmazione, nella stesura del file di testo "Documentazione", in particolare sono stati sviluppati i capitoli 1 ("Gestione del progetto") e 2 ("Requisiti") con i rispettivi sotto-capitoli. In più, come appena ribadito, il capitolo 3.1 è già in fase di scrittura dato che man mano che vengono creati i diagrammi essi vengono dettagliatamente documentati nel suddetto capitolo.
-### 1.3	Bozza GUI e implementazione DB
-17/11/2024 - 24/11/2024    
+### 1.3 Bozza GUI e implementazione DB   
+17/11/2024 - 24/11/2024   
 In questo Sprint si sono dedicate molte energie per il perfezionamento dei primi due capitoli della documentazione, inoltre il team si è focalizzato molto sulla creazione di una prima bozza di interfaccia grafica: dopo aver scelto accuratamente il logo e lo sfondo dell'interfaccia è stata implementata una schermata di esso sfocata con la scritta "Clicca ovunque per continuare", una volta cliccato con il mouse la sfocatura scompare e al suo posto si presentano tre bottoni uno per il login e due per i due casi di registrazione (Gestore e Giocatore). In questa fase ci si è fermati fino all'inserimento dei dati nella fase di register e login con conseguente controllo della correttezza di essi. Per fare ciò il team di sviluppo ha deciso di utilizzare DB Browser for SQLite che ha permesso di avere un DataBase su cui affidarsi per le uniche operazioni implementate finora, ovvero login e register (maggiori dettagli sull'interfaccia grafica verranno forniti nel capitolo 2.2 ("Requisiti GUI").
+
+### 1.4 Implementazione GUI   
+25/11/2024 - 05/12/2024   
+In questo sprint più lungo degli altri si ha lavorato moltissimo sull'interfaccia grafica e ovviamente sull'aggiunta, ove necessario, di metodi utili per il lato grafico. Il team non si è limitato a fare un'interfaccia basilare, ma ha investito molte energie per renderla quantomeno gradevole alla vista oltre a essere ovviamente funzionale. Sono state implementate tutte le funzionalità del software, ciononostante manca ancora un'ultima fase di verifica e l'inserimento di ulteriori vincoli per evitare lo svilupparsi di errori anomali.   
     
    
 È stato creato un diagramma delle classi UML utilizzando Papyrus su Eclipse per generare una prima bozza di codice Java da cui poi si è sviluppato il codice completo.  
