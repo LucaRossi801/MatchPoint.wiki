@@ -374,8 +374,6 @@ Metodo protetto.
 
 ***
 
-*
-
 ### Classe **ModificaCampoPanel**      
 * Costruttore ModificaCampoPanel:     
 Permette la modifica o l'eliminazione di un campo appartenente al centro sportivo selezionato nel pannello precedente.     
@@ -420,15 +418,15 @@ Permette l'effettiva aggiunta dei campi nel menù a tendina.
 Metodo privato.    
 Permette l'effettivo aggiornamento dei dati relativi al campo (aggiorna anche lo switch per l'attributo "_Coperto_").     
 
-*
+***
 
-Metodo eliminaCampo:     
+* Metodo eliminaCampo:     
 Metodo privato.     
 Permette l'eliminazione del campo selezionato nella ComboBox (dal Database  di conseguenza dall'applicazione). Se l'eliminazione è andata a buon fine, comparirà a schermo: "_Campo eliminato correttamente!_", altrimenti: "__Errore nell'eliminazione del campo__".      
 
-*
+***
 
-Metodo salvaModificheCampo:     
+* Metodo salvaModificheCampo:     
 Metodo privato.    
 Permette l'aggiornamento delle modifiche eseguite ai dati relativi al campo selezionato e il loro salvataggio nel Database. In caso di esecuzione positiva, apparirà a schermo: "_Modifiche salvate con successo_", altrimenti: "_Errore nel salvataggio delle modifiche_".     
 
@@ -454,13 +452,19 @@ Permette il corretto caricamento e formattazione delle immagini (icone) poste pr
 * Classe annidata "ModernScrollBarUI":     
 Permette la personalizzazione della sbarra di scorrimento presente nel JScrollPane (per la visualizzazione delle prenotazioni).    
 
+***
+
 * Metodo caricaCentriSportivi:     
 Metodo privato.     
 Permette il caricamento all'interno della ComboBox dei centri sportivi precedentemente inseriti in applicazione dal gestore (ottenendoli dal Database grazia all'ID del gestore).     
 
+***
+
 * Metodo aggiornaCampi:    
 Metodo privato.    
 Permette il caricamento all'interno della ComboBox dei campi precedentemente inseriti in applicazione dal gestore (ottenendoli dal Database grazie all'ID del gestore).    
+
+***
 
 *  Metodo aggiornaPrenotazioni:    
 Metodo privato.    
@@ -489,6 +493,8 @@ Permette la creazione di un pannello per la rappresentazione delle prenotazioni 
 Metodo privato.    
 Permette il raggruppamento delle prenotazioni giorno per giorno (definendo una mappa di: _Stringhe_, _Lista di prenotazioni_).     
 
+***
+
 * Metodo paintComponent:      
 Metodo protetto.     
 Permette l'effettivo disegno dello sfondo e del pannello di scorrimento.      
@@ -501,14 +507,14 @@ Permette la generazione di un pannello dedicato al giocatore, dove quest'ultimo 
 1. Viene caricata l'immagine di sfondo e viene impostato il GridBagLayout.    
 2. Viene inserito il titolo: "Inserisci Prenotazione".     
 3. Vengono implementati due bottoni, in ordine:    
-3.1: sulla seconda riga del GridBagLayout, compare il bottone "Seleziona Centro", che permette al giocatore di selezionare il centro sportivo sul quale effettuare la prenotazione.    
-3.2: sulla terza riga, compare il pulsante "Seleziona Campo", che permette la selezione di un campo tra quelli appartenenti al centro sportivo precedentemente selezionato.    
-4. Successivamente sono implementate 3 etichette, ordinatamente: "Data:", "Ora Inizio:", "Ora Fine:".
+3.1: sulla seconda riga del GridBagLayout, compare il bottone "_Seleziona Centro_", che permette al giocatore di selezionare il centro sportivo sul quale effettuare la prenotazione.    
+3.2: sulla terza riga, compare il pulsante "_Seleziona Campo_", che permette la selezione di un campo tra quelli appartenenti al centro sportivo precedentemente selezionato.    
+4. Successivamente sono implementate 3 etichette, ordinatamente: "_Data:_", "_Ora Inizio:_", "_Ora Fine:_".
 5. Per inserire i dati della prenotazione vengono generati:    
-5.1: un date picker per l'attributo "Data".    
-5.2: due spinner per gli attributi "Ora Inizio" ed "Ora Fine".    
-6. Successivamente, alla penultima riga del GridBagLayout, si trova il bottone "Riepilogo", che consente al giocatore di visualizzare un riassunto della prenotazione. Questo gli permette di controllare le informazioni inserite e se necessario modificarle.    
-7. Infine, all'ultima riga, è presente il pulsante "Back", che permette al giocatore di tornare alla schermata precedente.     
+5.1: un date picker per l'attributo "_Data_".    
+5.2: due spinner per gli attributi "_Ora Inizio_" ed "_Ora Fine_".    
+6. Successivamente, alla penultima riga del GridBagLayout, si trova il bottone "_Riepilogo_", che consente al giocatore di visualizzare un riassunto della prenotazione. Questo gli permette di controllare le informazioni inserite e se necessario modificarle.    
+7. Infine, all'ultima riga, è presente il pulsante "_Back_", che permette al giocatore di tornare alla schermata precedente.     
 
 ***
 
@@ -521,6 +527,28 @@ Permette l'apertura della finestra per la selezione dei centri sportivi sui qual
 ***
 
 * Metodo ApriSelezioneCampoDialog:   
+Metodo privato.    
+Permette l'apertura della finestra per la selezione del campo sul quale effettuare la prenotazione (appaiono i campi appartenenti al centro sportivo selezionato inizialmente).    
+1. Viene recuperato l'ID del centro sportivo dal Database.    
+2. Vengono recuperati i campi appartenenti al centro sportivo dal Database.   
+3. Visualizza il campo/i selezionabili.    
+4. Il giocatore può uscire dalla finestra dopo la selezione con il pulsante "_Chiudi_", o con il pulsante "_X_" in alto a destra.    
+
+***
+
+* Metodo mostraRiepilogo:     
+Metodo privato.     
+Permette l'apertura della finestra di riepilogo dei dati della prenotazione.      
+1. Visualizza i dati della prenotazione appena inseriti, ordinatamente: "_Centro:_", "_Campo:_", "_Data:_".      
+2. Il giocatore può uscire dalla finestra premendo il bottone "_OK_".      
+
+***
+
+* Metodo CreateCustomSpinner:     
+Metodo privato.      
+Permette la generazione dei due spinner per la scelta dell'orario di inizio e di fine della prenotazione del campo.      
+
+***
 
 ### Classe **CustomMessage**     
 * Metodo show:    
