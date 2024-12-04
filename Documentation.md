@@ -550,6 +550,28 @@ Permette la generazione dei due spinner per la scelta dell'orario di inizio e di
 
 ***
 
+### Classe **SelezionaDialog**      
+* Costruttore SelezionaDialog:     
+Permette l'implementazione di una finestra tramite la quale il giocatore può selezionare il centro sportivo a partire dalla provincia.     
+1. Viene impostato il titolo della finestra e le dimensioni. Viene implementato il bottone "_X_" in alto a destra per l'uscita dalla finestra.          
+2. Vengono lette le provincie dal file CSV.     
+3. Vengono caricate le provincie in un ComboBox (e viene impostata la provincia iniziale per evitare che il ComboBox sia vuoto).     
+4. Viene generato un pannello intermedio contenente un JScrollPane per la visualizzazione dei centri sportivi.    
+5. Viene generato un pannello inferiore dove è presente il pulsante "_Chiudi_", che permette al giocatore di uscire dalla finestra.      
+
+***
+
+* Metodo aggiornaCentriPanel:      
+Metodo privato.      
+Permette l'implementazione di un panello per ogni singolo centro sportivo selezionabile (all'interno dello pannello a scorrimento).     
+1. Vengono definite della specifiche di dimensione del pannello (variabile in larghezza, fisse in altezza), margini, allineamenti.     
+2. Viene creato un bottone "_V_" per ogni singolo pannello (del centro sportivo) selezionabile, l'interazione conferma la scelta.      
+
+***
+
+### Classe **SelezionaCampoDialog**     
+* 
+ 
 ### Classe **CustomMessage**     
 * Metodo show:    
 Metodo pubblico statico.     
