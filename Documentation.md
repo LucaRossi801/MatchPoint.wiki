@@ -42,74 +42,79 @@ Spiegazione dei metodi utilizzati:
 Metodi per GUI:
 ###  Classe **BackgroundPanel** 
 *  Costruttore di BackgroundPanel:    
-1. Come prima operazione, viene impostato il tema "_FlatLaf_", una delle cross platform open source _Look and Feel_ per Java Swing. Permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati in questo progetto sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
-2. Per la gestione delle varie viste viene creato un "Card Layout", attraverso il quale si possono mostrare i pannelli desiderati al momento opportuno.  
-3. Vengono poi creati i pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_ ...... . Si aggiungono quindi i pannelli al "_Card Layout_" attraverso istruzioni del tipo: La vista principale viene direttamente mostrata.    
-4. Viene impostato il layout della finestra:    
-***
-*  Metodo createHomePanel:   
-Metodo privato.     
-1. Viene inizialmente disegnata l'immagine sfocata che comparirà all'apertura dell'applicazione attraverso il comando     
-2. Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero; alla scritta viene applicato il font SanSerif grassetto a dimensione 100, vengono poi definite le misure, il colore del font e la bordatura nera della scritta.  
-Sono state anche delle linee di codice per rendere l'ombra della scritta più visibile e per sfumare leggermente i colori.   
-4. Successivamente viene implementata la scritta lampeggiante "Clicca ovunque per continuare" (impostata in maiuscolo) che chiede all'utente di eseguire l'azione riportata per accedere all'applicazione. Il font è "Montserrat", il colore è nero in grassetto:    
-Si imposta quindi il timer di lampeggiamento della scritta a 800ms visibile e 200ms non visibile.
+1. Come prima operazione, viene impostato il tema "_FlatLaf_", che permette di ottenere un'interfaccia semplice, chiara ed elegante. I temi utilizzati in questo progetto sono (_FlatLaf_) _Light_ e (_FlatLaf_) _Dark_.    
+2. Per la gestione delle varie viste viene creato un `Card Layout`, attraverso il quale si possono mostrare i pannelli desiderati al momento opportuno.  
+3. Vengono poi creati i pannelli per la gestione delle viste, in particolare: _homePanel, mainPanel, loginPanel, playerRegisterPanel, managerRegisterPanel_. Si aggiungono quindi i pannelli al `Card Layout`. La vista principale viene direttamente mostrata.    
+4. Viene impostato il layout del pannello come `Border Layout`.         
 
+***
+
+*  Metodo createHomePanel:   
+Metodo privato annidato con metodo paintComponent.     
+1. Viene inizialmente disegnata l'immagine sfocata di sfondo che comparirà all'apertura dell'applicazione. 
+2. Si procede col disegno della scritta "MATCHPOINT" in alto, centrata, con contorno nero; alla scritta viene applicato il font "_SanSerif_" applicato a grassetto, con dimensione 100 pixel. Vengono poi definite le misure, il colore del font e la bordatura nera della scritta. 
+Viene resa l'ombra della scritta più visibile e sfumati leggermente i colori.    
+4. Successivamente viene implementata la scritta lampeggiante "_Clicca ovunque per continuare_" (impostata in maiuscolo) che suggerisce all'utente di interagire con un qualsiasi punto del pannello per accedere all'applicazione. Il font è "Montserrat", applicato in grassetto, con colore nero.     
+Si imposta quindi il timer di lampeggiamento della scritta a 800ms visibile e 200ms non visibile.     
 5. Viene caricata l'immagine sfocata e impostata come sfondo della finestra.                       
-6. Si aggiunge il _mouseListener_ per il click del mouse da parte dell'utente, l'azione associata al listener è:     
-  per mostrare la schermata principale dell'applicazione.                
+6. Si aggiunge il _mouseListener_ per il click del mouse da parte dell'utente che permette il passaggio alla vista principale.        
    
 ***
 
 * Metodo createMainPanel:     
-Metodo privato e annidato con metodo paintComponent:   
-1.   Si crea un pannello a griglia di tipo `GridBagLayout` per la gestione ottimale degli spazi. 
-2.   Viene quindi disegnata l'immagine di sfondo (nitida) e visualizzata la scritta con il nome del programma (avente le medesime caratteristiche della precedente vista);    
-             
-3. All'interno del metodo principale viene caricata l'immagine di sfondo e viene impostato il GridBagLayout con alcuni vincoli di spazio e margini.
-4. Si procede con l'implementazione dei 5 bottoni che determinano le azioni da eseguire nel programma. Viene inizialmente creato uno spazio vuoto, ottenuto grazie all'implementazione di un pannello invisibile (per distaccare il nome dell'applicazione dai pulsanti sottostanti).    
-5.1: Andando in ordine, sulla prima riga del GridBagLayout, compaiono due bottoni, uno accanto all'altro: "_registerGiocatore_" e "_registerGestore_", che permettono la registrazione dei Giocatori e dei Gestori.
-5.2: Passando alla riga successiva, è presente il bottone di "_login_", che permette il login sia ai giocatori che ai gestori (riconosciuti in base alle loro credenziali collegate nel Database).
-5.3: Infine, nell'ultima riga, è presente il bottone "_Quit_", che permette all'utente di uscire dall'applicazione.  
-Tutti i pulsanti sono implementati similmente tranne che per l'azione da eseguire al click e in alcuni il colore e la dimensione; su tutti è implementato il cambio del colore al passaggio del cursore. I pulsanti vengono creati ed aggiunti con questa tipologia di codice:  `
+Metodo privato annidato con metodo paintComponent:    
+1. Viene quindi disegnata l'immagine di sfondo (nitida) e visualizzato il titolo del programma (avente le medesime caratteristiche della precedente vista).           
+2. Si crea un pannello a griglia di tipo `GridBagLayout` per la gestione ottimale degli spazi.    
+3. All'interno del metodo principale viene caricata l'immagine di sfondo.     
+4. Si procede con l'implementazione dei 5 bottoni che determinano le azioni da eseguire nel programma. Viene inizialmente creato uno spazio vuoto, ottenuto grazie all'implementazione di un pannello invisibile (per distaccare il nome dell'applicazione dai pulsanti sottostanti).     
+5.1: Andando in ordine, sulla prima riga del `GridBagLayout`, compaiono due bottoni, uno accanto all'altro: "_registerGiocatore_" e "_registerGestore_", che permettono la registrazione dei Giocatori e dei Gestori.      
+5.2: Passando alla riga successiva, è presente il bottone di "_login_", che permette il login sia ai giocatori che ai gestori (riconosciuti in base alle loro credenziali collegate nel Database).     
+5.3: Infine, nell'ultima riga, è presente il bottone "_Quit_", che permette all'utente di uscire dall'applicazione.       
+Tutti i pulsanti sono implementati similmente (con variazioni di colore e dimensione); su tutti è implementato il cambio del colore al passaggio del cursore.     
 	
 ***
 
 *  Metodo showPanel:    
 Metodo statico protetto.    
-1. Questo metodo statico permette di mostrare un pannello presente nel card layout dato il suo nome, è statico perchè può essere invocato da classi esterne a BackgroundPanel
+Permette di mostrare un pannello presente nel card layout dato il suo nome; è statico perché può essere invocato da classi esterne a BackgroundPanel.       
 
 ***
 
 *   Metodo createFlatButton:    
 Metodo statico pubblico.    
-1. Il metodo in questione comporta un aggiornamento dei pulsanti per renderli compatibili con il tema "_FlatLaf_". è statico perchè può essere invocato da classi esterne e BackgroundPanel. 
-2. Viene anche aggiunto il _listener_ per i bottoni.      
+Permette un aggiornamento dei pulsanti per renderli compatibili con il tema "_FlatLaf_". È statico perché può essere invocato da classi esterne e BackgroundPanel.    
+1. Vengono impostate le specifiche grafiche dei bottoni:     
+1.1: Forma ad angoli arrotondati.  
+1.2: Dimensione personalizzata.       
+1.3: Colore di sfondo.     
+1.4: Colore e font del testo.     
+1.5:  Cambiamento di colore al passaggio del mouse.     
 
 ***
 
 ### Classe **HomePage**      
 * Metodo main:    
-Metodo pubblico statico annodato con metodo run.    
+Metodo pubblico statico annodato con metodo "run".    
 Permette l'avvio dell'interfaccia utente.     
 
 ***
 
 * Costruttore HomePage:    
-Richiama metodo initialize.     
+Richiama metodo "initialize" per la generazione della vista principale.     
 
 ***
 
 * Metodo initialize:    
 Metodo pubblico.    
-1. Verifica e carica l'icona dell'applicazione.    
+Permette il caricamento dell'icona e il centramento della finestra a schermo.    
+1. Viene verificata e caricata l'icona dell'applicazione.    
 2. Genera il BackgroundPanel.    
 
 ***
 
 * Metodo createLoginPanel:    
 Metodo privato.    
-1. Permette la creazione del pannello di login.    
+Permette la creazione del pannello di login.    
 
 ***
 
@@ -122,9 +127,9 @@ Metodo privato.
 ### Classe **Register**     
 * Metodo createRegisterPanel:     
 Metodo protetto statico annidato a metodo paintComponent.    
-Permette di generare un pannello per la registrazione dell'utente, con delle differenze se quest'ultimo ha il ruolo di "Gestore" o "Giocatore".   
-Nel caso del gestore:             
-1. Viene impostato lo sfondo e il GridBagLayout. Viene aggiunto il titolo "Registrazione Gestore" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).        
+Permette di generare un pannello per la registrazione dell'utente, con varie differenze se quest'ultimo ha il "ruolo" di Gestore o Giocatore.   
+° Nel caso del gestore:             
+1. Viene impostato lo sfondo e il `GridBagLayout`. Viene aggiunto il titolo "Registrazione Gestore" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).        
 2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):      
 2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "_Nome_", "_Cognome_", "_DataNascita_", "_Email_", "_Username_", "_Password_", "_Certificazione_", "_Competenze_".     
 2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "_Password_" è un JPasswordField, mentre "_DataNascita_" è visualizzato come un calendario (preceduto da: "_Seleziona da calendario_"), realizzato con le seguenti istruzioni:     
