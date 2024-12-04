@@ -132,31 +132,30 @@ Permette di generare un pannello per la registrazione dell'utente, con varie dif
 1. Viene impostato lo sfondo e il `GridBagLayout`. Viene aggiunto il titolo "_Registrazione Gestore_" con specifiche di font, dimensione, colore. Viene connessione il Database.        
 2. Viene implementata una `map` per gestire e visualizzare le etichette ed i campi di input:           
 2.1: Sulla colonna di sinistra vengono generate le etichette, in ordine dall'alto al basso: "_Nome_", "_Cognome_", "_DataNascita_", "_Email_", "_Username_", "_Password_", "_Certificazione_", "_Competenze_" (con font: "Montserrat", applicato in grassetto, con dimensione pari a 24 pixel).     
-2.2: Sulla colonna di destra vengono generati i campi di input (`JComponent InputField`) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare il campo "_Password_" è un `JPasswordField`, mentre "_DataNascita_" è visualizzato come un calendario (all'interno del campo di testo compare: "_Seleziona da calendario_").           
+2.2: Sulla colonna di destra vengono generati i campi di input (`JComponent InputField`) che dovranno essere riempiti dal Gestore con le rispettive informazioni. In particolare il campo "_Password_" è un `JPasswordField`, mentre "_DataNascita_" è visualizzato come un calendario (all'interno del campo di testo compare: "_Seleziona da calendario_").           
 | Nel caso del Giocatore: |   
-1. Viene impostato lo sfondo e il `GridBagLayout`. Viene aggiunto il titolo "_Registrazione Giocatore_" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).             
-2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):     
-2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "_Nome_", "_Cognome_", "_DataNascita_", "_Email_", "_Username_", "_Password_", "_NomeSquadra_".    
-2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "_Password_" è un JPasswordField, mentre "_DataNascita_" è visualizzato come un calendario (preceduto da: "Seleziona da calendario", stesse istruzioni utilizzate per il gestore).    
-3. Successivamente, alla penultima riga del GridBagLayout è presente il pulsante "_Register_" (creato tramite metodo createFlatButton, con specifiche di colore, dimensione, font), che permette la lettura ed il salvataggio dei dati inseriti dall'utente all'interno del Database, consentendogli così di accedere alle funzionalità dell'applicazione. Per gli accessi futuri all'utente sarà chiaramente necessario effettuare solo il login. Inoltre:      
-3.1: Vengono controllati i campi di input affinche non ce ne siano di vuoti (o erroneamente compilati). In caso di errore viene visualizzato il messaggio: "_Tutti i campi devono essere compilati!_" (restituisce _false_).          
-3.2: Viene controllato se lo "_Username_" appena inserito sia già presente nel Database, in caso affermativo viene visualizzato il messaggio: "_Lo username 'Username' è già in uso!_" (restituisce _false_). Di seguito le relative istruzioni:     
-
-4. Se la registrazion è andata a buon fine, comparirà a schermo il messaggio: "_Registrazione completata per il Gestore!_" oppure "_Registrazione completata per il Giocatore!_" (restituisce _true_). Altrimenti verrà visualizzato: "_Errore durante la registrazione_" (restituisce _false_).     
-5. Infine, all'ultima riga è presente il bottone "_Back_", che permette all'utente di tornare alla schermata principale dell'applicazione (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
+1. Viene impostato lo sfondo e il `GridBagLayout`. Viene aggiunto il titolo "_Registrazione Giocatore_" con specifiche di font, dimensione, colore. Avviene una connessione con il Database.             
+2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input:          
+2.1: Sulla colonna di sinistra vengono generate le etichette, in ordine dall'alto al basso: "_Nome_", "_Cognome_", "_DataNascita_", "_Email_", "_Username_", "_Password_", "_NomeSquadra_" (con font: "Montserrat", applicato in grassetto, con dimensione pari a 24 pixel).    
+2.2: Sulla colonna di destra vengono generati i campi di input (`JComponent InputField`) che dovranno essere riempiti dal Giocatore con le rispettive informazioni. In particolare "_Password_" è un `JPasswordField`, mentre "_DataNascita_" è visualizzato come un calendario (all'interno del campo di testo compare: "_Seleziona da calendario_").    
+3. Successivamente, alla penultima riga del `GridBagLayout` viene aggiunto il pulsante "_Register_" (creato tramite metodo "createFlatButton", con specifiche di colore, dimensione, font), che permette la lettura ed il salvataggio dei dati inseriti dall'utente all'interno del Database, consentendogli così di accedere alle funzionalità dell'applicazione. Per gli accessi futuri all'utente sarà chiaramente necessario effettuare solo il login. Inoltre:      
+3.1: Vengono controllati i campi di input affinche non ce ne siano di vuoti (o erroneamente compilati). In caso di errore viene visualizzato il messaggio: "_Tutti i campi devono essere compilati!_".          
+3.2: Viene controllato se lo "_Username_" appena inserito sia già presente nel Database, in caso affermativo viene visualizzato il messaggio: "_Lo username 'Username' è già in uso!_".        
+4. Se la registrazion è andata a buon fine, comparirà a schermo il messaggio: "_Registrazione completata per il Gestore!_" oppure "_Registrazione completata per il Giocatore!_". Altrimenti verrà visualizzato: "_Errore durante la registrazione_".     
+5. Infine, all'ultima riga viene aggiunto il bottone "_Back_", che permette all'utente di tornare alla schermata principale dell'applicazione (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
 
 * Metodo createBackButton:     
 Metodo protetto statico.        
-1. Permette la creazione del bottone "_Back_" grazie a: createFlatButton. Vengono impostate specifiche di colore, dimensione, interazioni con il mouse.    
-2. Una volta che l'utente ci interagisce, svuota i campi del login e apre la schermata principale dell'applicazione.    
+Permette la creazione del bottone "_Back_" grazie a: createFlatButton. Vengono impostate specifiche di colore, dimensione, interazioni con il mouse.    
+1. Una volta che l'utente ci interagisce, svuota i campi del login e apre la schermata principale dell'applicazione.    
 
 ***
 
 * Metodo DateLabelFormatter:    
-Metodo pubblico statico che estende JFormattedTextField.AbstractFormatter.     
-1. Permette la formattazione dell'oggeto "_DataNascita_", dal formato: _yyyy-mm-dd_ (year-month-day) generato come stringa e poi convertito come oggetto Date, al formato: _dd-mm-yyyy_ (day-month-year).     
+Metodo pubblico statico.      
+1. Permette la formattazione dell'oggeto "_DataNascita_", dal formato: _yyyy-mm-dd_ (year-month-day) al formato: _dd-mm-yyyy_ (day-month-year).     
 
 ***
 
@@ -164,47 +163,44 @@ Metodo pubblico statico che estende JFormattedTextField.AbstractFormatter.
 * Metodo createLoginPanel:    
 Metodo protetto statico annidato con il metodo paintComponent.          
 Questa metodo permette la generazione di un pannello di login per l'utente, dove quest'ultimo dovrà inserire username e password per accedere alle altre sezioni personali dell'applicazione.       
-1. Viene impostato il GridBagLayout ed il titolo "_Login_" (con specifiche di font, dimensione e colore). Procedendo in ordine:      
+1. Viene impostato il `GridBagLayout` ed il titolo "_Login_" (con specifiche di font, dimensione e colore). Procedendo in ordine:      
 2.1: Compaiono a schermo due etichette, dall'alto verso il basso: "_Username_", "_Password_".     
-2.2: Vengono implementati i corrispettivi campi di testo da riempire con le informazioni dell'utente (JTextFiled per "_Username_" e JPasswordField per "_Password_").     
-3. Alla penultima riga del GridBagLayout compare il pulsante "_Login_" che permette il login all'interno dell'applicazione. Una volta che l'utente interagisce con il bottone, vengono controllati i campi affinchè non siano vuoti, e viene richiamato il metodo ValidateCredentials che, accedendo al Database, controlla la corrispondenza dei dati inseriti con quelli registrati precedentemente.     
-4. Se il login è effettuato correttamente, apparirà a schermo: "_Login effettuato con successo!_" e verrà mostrato di conseguenza il corrispettivo pannello a secondo che il ruolo dell'utente sia "_Gestore_" o "_Giocatore_" (il ruolo dell'utente viene ottenuto tramite il database). Al contrario, apparirà il messaggio di errore: "_Username o Password errati!_" e l'utente potrà inserire nuovamente i dati.    
-
+2.2: Vengono implementati i corrispettivi campi di testo da riempire con le informazioni dell'utente (`JTextFiled` per "_Username_" e `JPasswordField` per "_Password_").     
+3. Alla penultima riga del `GridBagLayout` compare il pulsante "_Login_" (creato tramite metodo "createFlatButton", con specifiche di colore, dimensione, font) che permette il login all'interno dell'applicazione. Una volta che l'utente interagisce con il bottone, vengono controllati i campi affinché non siano vuoti, e viene richiamato il metodo che, accedendo al Database, controlla la corrispondenza dei dati inseriti con quelli registrati precedentemente.     
+4. Se il login è effettuato correttamente, apparirà a schermo: "_Login effettuato con successo!_" e verrà mostrato di conseguenza il corrispettivo pannello a secondo che il ruolo dell'utente sia Gestore o Giocatore (il ruolo dell'utente viene ottenuto tramite il database). Al contrario, apparirà il messaggio di errore: "_Username o Password errati!_" e l'utente potrà inserire nuovamente i dati.    
 5. Infine, all'ultima riga è presente il bottone "_Back_", che permette all'utente di tornare alla schermata principale dell'applicazione (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
 
 * Metodo CheckEmptyFields:     
 Metodo privato statico.         
-1. Ottiene i campi del login e controlla se sono vuoti. In caso affermativo restituisce _false _e mostra:    
+1. Ottiene i campi del login e controlla se sono vuoti. In caso affermativo mostra:    
 1.1: "_Il campo 'Username' non può essere vuoto!_".     
 1.2: "_Il campo 'Password' non può essere vuoto!_".     
-2. Altrimenti restituisce _true_.     
 
 ***
 
 * Metodo resetFields:     
 Metodo pubblico statico.     
-1. Permette di svuotare i campi di login e/o password (a meno che non siano già vuoti).     
+Permette di svuotare i campi di login e/o password (a meno che non siano già vuoti).     
 
 ***
 
 * Metodo CreateBackButton:     
 Metodo protetto statico.        
-1. Permette la creazione del bottone "_Back_" grazie a: createFlatButton. Vengono impostate specifiche di colore, dimensione, interazioni con il mouse.    
+1. Permette la creazione del bottone "_Back_" grazie al metodo "createFlatButton". Vengono impostate specifiche di colore, dimensione, interazioni con il mouse.    
 2. Una volta che l'utente ci interagisce, svuota i campi del login e apre la schermata principale dell'applicazione.     
 
 ***
 
 * Costruttore Login:     
-1. Esegue il login (e aggiorna ModificaCentroPanel):       
-      
-
+1. Esegue il login.            
+ 
 ***
 
 * Metodo ValidateCredentials:     
 Metodo privato statico.    
-1. Permette l'accesso al Database controllando che i campi inseriti dall'utente all'interno del pannello di login corrispondano a quelli già presenti (nel Database). In particolare: 
+Permette l'accesso al Database controllando che i campi inseriti dall'utente all'interno del pannello di login corrispondano a quelli già presenti (nel Database). In particolare: 
 1.1: Si connette al Database utilizzando l'url.    
 1.2: Con una query cerca se esistono i dati inseriti dall'utente. Ritorna _true_ se esiste almeno un risultato. Ritorna _false _se le credenziali non sono valide o c'è stato un errore di connessione con il Database.    
 
@@ -213,183 +209,183 @@ Metodo privato statico.
     
 ###  Classe **CreateGestorePanel**      
 * Costruttore di CreateGestorePanel:     
-1. Permette la creazione di un pannello per l'interazione da parte del gestore con l'appicazione.      
-2. Per prima cosa viene caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini.     
-3. Successivamente vengono implementati i 4 pulsanti che determinano le azioni possibili da svolgere nel programma.        
-3.1: Andando in ordine, sulla prima riga del GridBagLayout, compare il bottone "_Inserisci Centro_", che permette al gestore di inserire un nuovo centro sportivo sull'applicazione (viene inoltre aggiunta l'icona del pulsante con diverse specifiche).     
-3.2: Passando alla riga successiva, è presente il bottone "_Modifica Centro_", che permette la modifica e/o la cancellazione di un determinato centro sportivo già inserito nell'applicazione (viene aggiunta l'icona del pulsante con diverse specifiche).     
-3.3: Procedendo alla prossima riga è presente il bottone "_Vedi Prenotazioni_", che permette al gestore di monitorare le prenotazioni ai centri sportivi che ha precedentemente inserito (viene aggiunta l'icona del pulsante con diverse specifiche).       
-3.4: Infine, l'ultimo bottone presente è il "_Back_", che permette al gestore di tornare alla schermata precedente di login (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
+Permette la creazione di un pannello per l'interazione da parte del Gestore con l'applicazione.      
+1. Per prima cosa viene caricata l'immagine di sfondo sul pannello e viene impostato il `GridBagLayout` con i relativi vincoli di spazio e margini.     
+2. Successivamente vengono implementati i 4 pulsanti che determinano le azioni possibili da svolgere nel programma:        
+2.1: Andando in ordine, sulla prima riga del `GridBagLayout`, compare il bottone "_Inserisci Centro_", che permette al Gestore di inserire un nuovo centro sportivo sull'applicazione (creato tramite metodo "createFlatButton", con specifiche di colore, dimensione, font).     
+2.2: Passando alla riga successiva, è presente il bottone "_Modifica Centro_", che permette la modifica e/o la cancellazione di un determinato centro sportivo già inserito nell'applicazione (creato tramite metodo "createFlatButton", con specifiche di colore, dimensione, font).     
+2.3: Procedendo alla prossima riga è presente il bottone "_Vedi Prenotazioni_", che permette al Gestore di monitorare le prenotazioni ai campi sportivi che ha precedentemente inserito (creato tramite metodo "createFlatButton", con specifiche di colore, dimensione, font).       
+2.4: Infine, l'ultimo bottone presente è il "_Back_", che permette al Gestore di tornare alla schermata precedente di login (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
+
 * Metodo caricaIcona:    
 Metodo privato.     
-1. Metodo privato che permette il ridimensionamento ad icona dell'immagine il cui percorso è stato passato come parametro.
-2. Ritorna la nuova immagine ridimensionata.    
+Permette il ridimensionamento ad icona dell'immagine il cui percorso è stato passato come parametro.     
+1. Ridimensiona l'immagine e la ritorna.    
 
 ***
 
 *Metodo paintComponent:     
-1. Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??
+Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso). 
+1. Permette di disegnare l'immagine di sfondo.      
 
 ***
 
 ###  Classe **CreateGiocatorePanel**
 * Costruttore CreateGiocatorePanel:    
-1. Permette la creazione di un pannello per l'interazione del giocatore con l'applicazione.     
-2. Viene inizialmente caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini.     
-3. Successivamente vengono implementati 3 pulsanti, andando in ordine:     
-3.1: Sulla prima riga del GridBagLayout è presente il pulsante "_Prenota_" che permette al giocatore di prenotare uno o più campi tra quelli disponibili (viene inoltre aggiunta l'icona del pulsante con diverse specifiche).     
-3.2: Successivamente si trova il pulsante "_Vedi Prenotazioni_", che consente al giocatore di controllare e monitorare la sue prenotazioni ai campi sportivi (viene inoltre aggiunta l'icona del pulsante con diverse specifiche).          
-3.3: Infine, sull'ultima riga si trova il pulsante "_Back_" che permette al giocatore di tornare alla schermata di login (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
+Permette la creazione di un pannello per l'interazione del Giocatore con l'applicazione.     
+1. Viene inizialmente caricata l'immagine di sfondo sul pannello e viene impostato il `GridBagLayout` con i relativi vincoli di spazio e margini.     
+2. Successivamente vengono implementati 3 pulsanti, andando in ordine:     
+2.1: Sulla prima riga del `GridBagLayout` è presente il pulsante "_Prenota_" che permette al Giocatore di prenotare uno o più campi tra quelli disponibili (creato tramite metodo "createFlatButton", con specifiche di colore, dimensione, font).     
+2.2: Successivamente si trova il pulsante "_Vedi Prenotazioni_", che consente al Giocatore di controllare e monitorare la sue prenotazioni ai campi sportivi (creato tramite metodo "createFlatButton", con specifiche di colore, dimensione, font).          
+2.3: Infine, sull'ultima riga si trova il pulsante "_Back_" che permette al Giocatore di tornare alla schermata di login (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
 
 *Metodo paintComponent:     
-1. Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??     
+Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso).   
+1. Permette di disegnare l'immagine di sfondo.      
+  
 
 ***
 
 ### Classe **InserisciCentroPanel**:    
 * Costruttore InserisciCentroPanel:    
-1. Garantisce l'implementazione di un pannello per l'inserimento dei dati relativi ad un centro sportivo e/o di un campo sportivo da parte del gestore. 
-2. Viene inizialmente caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini. Viene poi caricato il titolo ("_Inserisci Centro_").    
+Garantisce l'implementazione di un pannello per l'inserimento dei dati relativi di un centro sportivo e/o di un campo sportivo da parte del Gestore. 
+1. Viene inizialmente caricata l'immagine di sfondo sul pannello e viene impostato il `GridBagLayout` con i relativi vincoli di spazio e margini. Viene poi caricato il titolo "_Inserisci Centro_" (con specifiche di font, dimensione, colore).    
+2. Vengono caricati i dati del file CSV, ovvero le provincie ed i comuni, che vengono gestiti con una `map`.          
 3. Successivamente il pannello si divide in due colonne:    
-3.1: A sinistra sono presenti 3 etichette che indicano l'input che il gestore dovrà inserire, dall'alto verso il basso: "_NomeCentro_", "_Provincia_", "_Comune_".      
-3.2: Sulla destra viene invece creato il rispettivo campo di testo (JTextField) per il nome del centro che verrà riempito dalle informazioni inserite dal gestore.     
-3.3: Vengono create due Combobox per la selezione della provincia e di conseguenza dei comuni.     
-4. Per salvare le informazioni inserite, e di conseguenza il centro sportivo nel suo insieme, il gestore dovrà premere il pulsante "_Inserisci Centro_", situato alla penultima riga del GridBagLayout. All'interazione con quest'ultimo, verranno recuperati i dati inseriti dal gestore e verranno inseriti nel Database. Inoltre è presente un controllo che verifica che tutti i campi siano stati compilati:       
- In caso di inserimento corretto, apparirà a schermo: "_Centro inserito correttamente!_".    
-5. Nel caso in cui il gestore voglia inserire uno o più un campi sportivi, è presente il bottone "_Aggiungi Campo_". Una volta interagito con quest'ultimo, comparirà a schermo una finestra per l'aggiunta di un nuovo campo al centro sportivo in Database (ovvero l'aggiunta di tutte le informazioni relative ad un campo).            
-6. I campi salvati verranno visualizzati all'interno di un'area sottostante al pulsante "_Aggiungi Campo_" (Jscrollpane con all'interno un pannello chiamato "riepilogoPanel"). Questo permettere la corretta visualizzazione dei campi (soprattutto se sono più di uno), lo scorrimento dei suoi contenuti tramite una barra di scorrimento e la loro eliminazione (specifiche varie dello scroll pane e della barra di scorrimento sono poi definite).     
-7. Infine, all'ultima riga del pannello intitolato "_Inserisci Centro_", è presente il bottone "_Back_" che consente al gestore di tornare alla schermata precedente (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
+3.1: A sinistra sono presenti 3 etichette che indicano l'input che il Gestore dovrà inserire, dall'alto verso il basso: "_NomeCentro_", "_Provincia_", "_Comune_" (con specifiche di font, dimensione, colore).      
+3.2: Sulla destra viene invece creato il rispettivo campo di testo (`JTextField`) per il nome del centro che verrà riempito dalle informazioni inserite dal gestore.     
+3.3: Vengono creati due `JCombobox` (menù a tendina) per la selezione della provincia e di conseguenza dei comuni.     
+4. Per salvare le informazioni inserite, cioè il centro sportivo nel suo insieme, il Gestore dovrà interagire con il pulsante "_Inserisci Centro_", situato alla penultima riga del `GridBagLayout`. All'interazione con quest'ultimo, verranno recuperati i dati inseriti dal Gestore e verranno inseriti nel Database. Inoltre è presente un controllo che verifica che tutti i campi siano stati compilati. In caso di inserimento corretto, apparirà a schermo: "_Centro inserito correttamente!_".     
+5. Nel caso in cui il Gestore voglia inserire uno o più un campi sportivi, è presente il bottone "_Aggiungi Campo_". Una volta interagito con quest'ultimo, comparirà a schermo una finestra per l'aggiunta di un nuovo campo al centro sportivo in Database (ovvero l'aggiunta di tutte le informazioni relative ad un campo).            
+6. I campi salvati verranno visualizzati all'interno di un'area sottostante al pulsante "_Aggiungi Campo_" (`JTextArea`+`JScrollPane`). Questo permettere la corretta visualizzazione dei campi (soprattutto se sono più di uno), lo scorrimento dei suoi contenuti tramite una barra di scorrimento e la loro eliminazione (specifiche varie del pannello di scorrimento e della barra di scorrimento sono poi definite).     
+7. Infine, all'ultima riga del pannello, è presente il bottone "_Back_" che consente al Gestore di tornare alla schermata precedente (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
 ***
 
-* Metodo paintComponent:     
-1. Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso), che permette il disegnamento dell'immagine??     
+*Metodo paintComponent:     
+Metodo protected (l'accesso ai dati può avvenire solo dalle classi all'interno dello stesso pacchetto e dalle sottoclassi presenti nel pacchetto stesso).   
+1. Permette di disegnare l'immagine di sfondo.      
+  
 
 ***
 
 ### Classe **ModificaCentroPanel**:     
 * Costruttore ModificaCentroPanel:     
-1. Permette al gestore di effettuare una sequenza di operazioni dopo aver selezionato un centro sportivo precedente inserito in applicazione, andando in ordine:     
+Permette al gestore di effettuare una sequenza di operazioni dopo aver selezionato un centro sportivo precedente inserito in applicazione, andando in ordine:     
 1.1: Modificare i campi del centro sportivo.     
 1.2: Aggiungere uno o più campi al centro sportivo.     
 1.3: Eliminare il centro sportivo selezionato.     
 1.4: Salvare le modifiche effettuato.     
-1.5: Tornare alla schermata precedente.             
-2. Viene inizializzato l'ID utente dalla sessione.
-3. Viene generato un nuovo pannello superiore (denominato "selezionePanel") con specifiche di colore e layout, contenente:      
-3.1: un'etichetta "Seleziona Centro".     
-3.2: Un JComboBox ("CentriComboBox"), ovvero un menù a tendina che permette al gestore di selezionare il centro sportivo già inserito che vorrebbe successivamente modificare.      
-4. Successivamente si imposta il GridBagLayout per visualizzare i dati relativi al centro sportivo selezionato:    
-4.1: Vengono implementate 3 etichette (che corrispondono a quelle presenti nel pannello di inserimento del centro sportivo), in ordine: "_Nome_", "_Provincia_", "_Comune_".    
-4.2: Viene impostato un campo di testo dove comparirà il "_Nome_" del centro sportivo.     
-4.3: Vengono implementate due ComboBox dove verranno visualizzate la "_Provincia_" e il "_Comune_" del determinato centro sportivo selezionato.     
-5. Vengono aggiunti 5 pulsanti al GridBagLayout, in ordine:     
-5.1: Viene implementato il pulsante "_Modifica Campi_", che permette di modificare un campo sportivo appartenente al centro sportivo precedentemente selezionato.        
-5.2: "_Aggiungi Campo_", per aggiungere un nuovo campo al centro sportivo precedentemente selezionato.         
-5.3: "_Elimina Centro Selezionato_", per eliminare dal Database il centro selezionato.      
-5.4: "_Salva Modifiche_", per salvare tutte le operazioni effettuate su questo pannello.     
-5.5: "_Back_", per tornare alla schermata precedente (Pannello del gestore).     
+1.5: Tornare alla schermata precedente.         
+2. Viene caricata l'immagine di sfondo ed impostato il `GridBagLayout`. Avviene la lettura dei dati del file CSV (per le provincie ed i comuni).         
+3. Viene inizializzato l'ID utente dalla sessione.      
+4. Viene generato un nuovo pannello superiore con specifiche di colore e layout, contenente:      
+4.1: un'etichetta "Seleziona Centro".     
+4.2: Un `JComboBox` (menù a tendina), che permette al Gestore di selezionare il centro sportivo già inserito che vorrebbe successivamente modificare.      
+5. Successivamente vengono visualizzati i dati relativi al centro sportivo selezionato:    
+5.1: Vengono implementate 3 etichette (che corrispondono a quelle presenti nel pannello di inserimento del centro sportivo), in ordine: "_Nome_", "_Provincia_", "_Comune_".    
+5.2: Viene impostato un campo di testo (`JTextField`) dove comparirà il "_Nome_" del centro sportivo.     
+5.3: Vengono implementate due `JComboBox` dove verranno visualizzate la "_Provincia_" e il "_Comune_" del determinato centro sportivo selezionato.     
+6. Vengono aggiunti 5 pulsanti al `GridBagLayout`, in ordine:     
+6.1: Viene implementato il pulsante "_Modifica Campi_", che permette di modificare un campo sportivo appartenente al centro sportivo precedentemente selezionato.        
+6.2: "_Aggiungi Campo_", per aggiungere un nuovo campo al centro sportivo precedentemente selezionato.         
+6.3: "_Elimina Centro Selezionato_", per eliminare dal Database il centro selezionato.      
+6.4: "_Salva Modifiche_", per salvare tutte le operazioni effettuate su questo pannello.     
+6.5: "_Back_", per tornare alla schermata precedente (Pannello del Gestore).     
 
 ***
 
 * Metodo CaricaCentriGestiti:    
 Metodo privato.     
+Permette il caricamento dei centri sportivi del determinato Gestore (ottenendoli dal Database).     
 1. Controlla se l'utente è loggato.     
-2.1: Se l'utente è loggato, ottiene i centri sportivi gestiti da quest'ultimo (e richiama il metodo per aggiornare i dati del centro).          
+2.1: Se l'utente è loggato, ottiene i centri sportivi gestiti (precedentemente inseriti in applicazione) da quest'ultimo (e richiama il metodo per aggiornare i dati del centro).          
 2.2: Se il gestore non è loggato e/o se non ha ancora inserito centri sportivi, viene mostrato un corrispettivo messaggio di errore.     
 
 ***
 
 * Metodo AggiornaDettagliCentro:     
 Metodo privato.    
-1. Permette l'aggiornamento dei dati del centro sportivo selezionato dal gestore.    
+Permette l'aggiornamento dei dati del centro sportivo selezionato dal gestore.    
+1. Ottiene la seleziona effettuata nel menù a tendina.    
+2. Mostra i dati del centro sportivo a schermo (con le funzioni: getNome(), getProvincia(), getComune() ).     
 
 ***
 
-
 * Metodo modificaCampi:    
 Metodo privato.  
-1. Verifica se il centro ha dei campi già associati. In caso negativo, verrà visualizzato un messaggio: "Nessun campo disponibile per il centro selezionato".     
+1. Verifica se il centro ha dei campi già associati. In caso negativo, verrà visualizzato un messaggio: "_Nessun campo disponibile per il centro selezionato_".     
 2. Altrimenti, verrà caricato il pannello per la modifica dei campi del centro sportivo selezionato.       
 
 ***
 
 * Metodo eliminaCentro:     
 Metodo privato.    
-1. Permette l'eliminazione del centro sportivo selezionato dal gestore.    
-2. Ottiene il nome del centro sportivo dalla ComboBox, e chiede conferma all'utente se voglia procedere all'eliminazione del suddetto centro sportivo.     
-3. In caso di risposta affermativa, elimina il centro (dal Database e quindi anche dall'applicazione) e verrà visualizzato il messaggio "Centro eliminato con successo" (viene inoltre eseguito un controllo sulla selezione del centro nella ComboBox. Se l'utente non avrà selezionato il centro e procederà con l'eliminazione, verrà visualizzato il messaggio di errore: "Nessun centro selezionato").      
-4. Altrimenti l'utente rimarrà sul pannello.     
+Permette l'eliminazione del centro sportivo selezionato dal Gestore.    
+1. Ottiene il nome del centro sportivo dal menù a tendina, e chiede conferma all'utente se voglia procedere all'eliminazione del suddetto centro sportivo.     
+2. In caso di risposta affermativa, elimina il centro (dal Database, e aggiorna quindi i `JComboBox`) e verrà visualizzato il messaggio "_Centro eliminato con successo_" (viene inoltre eseguito un controllo sulla selezione del centro nel `JComboBox`. Se l'utente non ha selezionato il centro e provasse a procedere con l'eliminazione, verrà visualizzato il messaggio di errore: "_Nessun centro selezionato_").       
 
 ***
 
 * Metodo SalvaModifiche:     
 Metodo privato.    
-1. Permette il salvataggio delle modifiche effettuate su un determinato centro sportivo precedentemente selezionato, e/o il salvataggio dell'inserimento di un nuovo campo, modificando di conseguenza anche i dati all'interno del Database.     
-1.1: Se le modifiche saranno effettuate con successo, comparirà un messaggio di conferma: "_Modifiche salvate con successo!_" e/o "_Campo inserito con successo!_".         
-1.2: Al contrario, verrà visualizzato a schermo: "_Errore nel salvataggio delle modifiche_".      
+Permette il salvataggio delle modifiche effettuate su un determinato centro sportivo precedentemente selezionato, e/o il salvataggio dell'inserimento di un nuovo campo, modificando di conseguenza anche i dati all'interno del Database.     
+1. Ottiene i nuovi dati inseriti dal Gestore.     
+2. Memorizza le nuove informazioni nel Database, aggiungendo anche i nuovi campi (se inseriti).     
+3. Infine:      
+3.1: Se le modifiche saranno effettuate con successo, comparirà un messaggio di conferma: "_Modifiche salvate con successo!_" e/o "_Campo inserito con successo!_".         
+3.2: Al contrario, verrà visualizzato a schermo: "_Errore nel salvataggio delle modifiche_".      
 
 ***
 
 * Metodo caricaProvincieEComuni:     
 Metodo privato.    
-1. Questo metodo permette il caricamento delle "Provincie" e dei "Comuni" all'interno dei due rispettivi ComboBox.    
-2. Viene generata una mappa con delle stringhe ed una lista di stringhe. Viene letto un file dove sono presenti tutte le provincie e i comuni.    
-3. Vengono visualizzate le provincie ed i comuni nei ComboBox.     
+Permette il caricamento delle provincie e dei comuni all'interno dei due rispettivi `JComboBox`.    
+1. Viene generata una `map` con delle stringhe ed una lista di stringhe. Viene letto il file dove sono presenti tutte le provincie e i comuni.        
 
 ***
 
 * Metodo aggiornaComuni:     
 Metodo privato.     
-1. Permette il filtraggio e la visualizzazione dei comuni in base alla provincia del centro sportivo selezionato.    
+Permette il filtraggio e la visualizzazione dei comuni in base alla provincia del centro sportivo selezionato.    
 
 ***
 
 ### Classe **AggiungiCampoDialog**:      
 * Costruttore AggiungiCampoDialog:     
 Permette la creazione di una finestra per l'aggiunta di un campo (con tutte le relative informazioni) al centro sportivo selezionato precedentemente.     
-1. Viene impostato il GridBagLayout.      
-2. Sulla colonna di sinistra sono presenti le diverse etichette: "_Tipologia Campo_", "_Costo Ora Notturna_", "_Costo Ora Diurna_", "_Lunghezza_", "_Larghezza_".    
-3. Sulla colonna di destra vengono implementati i relativi campi di testo che il gestore dovrà compilare. In particolare, per la "_Tipologia Campo_", viene implementata una ComboBox dalla quale selezionare tra le diverse opzioni: "_CalcioA5_", "_CalcioA7_", "_CalcioA9_", "_CalcioA11_", "_Basket_", "_Tennis_", "_Padel_", "_Volley_", "_Golf_", "_Badminton_".    
-4. Viene generato uno switch per l'opzione (campo) "_Coperto_" (preceduto dalla relativa etichetta).    
-5. Infine, sull'ultima riga del GridBagLayout, è presente il pulsante "_Salva_", che permette il salvataggio delle modifiche, e  di conseguenza l'aggiunta di un nuovo campo nel Database.   
-6. È inoltre presente un bottone "_X_" nell'angolo in alto a destra per permettere al gestore di uscire dalla finestra quando meglio preferisce.          
-
-***
-
-### Classe **OutlinedLabel**     
-* Costruttore OutlinedLabel:    
-Metodo per impostare le specifiche di colore alle scritte (sopratutto titoli).    
-1. Viene impostato come font: "Montserrat", in grassetto, con dimensione: 20.    
-2. Il colore sia del testo che del contorno viene impostato in base al parametro passato in questo metodo (che è anch'esso un colore).    
-
-***
-
-* Metodo paintComponent:    
-Metodo protetto.     
-1. Metodo utilizzato per disegnare il testo e il bordo.    
+1. Viene impostata la dimensione della finestra e viene impostato il `GridBagLayout`.      
+2. Sulla colonna di sinistra sono presenti le diverse etichette, ordinatamente: "_Tipologia Campo_", "_Costo Ora Notturna_", "_Costo Ora Diurna_", "_Lunghezza_", "_Larghezza_".    
+3. Sulla colonna di destra vengono implementati i relativi campi di testo che il gestore dovrà compilare. In particolare, per la "_Tipologia Campo_", viene implementata una `JComboBox` (menù a tendina) dal quale selezionare tra le diverse opzioni: "_CalcioA5_", "_CalcioA7_", "_CalcioA9_", "_CalcioA11_", "_Basket_", "_Tennis_", "_Padel_", "_Volley_", "_Golf_", "_Badminton_".    
+4. Viene generato un pannello per l'opzione (campo) "_Coperto_"; in particolare:     
+4.1: Viene generata l'etichetta: "_Coperto_".     
+4.2: Viene implementato un `JToggleButton` (bottone a switch) con specifiche di dimensione, colore.     
+5. Infine, sull'ultima riga del `GridBagLayout`, è presente il pulsante "_Salva_", che permette il salvataggio delle modifiche, e  di conseguenza l'aggiunta di un nuovo campo nel Database.   
+6. È inoltre presente un bottone "_X_" nell'angolo in alto a destra per permettere al Gestore di uscire dalla finestra quando meglio preferisce.          
 
 ***
 
 ### Classe **ModificaCampoPanel**      
 * Costruttore ModificaCampoPanel:     
 Permette la modifica o l'eliminazione di un campo appartenente al centro sportivo selezionato nel pannello precedente.     
-1. Viene caricata l'immagine di sfondo ed impostato il layout GridBagLayout.          
+1. Viene caricata l'immagine di sfondo ed impostato il layout `GridBagLayout`.          
 2. Viene generato un pannello superiore (con specifiche di dimensione e colore) contenente:     
 2.1: Una etichetta "_Seleziona Campo:_".     
-2.2: Una ComboBox dove vengono visualizzati i nomi dei campi relativi al centro sportivo selezionato precedentemente.    
+2.2: Una `JComboBox` (menù a tendina) dove vengono visualizzati i nomi dei campi relativi al centro sportivo selezionato precedentemente.    
 3. Successivamente vengono visualizzati i dati del campo selezionato:           
 3.1: Vengono implementate 5 etichette, in ordine: "_Tipologia_", "_Costo Ora Notturna_", "_Costo Ora Diurna_", "_Lunghezza_", "_Larghezza_".     
-3.2: Vengono implementate 4 campi di testo dove vengono raffigurate le corrispondenti informazioni. Per "_Tipologia_", viene implementata invece una ComboBox con diverse possibilità di scelta, quali: "_CalcioA5_", "_CalcioA7_", "_CalcioA9_", "_CalcioA11_", "_Basket_", "_Tennis_", "_Padel_", "_Volley_", "_Golf_", "_Badminton_".     
-3.3: Viene generato uno switch per l'opzione (campo) coperto (preceduta dalla relativa etichetta "_Coperto_").     
-4. Vengono poi generati 3 bottoni sulle ultime 3 righe del GridBagLayout, rispettivamente:     
-4.1: "_Elimina Campo selezionato_", che permette l'eliminazione del campo selezionato nella ComboBox.    
-4.2: "_Salva Modifiche_", che garantisce il salvataggio (nel Database) di tutte le modifiche effettuate nel pannello.     
-4.3: "_Back_", che permette di tornare alla schermata precedente (SelezionaCentroPanel).     
+3.2: Vengono implementate 4 campi di testo (`JTextField`) dove vengono raffigurate le corrispondenti informazioni. Per "_Tipologia_", viene implementata invece un `JComboBox` con diverse possibilità di scelta, quali: "_CalcioA5_", "_CalcioA7_", "_CalcioA9_", "_CalcioA11_", "_Basket_", "_Tennis_", "_Padel_", "_Volley_", "_Golf_", "_Badminton_".     
+4. Viene generato un pannello per l'opzione (campo) "_Coperto_"; in particolare:     
+4.1: Viene generata l'etichetta: "_Coperto_".     
+4.2: Viene implementato un `JToggleButton` (bottone a switch) con specifiche di dimensione, colore.        
+5. Vengono poi generati 3 bottoni sulle ultime 3 righe del `GridBagLayout`, rispettivamente:     
+5.1: "_Elimina Campo selezionato_", che permette l'eliminazione del campo selezionato nella `JComboBox`.    
+5.2: "_Salva Modifiche_", che garantisce il salvataggio (nel Database) di tutte le modifiche effettuate nel pannello.     
+5.3: "_Back_", che permette di tornare alla schermata precedente ("ModificaCentroPanel").     
 
 ***
 
@@ -402,7 +398,7 @@ Permette la creazione di un campo (utilizzando la classe OutlinedLabel per le sp
 * Metodo caricaCampi:     
 Metodo privato.     
 Permette il caricamento dei campi relativi al centro sportivo selezionato.     
-1. Recupera i campi associati dal Database.     
+1. Recupera i campi associati dal Database (in base all'ID del centro sportivo che li contiene).     
 2. Controlla se ci sono effettivamente dei campi associati. Altrimenti, viene visualizzato a schermo: "_Nessun campo trovato per il centro selezionato_".     
 
 ***
@@ -411,7 +407,7 @@ Permette il caricamento dei campi relativi al centro sportivo selezionato.
 Metodo privato.     
 Permette l'effettiva aggiunta dei campi nel menù a tendina.    
 1. Svuota la ComboBox.    
-2. Aggiunge i campi alla ComboBox.     
+2. Aggiunge i campi alla `JComboBox`.     
 
 ***
 
@@ -423,61 +419,65 @@ Permette l'effettivo aggiornamento dei dati relativi al campo (aggiorna anche lo
 
 * Metodo eliminaCampo:     
 Metodo privato.     
-Permette l'eliminazione del campo selezionato nella ComboBox (dal Database  di conseguenza dall'applicazione). Se l'eliminazione è andata a buon fine, comparirà a schermo: "_Campo eliminato correttamente!_", altrimenti: "__Errore nell'eliminazione del campo__".      
+Permette l'eliminazione del campo selezionato nel menù a tendina (dal Database, e quindi anche dallo stesso menù a tendina). Se l'eliminazione è andata a buon fine, comparirà a schermo: "_Campo eliminato correttamente!_", altrimenti: "_Errore nell'eliminazione del campo_".      
 
 ***
 
 * Metodo salvaModificheCampo:     
 Metodo privato.    
-Permette l'aggiornamento delle modifiche eseguite ai dati relativi al campo selezionato e il loro salvataggio nel Database. In caso di esecuzione positiva, apparirà a schermo: "_Modifiche salvate con successo_", altrimenti: "_Errore nel salvataggio delle modifiche_".     
+Permette il salvataggio (nel Database) delle modifiche eseguite ai dati relativi del campo selezionato. In caso di esecuzione positiva, apparirà a schermo: "_Modifiche salvate con successo_", altrimenti: "_Errore nel salvataggio delle modifiche_".     
 
 ***
 
 ### Classe **VediPrenotazioniGestorePanel** 
-Classe nidificata con classe "ModernScrollBarUI".         
+Classe nidificata con classe ModernScrollBarUI.         
 * Costruttore VediPrenotazioniGestorePanel:    
-Permette al gestore di controllare le prenotazioni effettuate ai campi inseriti in applicazione.    
-1. Viene caricata l'immagine di sfondo ed impostato il GridBagLayout.    
+Permette al Gestore di controllare le prenotazioni effettuate ai campi inseriti in applicazione.    
+1. Viene caricata l'immagine di sfondo ed impostato il `GridBagLayout`.    
 2. Viene generato un pannello superiore contenente:     
-2.1: 2 etichette, ordinatamente: "_Seleziona Centro Sportivo:_" e "_Seleziona Campo:_" (precedute da due immagini esplicative).     
-2.2: 2 menù a tendina (ComboBox) per la selezione del centro sportivo e/o del campo, affinché il gestore possa controllare le prenotazioni relative.    
-3. Successivamente viene implementata un'area per la visualizzazione delle prenotazioni (JTextArea + JScollPane), intitolata: "_Prenotazioni giorno per giorno_". Sono definite la specifiche di dimensione, colore, sfondo per quest'area del pannello.    
-4. Infine, sull'ultima riga del GridBagLayout è presente il bottone "_Back_", che permette al gestore di tornare alla schermata precedente (e vengono di conseguenza svuotate le selezioni svolte).     
+2.1: 2 etichette, ordinatamente: "_Seleziona Centro Sportivo:_" e "_Seleziona Campo:_", con specifiche di font e dimensione (precedute da due immagini esplicative ridotte ad icone).     
+2.2: 2 menù a tendina (`JComboBox`) per la selezione del centro sportivo e/o del campo, affinché il Gestore possa controllare le prenotazioni relative.    
+3. Successivamente viene implementata un'area per la visualizzazione delle prenotazioni (`JTextArea` + `JScollPane`), intitolata: "_Prenotazioni giorno per giorno_". Sono poi definite la specifiche di dimensione, colore, sfondo per quest'area del pannello.     
+4. Infine, sull'ultima riga del `GridBagLayout` è presente il bottone "_Back_", che permette al Gestore di tornare alla schermata precedente (e vengono di conseguenza svuotate le selezioni svolte).      
 
 ***
 
 * Metodo loadScaledIcon:    
 Metodo privato.    
-Permette il corretto caricamento e formattazione delle immagini (icone) poste prima delle due ComboBox.       
+Permette il corretto caricamento e formattazione delle immagini ad icone poste prima dei due menù a tendina.       
 
 * Classe annidata "ModernScrollBarUI":     
-Permette la personalizzazione della sbarra di scorrimento presente nel JScrollPane (per la visualizzazione delle prenotazioni).    
+Permette la personalizzazione della sbarra di scorrimento presente nel `JScrollPane` (per la visualizzazione delle prenotazioni).    
 
 ***
 
 * Metodo caricaCentriSportivi:     
 Metodo privato.     
-Permette il caricamento all'interno della ComboBox dei centri sportivi precedentemente inseriti in applicazione dal gestore (ottenendoli dal Database grazia all'ID del gestore).     
+Permette il caricamento all'interno del `JComboBox` dei centri sportivi precedentemente inseriti in applicazione dal Gestore (ottenendoli dal Database grazie all'ID del gestore).
 
 ***
 
 * Metodo aggiornaCampi:    
 Metodo privato.    
-Permette il caricamento all'interno della ComboBox dei campi precedentemente inseriti in applicazione dal gestore (ottenendoli dal Database grazie all'ID del gestore).    
+Permette il caricamento all'interno del `JComboBox` dei campi precedentemente inseriti in applicazione dal Gestore.     
+1. Ottiene la selezione del centro sportivo effettuata (oltre all'ID del centro dal Database).     
+2. Recupera i campi relativi al centro sportivo.    
+3. Richiama il metodo per aggiornare le prenotazioni per il campo selezionato.     
 
 ***
 
 *  Metodo aggiornaPrenotazioni:    
 Metodo privato.    
-Permette la corretta visualizzazione delle prenotazioni all'interno dello JScrollPane.    
-1. Vengono recuperate la selezioni (centro sportivo e campo) effettuate dal gestore nei menù a tendina.    
+Permette la corretta visualizzazione delle prenotazioni all'interno del `JScrollPane`.    
+1. Vengono recuperate la selezioni (centro sportivo e campo) effettuate dal Gestore nei menù a tendina.    
 2. Vengono recuperate dal Database le prenotazioni relative al campo (grazie all'ID del centro e alla selezione del campo).    
 3. Se non sono presenti prenotazioni, apparirà a schermo: "_Nessuna prenotazione per questo campo_".    
 4. Altrimenti, verranno visualizzate le diverse prenotazioni, ognuno rappresentata con un proprio pannello separato dalle altre:    
 4.1: Viene indicata la data di prenotazione (giorno in cui si presenta il giocatore al campo) preceduta dall'etichetta: "_Prenotazione per il giorno:_". Sono ordinate in ordine decrescente, a partire dalla più recente.    
 4.2: Vengono visualizzati i dati della prenotazione, in ordine: "_Orario_", "_Durata_", "_Costo_".    
+4.3: Vengono inserite linee divisorie (con specifiche di dimensione e colore) e spaziature per questioni estetiche.     
 4.3: (Se sono presenti più prenotazioni per lo stesso giorno, vengono visualizzate nello stesso pannello).    
-5. Infine, sull'ultima riga del GridBagLayout è presente il bottone "_Back_", che permette al gestore di tornare alla schermata precedente (e vengono di conseguenza svuotate le selezioni svolte).     
+5. Infine, sull'ultima riga del `GridBagLayout` è presente il bottone "_Back_", che permette al gestore di tornare alla schermata precedente (e vengono di conseguenza svuotate le selezioni svolte).     
 
 ***
 
@@ -591,6 +591,19 @@ Permette l'implementazione di una finestra di messaggio che compare dopo aver es
 
 ***
 
+### Classe **OutlinedLabel**     
+* Costruttore OutlinedLabel:    
+Metodo per impostare le specifiche di colore alle scritte (sopratutto titoli).    
+1. Viene impostato come font: "Montserrat", in grassetto, con dimensione: 20.    
+2. Il colore sia del testo che del contorno viene impostato in base al parametro passato in questo metodo (che è anch'esso un colore).    
+
+***
+
+* Metodo paintComponent:    
+Metodo protetto.     
+1. Metodo utilizzato per disegnare il testo e il bordo.    
+
+***
 
 ### 2.2 Requisiti GUI
 Spiegazione interfaccia grafica e diagramma macchina stati GUI   
