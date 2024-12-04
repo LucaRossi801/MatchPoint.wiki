@@ -565,13 +565,20 @@ Permette l'implementazione di una finestra tramite la quale il giocatore può se
 Metodo privato.      
 Permette l'implementazione di un panello per ogni singolo centro sportivo selezionabile (all'interno dello pannello a scorrimento).     
 1. Vengono definite della specifiche di dimensione del pannello (variabile in larghezza, fisse in altezza), margini, allineamenti.     
-2. Viene creato un bottone "_V_" per ogni singolo pannello (del centro sportivo) selezionabile, l'interazione conferma la scelta.      
+2. Compare il nome del campo e viene creato un bottone "_V_" per ogni singolo pannello (del centro sportivo) selezionabile, l'interazione conferma la scelta e torna alla schermata precedente.      
 
 ***
 
 ### Classe **SelezionaCampoDialog**     
-* 
- 
+* Costruttore SelezionaCampoDialog:     
+Permette l'implementazione di una finestra per la selezione del campo (appaiono solo i campi appartenenti al centro sportivo inizialmente selezionato).    
+1. Viene impostato il titolo della finestra e le dimensioni. Viene implementato il bottone "_X_" in alto a destra per l'uscita dalla finestra.     
+2. Viene generato un pannello superiore contenente un JScollPane per la lista dei campi.     
+3. Viene generato un pannello per ogni campo (con un'etichetta: "_NomeCampo (dimensione x dimensione)_") e viene creato un bottone "_V_" per ogni singolo pannello (del campo) selezionabile, l'interazione conferma la scelta e torna alla schermata precedente.      
+4. Viene generato un pannello inferiore contenente un bottone "_Chiudi_", per chiudere la finestra.     
+
+***
+
 ### Classe **CustomMessage**     
 * Metodo show:    
 Metodo pubblico statico.     
