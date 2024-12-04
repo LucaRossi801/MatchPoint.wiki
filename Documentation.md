@@ -126,15 +126,15 @@ Metodo privato.
 
 ### Classe **Register**     
 * Metodo createRegisterPanel:     
-Metodo protetto statico annidato a metodo paintComponent.    
+Metodo protetto statico annidato con metodo paintComponent.    
 Permette di generare un pannello per la registrazione dell'utente, con varie differenze se quest'ultimo ha il "ruolo" di Gestore o Giocatore.   
-- Nel caso del gestore: -             
-1. Viene impostato lo sfondo e il `GridBagLayout`. Viene aggiunto il titolo "Registrazione Gestore" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).        
-2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):      
-2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "_Nome_", "_Cognome_", "_DataNascita_", "_Email_", "_Username_", "_Password_", "_Certificazione_", "_Competenze_".     
-2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "_Password_" è un JPasswordField, mentre "_DataNascita_" è visualizzato come un calendario (preceduto da: "_Seleziona da calendario_"), realizzato con le seguenti istruzioni:     
-Se invece l'utente a volersi registrare è un giocatore:     
-1. Viene impostato lo sfondo e il GridBagLayout. Viene aggiunto il titolo "Registrazione Giocatore" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).             
+| Nel caso del Gestore: |                  
+1. Viene impostato lo sfondo e il `GridBagLayout`. Viene aggiunto il titolo "_Registrazione Gestore_" con specifiche di font, dimensione, colore. Viene connessione il Database.        
+2. Viene implementata una `map` per gestire e visualizzare le etichette ed i campi di input:           
+2.1: Sulla colonna di sinistra vengono generate le etichette, in ordine dall'alto al basso: "_Nome_", "_Cognome_", "_DataNascita_", "_Email_", "_Username_", "_Password_", "_Certificazione_", "_Competenze_" (con font: "Montserrat", applicato in grassetto, con dimensione pari a 24 pixel).     
+2.2: Sulla colonna di destra vengono generati i campi di input (`JComponent InputField`) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare il campo "_Password_" è un `JPasswordField`, mentre "_DataNascita_" è visualizzato come un calendario (all'interno del campo di testo compare: "_Seleziona da calendario_").           
+| Nel caso del Giocatore: |   
+1. Viene impostato lo sfondo e il `GridBagLayout`. Viene aggiunto il titolo "_Registrazione Giocatore_" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).             
 2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):     
 2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "_Nome_", "_Cognome_", "_DataNascita_", "_Email_", "_Username_", "_Password_", "_NomeSquadra_".    
 2.2: Sulla colonna di sinistra vengono generati i campi di input (JComponent InputField) che dovranno essere riempiti dal gestore con le rispettive informazioni. In particolare "_Password_" è un JPasswordField, mentre "_DataNascita_" è visualizzato come un calendario (preceduto da: "Seleziona da calendario", stesse istruzioni utilizzate per il gestore).    
