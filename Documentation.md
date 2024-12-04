@@ -251,15 +251,11 @@ Metodo privato.
 2. Viene inizialmente caricata l'immagine di sfondo sul pannello e viene impostato il GridBagLayout con i relativi vincoli di spazio e margini. Viene poi caricato il titolo ("_Inserisci Centro_").    
 3. Successivamente il pannello si divide in due colonne:    
 3.1: A sinistra sono presenti 3 etichette che indicano l'input che il gestore dovrà inserire, dall'alto verso il basso: "_NomeCentro_", "_Provincia_", "_Comune_".      
-3.2: Sulla destra vengono invece creati i rispettivi campi di testo (JTextField) che verranno riempiti dalle informazioni inserite dal gestore.     
+3.2: Sulla destra viene invece creato il rispettivo campo di testo (JTextField) per il nome del centro che verrà riempito dalle informazioni inserite dal gestore.     
+3.3: Vengono create due Combobox per la selezione della provincia e di conseguenza dei comuni.     
 4. Per salvare le informazioni inserite, e di conseguenza il centro sportivo nel suo insieme, il gestore dovrà premere il pulsante "_Inserisci Centro_", situato alla penultima riga del GridBagLayout. All'interazione con quest'ultimo, verranno recuperati i dati inseriti dal gestore e verranno inseriti nel Database. Inoltre è presente un controllo che verifica che tutti i campi siano stati compilati:       
- In caso di inserimento corretto, apparirà a schermo: "Centro inserito correttamente!".    
-5. Nel caso in cui il gestore voglia inserire uno o più un campi sportivi, è presente il bottone "_Inserisci Campo_". Una volta interagito con quest'ultimo, comparirà a schermo una finestra dove:     
-5.1: Sulla sinistra sono presenti 5 etichette, dall'alto verso il basso: "_Tipologia Campo_", "_CostoOraNotturna_", "_CostoOraDiurna_", "_Lunghezza_", "_Larghezza_".           
-5.2: Sulla destra i rispettivi campi di testo nei quali il gestore dovrà digitare le informazioni del campo sportivo che vorrà aggiungere al Database, tranne nel caso di "_Tipologia Campo_". Questo campo è infatti implementato come un menù a tendina dove il gestore può selezionare tra diverse opzioni, quali: "_calcioA5_", "_calcioA7_", "_calcioA9_", "_calcioA11_", "_basket_", "_tennis_", "_padel_", "_volley_", "_golf_" e "_badminton_".     
-5.3: Al dì sotto è inoltre presente un tasto d'opzione (sì/no) con cui il gestore può interagire per confermare se il campo sia "_Coperto_" o meno.     
-5.4: Infine il gestore può salvare il campo interagendo con il pulsante "_Salva_", situato all'ultima riga.      
-5.5: Nel caso in cui il gestore voglia uscire dalla finestra, è possibile premere il pulsante di uscita "_X_" situato nell'angolo in alto a destra.    
+ In caso di inserimento corretto, apparirà a schermo: "_Centro inserito correttamente!_".    
+5. Nel caso in cui il gestore voglia inserire uno o più un campi sportivi, è presente il bottone "_Aggiungi Campo_". Una volta interagito con quest'ultimo, comparirà a schermo una finestra per l'aggiunta di un nuovo campo al centro sportivo in Database (ovvero l'aggiunta di tutte le informazioni relative ad un campo).            
 6. I campi salvati verranno visualizzati all'interno di un'area sottostante al pulsante "_Aggiungi Campo_" (Jscrollpane con all'interno un pannello chiamato "riepilogoPanel"). Questo permettere la corretta visualizzazione dei campi (soprattutto se sono più di uno), lo scorrimento dei suoi contenuti tramite una barra di scorrimento e la loro eliminazione (specifiche varie dello scroll pane e della barra di scorrimento sono poi definite).     
 7. Infine, all'ultima riga del pannello intitolato "_Inserisci Centro_", è presente il bottone "_Back_" che consente al gestore di tornare alla schermata precedente (vengono poi implementate delle specifiche riguardanti colore, dimensioni, ed interazioni con il bottone).     
 
