@@ -485,14 +485,14 @@ Permette la corretta visualizzazione delle prenotazioni all'interno del `JScroll
 Metodo privato.     
 Permette la creazione di un pannello per la rappresentazione delle prenotazioni all'interno del pannello a scorrimento.     
 1. Vengono recuperati i dati dal Database della/delle prenotazioni relative al campo selezionato.     
-2. Viene generato il pannello (con specifiche di sfondo, dimensione, linee separatrici) e viene impostato il CardLayout.     
+2. Viene generato il pannello (con specifiche di sfondo, dimensione, linee separatrici) e viene impostato il `CardLayout`.     
 3. Vengono inseriti nel pannello i dati della prenotazione ("_Orario_", "_Durata_", "_Costo_").     
 
 ***
 
 * Metodo RaggruppaPrenotazioniPerGiorno:     
 Metodo privato.    
-Permette il raggruppamento delle prenotazioni giorno per giorno (definendo una mappa di: _Stringhe_, _Lista di prenotazioni_).     
+Permette il raggruppamento delle prenotazioni giorno per giorno (definendo una `map` di: _Stringhe_, _Lista di prenotazioni_).     
 
 ***
 
@@ -504,17 +504,17 @@ Permette l'effettivo disegno dello sfondo e del pannello di scorrimento.
 
 ### Classe **InserisciPrenotazionePanel**     
 * Costruttore InserisciPrenotazionePanel:    
-Permette la generazione di un pannello dedicato al giocatore, dove quest'ultimo è in grado di effettuare una (o più) prenotazioni ad uno (o più) campi sportivi.     
-1. Viene caricata l'immagine di sfondo e viene impostato il GridBagLayout.    
-2. Viene inserito il titolo: "Inserisci Prenotazione".     
+Permette la generazione di un pannello dedicato al Giocatore, dove quest'ultimo è in grado di effettuare una (o più) prenotazioni ad uno (o più) campi sportivi.     
+1. Viene caricata l'immagine di sfondo e viene impostato il `GridBagLayout`.    
+2. Viene inserito il titolo: "_Inserisci Prenotazione_".     
 3. Vengono implementati due bottoni, in ordine:    
-3.1: sulla seconda riga del GridBagLayout, compare il bottone "_Seleziona Centro_", che permette al giocatore di selezionare il centro sportivo sul quale effettuare la prenotazione.    
+3.1: sulla seconda riga del `GridBagLayout`, compare il bottone "_Seleziona Centro_", che permette al Giocatore di selezionare il centro sportivo sul quale effettuare la prenotazione.    
 3.2: sulla terza riga, compare il pulsante "_Seleziona Campo_", che permette la selezione di un campo tra quelli appartenenti al centro sportivo precedentemente selezionato.    
 4. Successivamente sono implementate 3 etichette, ordinatamente: "_Data:_", "_Ora Inizio:_", "_Ora Fine:_".
 5. Per inserire i dati della prenotazione vengono generati:    
-5.1: un date picker per l'attributo "_Data_".    
-5.2: due spinner per gli attributi "_Ora Inizio_" ed "_Ora Fine_".    
-6. Successivamente, alla penultima riga del GridBagLayout, si trova il bottone "_Riepilogo_", che consente al giocatore di visualizzare un riassunto della prenotazione. Questo gli permette di controllare le informazioni inserite e se necessario modificarle.    
+5.1: un `date picker` per l'attributo "_Data_".    
+5.2: due `spinner` per gli attributi "_Ora Inizio_" ed "_Ora Fine_".    
+6. Successivamente, alla penultima riga del `GridBagLayout`, si trova il bottone "_Riepilogo_", che consente al Giocatore di visualizzare un riassunto della prenotazione. Questo gli permette di controllare le informazioni inserite e se necessario modificarle.    
 7. Infine, all'ultima riga, è presente il pulsante "_Back_", che permette al giocatore di tornare alla schermata precedente.     
 
 ***
@@ -522,51 +522,60 @@ Permette la generazione di un pannello dedicato al giocatore, dove quest'ultimo 
 * Metodo ApriSelezioneCentroDialog:     
 Metodo privato.    
 Permette l'apertura della finestra per la selezione dei centri sportivi sui quali effettuare la prenotazione.     
-1. Vengono caricate le provincie ed i comuni ed inserite all'interno del menù a tendina.     
-2. Per ogni provincia selezionata, vengono visualizzati i centri sportivi memorizzati in applicazione.   
+1. Vengono lette le provincie ed i comuni dal file collegato ed inserite all'interno del menù a tendina.     
+2. Viene aperta la finestra.    
 
 ***
 
 * Metodo ApriSelezioneCampoDialog:   
 Metodo privato.    
 Permette l'apertura della finestra per la selezione del campo sul quale effettuare la prenotazione (appaiono i campi appartenenti al centro sportivo selezionato inizialmente).    
-1. Viene recuperato l'ID del centro sportivo dal Database.    
-2. Vengono recuperati i campi appartenenti al centro sportivo dal Database.   
-3. Visualizza il campo/i selezionabili.    
-4. Il giocatore può uscire dalla finestra dopo la selezione con il pulsante "_Chiudi_", o con il pulsante "_X_" in alto a destra.    
+1. Viene recuperato il centro sportivo dalla selezione precedente (se non è stato selezionato alcun centro, compare a schermo il messaggio di errore: "_Seleziona prima un centro._").    
+2. Vengono recuperati i campi appartenenti al centro sportivo selezionato dal Database (se non è presente alcun campo per il centro sportivo selezionato, appare a schermo il messaggio: "_Nessun campo disponibile per il centro selezionato_.").   
+3. Viene aperta la finestra.     
 
 ***
 
 * Metodo mostraRiepilogo:     
 Metodo privato.     
-Permette l'apertura della finestra di riepilogo dei dati della prenotazione.      
-1. Visualizza i dati della prenotazione appena inseriti, ordinatamente: "_Centro:_", "_Campo:_", "_Data:_".      
-2. Il giocatore può uscire dalla finestra premendo il bottone "_OK_".      
+Permette l'apertura della finestra di riepilogo dei dati della prenotazione.    
+1. Vengono ottenuti i valori inseriti negli `spinner` e la "_Data_" dal calendario.   
+2. Ottiene l'ID del Giocatore e l'ID del centro sportivo.     
+3. Calcola il costo della prenotazione (con un metodo apposito).       
+1. Vengono visualizzati a schermo i dati della prenotazione appena inseriti, ordinatamente: "_Centro:_", "_Campo:_", "_Data:_".           
 
 ***
 
-* Metodo CreateCustomSpinner:     
+* Metodo CreateCustomTimeSpinner:     
 Metodo privato.      
-Permette la generazione dei due spinner per la scelta dell'orario di inizio e di fine della prenotazione del campo.      
+Permette la generazione dei due `spinner` per la scelta dell'orario di inizio e di fine della prenotazione del campo.      
+
+***
+
+* Metodo paintComponent:      
+Metodo protetto.     
+Permette l'effettivo disegno dello sfondo.          
 
 ***
 
 ### Classe **SelezionaDialog**      
 * Costruttore SelezionaDialog:     
-Permette l'implementazione di una finestra tramite la quale il giocatore può selezionare il centro sportivo a partire dalla provincia.     
+Permette l'implementazione di una finestra tramite la quale il Giocatore può visualizzare e selezionare il centro sportivo a partire dalla provincia.     
 1. Viene impostato il titolo della finestra e le dimensioni. Viene implementato il bottone "_X_" in alto a destra per l'uscita dalla finestra.          
 2. Vengono lette le provincie dal file CSV.     
-3. Vengono caricate le provincie in un ComboBox (e viene impostata la provincia iniziale per evitare che il ComboBox sia vuoto).     
-4. Viene generato un pannello intermedio contenente un JScrollPane per la visualizzazione dei centri sportivi.    
-5. Viene generato un pannello inferiore dove è presente il pulsante "_Chiudi_", che permette al giocatore di uscire dalla finestra.      
+3. Viene creato un pannello contenente un `JComboBox`, nel quale vengono caricate le provincie (e viene impostata una provincia iniziale per evitare che il menù a tendina sia vuoto).     
+4. Viene generato un pannello intermedio (trasparente) contenente un `JScrollPane` (con specifiche di dimensione e bordi) per la visualizzazione dei centri sportivi relativi alla provincia selezionata. In particolare, viene generato un singolo pannello per ogni centro sportivo.      
+5. Viene generato un pannello inferiore dove è presente il pulsante "_Chiudi_" (con specifiche di font, dimensione, colore, passaggio del mouse), che permette al Giocatore di uscire dalla finestra.      
 
 ***
 
 * Metodo aggiornaCentriPanel:      
 Metodo privato.      
-Permette l'implementazione di un panello per ogni singolo centro sportivo selezionabile (all'interno dello pannello a scorrimento).     
-1. Vengono definite della specifiche di dimensione del pannello (variabile in larghezza, fisse in altezza), margini, allineamenti.     
-2. Compare il nome del campo e viene creato un bottone "_V_" per ogni singolo pannello (del centro sportivo) selezionabile, l'interazione conferma la scelta e torna alla schermata precedente.      
+Permette l'implementazione di un panello per ogni singolo centro sportivo selezionabile (all'interno del pannello a scorrimento).     
+1. Vengono definite della specifiche di dimensione del pannello per ogni centro sportivo (variabile in larghezza, fisse in altezza), margini, allineamenti.      
+2. Viene visualizzato, in ordine:       
+2.1: il nome del campo (e la località tra parentesi).     
+2.2: viene creato un bottone (con colore verde, tondo) con un'etichetta "_V_". L'interazione conferma la scelta e torna alla schermata precedente.     
 
 ***
 
@@ -574,8 +583,10 @@ Permette l'implementazione di un panello per ogni singolo centro sportivo selezi
 * Costruttore SelezionaCampoDialog:     
 Permette l'implementazione di una finestra per la selezione del campo (appaiono solo i campi appartenenti al centro sportivo inizialmente selezionato).    
 1. Viene impostato il titolo della finestra e le dimensioni. Viene implementato il bottone "_X_" in alto a destra per l'uscita dalla finestra.     
-2. Viene generato un pannello superiore contenente un JScollPane per la lista dei campi.     
-3. Viene generato un pannello per ogni campo (con un'etichetta: "_NomeCampo (dimensione x dimensione)_") e viene creato un bottone "_V_" per ogni singolo pannello (del campo) selezionabile, l'interazione conferma la scelta e torna alla schermata precedente.      
+2. Viene generato un pannello superiore contenente un `JScollPane` per la lista dei campi.     
+3. Viene generato un pannello per ogni campo contenente:     
+3.1: Prima di tutto il nome del campo (tra parentesi tonde: dimensione x dimensione).    
+3.2: Accanto viene creato un bottone (con colore verde, tondo) con un'etichetta "_V_". L'interazione conferma la scelta e torna alla schermata precedente.      
 4. Viene generato un pannello inferiore contenente un bottone "_Chiudi_", per chiudere la finestra.     
 
 ***
@@ -583,25 +594,29 @@ Permette l'implementazione di una finestra per la selezione del campo (appaiono 
 ### Classe **CustomMessage**     
 * Metodo show:    
 Metodo pubblico statico.     
-Permette l'implementazione di una finestra di messaggio che compare dopo aver eseguito correttamente e con successo diverse azioni, quali: registrazione, login, ecc.      
+Permette l'implementazione di una finestra di messaggio che compare dopo aver eseguito con successo o meno diverse azioni, quali: registrazione, login, ecc.  ???    
 1. Vengono impostate specifiche per la finestra, come: dimensione della finestra, colore di sfondo della finestra (verde per successo, rosso per fallimento), finestra sempre in primo piano (sempre visibile sul resto delle finestre), logo (corrispondente al logo dell'applicazione).         
 2. Il messaggio varia a seconda del metodo da cui viene richiamata. Ad esempio, nel caso di effettuazione corretta del login, apparirà a schermo: "_Login effettuato con successo!_".     
-      
 3. Viene poi generato un pannello trasparente (per adattarsi al colore dello sfondo) sui cui è centrato un bottone "_OK_", che una volta premuto permette di proseguire nell'utilizzo dell'applicazione (sono definite poi varie specifiche per il pulsante).     
 
 ***
 
 ### Classe **OutlinedLabel**     
 * Costruttore OutlinedLabel:    
-Metodo per impostare le specifiche di colore alle scritte (sopratutto titoli).    
+Metodo per impostare le specifiche di colore alle scritte (soprattutto titoli), accettando come parametri: il testo, il colore.    
 1. Viene impostato come font: "Montserrat", in grassetto, con dimensione: 20.    
-2. Il colore sia del testo che del contorno viene impostato in base al parametro passato in questo metodo (che è anch'esso un colore).    
+2.1: Se il colore passato è bianco: allora il colore interno è bianco, il colore del bordo è nero.     
+2.2: Se il colore passato è nero: allora il colore interno è nero, il colore del bordo è bianco.    
+3. (non funziona con altri colori).     
 
 ***
 
 * Metodo paintComponent:    
 Metodo protetto.     
-1. Metodo utilizzato per disegnare il testo e il bordo.    
+Permette di disegnare il bordo del testo 
+1. Si ottiene il font.     
+2. Si calcolano le coordinate del testo e viene disegnato il bordo spostandosi di 1 pixel in tutte le direzioni.    
+3. Viene disegnato il testo principale (con il colore indicato).     
 
 ***
 
