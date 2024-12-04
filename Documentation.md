@@ -128,7 +128,7 @@ Metodo privato.
 * Metodo createRegisterPanel:     
 Metodo protetto statico annidato a metodo paintComponent.    
 Permette di generare un pannello per la registrazione dell'utente, con varie differenze se quest'ultimo ha il "ruolo" di Gestore o Giocatore.   
-| Nel caso del gestore: |             
+- Nel caso del gestore: -             
 1. Viene impostato lo sfondo e il `GridBagLayout`. Viene aggiunto il titolo "Registrazione Gestore" con specifiche di font, dimensione, colore. Avviene una connessione con il Database (tramite URL:  ``` String url = "jdbc:sqlite:src/main/java/dataBase/matchpointDB.db"; ``` ).        
 2. Viene implementata una mappa per gestire e visualizzare le etichette ed i campi di input (```  Map<String, JComponent> fields = new HashMap<>(); ```  ):      
 2.1: Sulla colonna di destra vengono generate le etichette, in ordine dall'alto al basso: "_Nome_", "_Cognome_", "_DataNascita_", "_Email_", "_Username_", "_Password_", "_Certificazione_", "_Competenze_".     
