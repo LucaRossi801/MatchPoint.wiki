@@ -599,7 +599,11 @@ Permette l'implementazione di una finestra di messaggio che compare dopo aver es
 2. Il messaggio varia a seconda del metodo da cui viene richiamata. Ad esempio, nel caso di effettuazione corretta del login, apparirà a schermo: "_Login effettuato con successo!_".     
 3. Viene poi generato un pannello trasparente (per adattarsi al colore dello sfondo) sui cui è centrato un bottone "_OK_", che una volta premuto permette di proseguire nell'utilizzo dell'applicazione (sono definite poi varie specifiche per il pulsante).     
 
-***
+***    
+
+
+### Classe **CustomMessageWithChoice**:     
+   
 
 ### Classe **OutlinedLabel**     
 * Costruttore OutlinedLabel:    
