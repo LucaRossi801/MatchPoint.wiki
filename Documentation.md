@@ -2,11 +2,13 @@
 DOCUMENTAZIONE V. 1.0
 ## 1. Gestione del progetto
 In questo capitolo vengono discussi i temi riguardanti la gestione del progetto, la divisione del lavoro negli sprint, e l'organizzazione del personale.  
+
+### 1.1 SCRUM Team
 Per la gestione del progetto si è adottato un approccio di tipo SCRUM per il quale vengono definiti diversi Sprint organizzati come segue:
-### 1.1	Stesura del Project Plan (V.1.0)
+#### 1.1.1 Stesura del Project Plan (V.1.0)
 02/11/2024 - 09/11/2024  
 In questo Sprint la stesura del Project Plan è stata divisa in 3 parti e ognuna è stata assegnata a un componente del team differente, infine si collabora tutti al controllo finale per correggere eventuali refusi e rivedere degli aspetti alla luce di nuove idee.  Inoltre questo approccio permette almeno un doppio, se non triplo, controllo che garantisce un'alta qualità della documentazione.  Lo Sprint backlog era la creazione della prima versione del Project Plan presente anche in formato PDF, in modo tale che nella cartella "Documentazione" e poi "Versioni del Project Plan" si trovino tutte le versioni create.
-### 1.2	Stesura dei requisiti e diagrammi UML
+#### 1.1.2	Stesura dei requisiti e diagrammi UML
 09/11/2024 - 16/11/2024  
 In questo Sprint il team si è focalizzato principalmente sulla creazione di diagrammi UML, in particolare il diagramma delle classi, da cui poi si è sviluppata la parte lato codice, seguendo la Model Drive Architecture (MDA) secondo cui, prima di effettuare qualsiasi modifica al codice, bisognerà modificare il modello. Abbiamo creato un diagramma delle classi UML utilizzando Papyrus su Eclipse per generare una prima bozza di codice Java da cui poi siamo partiti per sviluppare il codice completo. Ci siamo divisi le classi equamente, poi a turno abbiamo controllato il lavoro altrui per verificare la qualità di esso. Oltre al diagramma delle classi si sono sviluppati altri diagrammi:
 - diagramma dei casi d'uso
@@ -16,26 +18,30 @@ In questo Sprint il team si è focalizzato principalmente sulla creazione di dia
 (La spiegazione dettagliata di essi verrà fornita nel capitolo 3.1).   
   
 Inoltre si sono spesi tempo ed energie, prima della fase di programmazione, nella stesura del file di testo "Documentazione", in particolare sono stati sviluppati i capitoli 1 ("Gestione del progetto") e 2 ("Requisiti") con i rispettivi sotto-capitoli. In più, come appena ribadito, il capitolo 3.1 è già in fase di scrittura dato che man mano che vengono creati i diagrammi essi vengono dettagliatamente documentati nel suddetto capitolo.
-### 1.3 Bozza GUI e implementazione DB   
+#### 1.1.3 Bozza GUI e implementazione DB   
 17/11/2024 - 24/11/2024   
 In questo Sprint si sono dedicate molte energie per il perfezionamento dei primi due capitoli della documentazione, inoltre il team si è focalizzato molto sulla creazione di una prima bozza di interfaccia grafica: dopo aver scelto accuratamente il logo e lo sfondo dell'interfaccia è stata implementata una schermata di esso sfocata con la scritta "Clicca ovunque per continuare", una volta cliccato con il mouse la sfocatura scompare e al suo posto si presentano tre bottoni uno per il login e due per i due casi di registrazione (Gestore e Giocatore). In questa fase ci si è fermati fino all'inserimento dei dati nella fase di register e login con conseguente controllo della correttezza di essi. Per fare ciò il team di sviluppo ha deciso di utilizzare DB Browser for SQLite che ha permesso di avere un DataBase su cui affidarsi per le uniche operazioni implementate finora, ovvero login e register (maggiori dettagli sull'interfaccia grafica verranno forniti nel capitolo 2.2 ("Requisiti GUI").
 
-### 1.4 Implementazione GUI   
+#### 1.1.4 Implementazione GUI   
 25/11/2024 - 05/12/2024   
 In questo sprint più lungo degli altri si ha lavorato moltissimo sull'interfaccia grafica e ovviamente sull'aggiunta, ove necessario, di metodi utili per il lato grafico. Il team non si è limitato a fare un'interfaccia basilare, ma ha investito molte energie per renderla quantomeno gradevole alla vista oltre a essere ovviamente funzionale. Sono state implementate tutte le funzionalità del software, ciononostante manca ancora un'ultima fase di verifica e l'inserimento di ulteriori vincoli per evitare lo svilupparsi di errori anomali.   
     
-   
-È stato creato un diagramma delle classi UML utilizzando Papyrus su Eclipse per generare una prima bozza di codice Java da cui poi si è sviluppato il codice completo.  
+### 1.2 People Management e Team Organization   
 L'organizzazione delle persone è stata effettuata seguendo il modello del team Agile, esso gestisce autonomamente il proprio lavoro durante lo Sprint, un ciclo di lavoro che dura solitamente tra 1 e 4 settimane, con l'obiettivo di raggiungere i risultati stabiliti nello Sprint Backlog. Il team ha ovviamente seguito sempre quelli che sono i principi cardine dell'Agile:
 -	Individui e interazioni sopra processi e tools: molta importanza alle persone e a come la loro comunicazione si organizza, come un team è organizzato.  
 -	Software funzionante sopra documentazione integrale.  
 -	Collaborazione con il cliente sopra negoziazione del contratto: comunicazione tra colleghi, senza necessariamente formalizzare tutto.  
 -	Rispondere ai cambiamenti sopra seguire un piano: rispondere al cambiamento seguendo un piano adatto.    
-Rispetto al Project Plan il team di sviluppo ha deciso di abbandonare la feature dei servizi offerti dal campo poiché poco inerente allo scopo dell'applicazione e si assume che l'unico servizio sia lo spogliatoio e che esso sia sempre disponibile e incluso nel prezzo. Questa decisione è stata anche presa per mancanza di tempo per lo sviluppo, ciò non toglie che in futuro ci possa essere una nuova implementazione a riguardo.  
+Il team ha comunicato principalmente vis a vis e, quando non possibile, è stato sfruttato un gruppo Whatsapp creato ad hoc in cui tenere traccia dei progressi e per esporre eventuali dubbi o perplessità. In particolare coloro che hanno coperto la maggior parte del codice si sono trovati praticamente tutti i giorni di persona per poter avere un riscontro immediato e per garantire uno sviluppo efficiente del codice, mentre l'altro membro ha lavorato principalmente in smart working, escludendo ovviamente riunioni occasionali per garantire che tutti fossero al passo con i progressi.   
+Dunque, entrando nello specifico, 
 
-### 1. Decisioni
+### 1.3 Kanban Board  
+Per un'ottima organizzazione del lavoro il team di sviluppo ha deciso di creare una Kanban Board per tenere traccia dei compiti da svolgere e del loro stato attuale, ci sono 4 stati: "To Do", "In Progress", "Done", "In revision" e questa è la suddivisione verticale, mentre quella orizzontale è basata sulle persone a cui è stato assegnato un determinato compito, e può essere una persona singola oppure più persone. Questo metodo aiuta anche visivamente i partecipanti del team di sviluppo e li mantiene motivati.
+
+### 1.4 Decisioni
 #### Decisione 1: Rimozione della feature dei servizi offerti dal campo  
-Problema: La feature dei servizi offerti dal campo è poco inerente allo scopo dell'applicazione e risulta difficile da implementare entro i tempi previsti.
+Rispetto al Project Plan il team di sviluppo ha deciso di abbandonare la feature dei servizi offerti dal campo poiché poco inerente allo scopo dell'applicazione e si assume che l'unico servizio sia lo spogliatoio e che esso sia sempre disponibile e incluso nel prezzo. Questa decisione è stata anche presa per mancanza di tempo per lo sviluppo, ciò non toglie che in futuro ci possa essere una nuova implementazione a riguardo.  
+Problema: La feature dei servizi offerti dal campo è poco inerente allo scopo dell'applicazione e risulta difficile da implementare entro i tempi previsti.  
 Decisione: Rimuovere la feature, assumendo che l'unico servizio disponibile sia lo spogliatoio, sempre incluso nel prezzo.
 - Stato: implementazione sospesa, feature non inclusa nel progetto attuale.
 - Presupposti: si ritiene che la mancanza di questa feature non comprometta gli obiettivi principali dell'applicazione.
