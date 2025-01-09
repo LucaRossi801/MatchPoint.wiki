@@ -706,17 +706,17 @@ Viene generata la finestra con specifiche di dimensione, centrata sullo schermo,
 ### 2.3 Qualità che hanno guidato il progetto      
 Durante lo sviluppo del progetto si è tenuto conto dei fattori di qualità del software (tassonomia di McCall) e degli standard ISO 9126 e IEEE 730; in particolare ci si è focalizzati su alcuni aspetti fondamentali:
 * Qualità del prodotto  
-•	  Correttezza: Aderenza alle specifiche funzionali.  
-•	  Affidabilità: Prestazioni costanti nel tempo.  
-•	  Efficienza: Utilizzo ottimale delle risorse.  
-•	  Usabilità: Facilità di apprendimento e utilizzo.  
+•	  Correttezza: aderenza alle specifiche funzionali.  
+•	  Affidabilità: prestazioni costanti nel tempo.  
+•	  Efficienza: utilizzo ottimale delle risorse.  
+•	  Usabilità: facilità di apprendimento e utilizzo.  
 * Qualità del processo  
-•	  Manutenibilità: Facilità di individuare e correggere errori.  
-•	  Flessibilità: Capacità di implementare cambiamenti.  
-•	  Testabilità: Facilità di verifica delle funzionalità.  
+•	  Manutenibilità: facilità di individuare e correggere errori.  
+•	  Flessibilità: capacità di implementare cambiamenti.  
+•	  Testabilità: facilità di verifica delle funzionalità.  
 * Aspetti legati alla transizione del prodotto  
-•	  Portabilità: Adattabilità a diversi ambienti.  
-•	  Interoperabilità: Capacità di interfacciarsi con altri sistemi.    
+•	  Portabilità: adattabilità a diversi ambienti.  
+•	  Interoperabilità: capacità di interfacciarsi con altri sistemi.    
   
 Inoltre, il progetto è sempre stato orientato verso il Capability Maturity Model (CMM), adottando un approccio strutturato e sistematico per la gestione dei requisiti, la pianificazione, il controllo della qualità e il miglioramento continuo.   
 
