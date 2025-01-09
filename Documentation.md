@@ -30,8 +30,30 @@ L'organizzazione delle persone è stata effettuata seguendo il modello del team 
 -	Individui e interazioni sopra processi e tools: molta importanza alle persone e a come la loro comunicazione si organizza, come un team è organizzato.  
 -	Software funzionante sopra documentazione integrale.  
 -	Collaborazione con il cliente sopra negoziazione del contratto: comunicazione tra colleghi, senza necessariamente formalizzare tutto.  
--	Rispondere ai cambiamenti sopra seguire un piano: rispondere al cambiamento seguendo un piano adatto.  
+-	Rispondere ai cambiamenti sopra seguire un piano: rispondere al cambiamento seguendo un piano adatto.    
+Rispetto al Project Plan il team di sviluppo ha deciso di abbandonare la feature dei servizi offerti dal campo poiché poco inerente allo scopo dell'applicazione e si assume che l'unico servizio sia lo spogliatoio e che esso sia sempre disponibile e incluso nel prezzo. Questa decisione è stata anche presa per mancanza di tempo per lo sviluppo, ciò non toglie che in futuro ci possa essere una nuova implementazione a riguardo.  
 
+### 1. Decisioni
+#### Decisione 1: Rimozione della feature dei servizi offerti dal campo  
+Problema: La feature dei servizi offerti dal campo è poco inerente allo scopo dell'applicazione e risulta difficile da implementare entro i tempi previsti.
+Decisione: Rimuovere la feature, assumendo che l'unico servizio disponibile sia lo spogliatoio, sempre incluso nel prezzo.
+- Stato: implementazione sospesa, feature non inclusa nel progetto attuale.
+- Presupposti: si ritiene che la mancanza di questa feature non comprometta gli obiettivi principali dell'applicazione.
+- Alternative: mantenere la feature con una versione semplificata, posticipare lo sviluppo a un aggiornamento futuro.
+- Motivazioni: mancanza di tempo per lo sviluppo e basso valore aggiunto rispetto agli obiettivi principali.
+- Implicazioni: riduzione del carico di lavoro attuale, possibilità di aggiungere la feature in una futura iterazione.
+- Appunti: monitorare il feedback degli utenti per valutare la necessità di reintegrare la feature in futuro.      
+Un'altra scelta presa dal team di sviluppo è quella di creare un pagamento fittizio che viene effettuato cliccando con il mouse sulla schermata che appare, poiché è un progetto universitario e per essere testato senza inserire carte di credito o altri dati sensibili, dato che non è lo scopo del progetto.   
+#### Decisione 2: Pagamento fittizio per simulare transazioni  
+Un'altra scelta presa dal team di sviluppo è quella di creare un pagamento fittizio che viene effettuato cliccando con il mouse sulla schermata che appare, poiché è un progetto universitario e per essere testato senza inserire carte di credito o altri dati sensibili, dato che non è lo scopo del progetto.  
+- Problema: necessità di implementare un sistema di pagamento senza richiedere dati sensibili, dato il contesto universitario del progetto.
+- Decisione: creare un pagamento fittizio che si effettua cliccando su una schermata dedicata.
+- Stato: soluzione implementata per soddisfare i requisiti di test.
+- Presupposti: si considera sufficiente una simulazione per validare il flusso di pagamento.
+- Alternative: integrare un sistema di pagamento reale o utilizzare sandbox di provider esterni.
+- Motivazioni: evitare complicazioni legate alla gestione di dati sensibili e mantenere il focus sugli obiettivi del progetto.
+- Implicazioni: test semplificati, nessuna gestione di dati sensibili, ma impossibilità di verificare transazioni reali.
+- Appunti: esplorare integrazioni con sandbox o metodi reali in caso di sviluppo futuro.    
 
 
 
