@@ -26,7 +26,7 @@ In questo Sprint si sono dedicate molte energie per il perfezionamento dei primi
 01/12/2024 - 20/12/2024   
 In questo sprint più lungo degli altri, dopo aver sviluppato i casi di test secondo la TDD (Test Driven Development), si ha lavorato moltissimo sull'interfaccia grafica e ovviamente sull'aggiunta, ove necessario, di metodi utili per il lato grafico. Il team non si è limitato a fare un'interfaccia basilare, ma ha investito molte energie per renderla quantomeno gradevole alla vista oltre a essere ovviamente funzionale. Sono state implementate tutte le funzionalità del software, ciononostante manca ancora un'ultima fase di verifica e l'inserimento di ulteriori vincoli per evitare lo svilupparsi di errori anomali.  
 
-#### 1.1.5  Implementazione pagamento
+#### 1.1.5  Implementazione pagamento   
 21/12/2024 - 29/12/2024   
 In questo sprint natalizio il team di sviluppo ha lavorato molto sull'implementazione dell'interfaccia di pagamento.
 
