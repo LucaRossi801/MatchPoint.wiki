@@ -32,8 +32,13 @@ L'organizzazione delle persone è stata effettuata seguendo il modello del team 
 -	Software funzionante sopra documentazione integrale.  
 -	Collaborazione con il cliente sopra negoziazione del contratto: comunicazione tra colleghi, senza necessariamente formalizzare tutto.  
 -	Rispondere ai cambiamenti sopra seguire un piano: rispondere al cambiamento seguendo un piano adatto.    
+#### 1.2.1 Comunicazione   
 Il team ha comunicato principalmente vis a vis e, quando non possibile, è stato sfruttato un gruppo Whatsapp creato ad hoc in cui tenere traccia dei progressi e per esporre eventuali dubbi o perplessità. In particolare coloro che hanno coperto la maggior parte del codice si sono trovati praticamente tutti i giorni di persona per poter avere un riscontro immediato e per garantire uno sviluppo efficiente del codice, mentre l'altro membro ha lavorato principalmente in smart working, escludendo ovviamente riunioni occasionali per garantire che tutti fossero al passo con i progressi.   
-Dunque, entrando nello specifico, 
+#### 1.2.2 Suddivisione ruoli  
+Dunque, entrando nello specifico, dopo una prima fase in cui gli studenti hanno lavorato in modo concorrente per la stesura del Project Plan e dei requisiti i compiti sono stati suddivisi equamente:  
+- Luca Rossi: il capo gruppo, colui che ha coordinato il lavoro di tutto il progetto e ha seguito attentamente tutte le sue fasi, in particolare si è dedicato al codice (programmazione e testing) e alla stesura del capitolo 1, tenendo traccia dei vari sprint, inoltre ha steso il diagramma UML state machine.
+- Filippo Bonfanti: il programmatore più esperto del team, ha seguito attentamente tutta la fase di progettazione e testing, ha aiutato i suoi colleghi in momenti di difficoltà. Ha creato il diagramma UML dei casi d'uso.
+- Matteo Colombi: si è dedicato principalmente alla stesura della documentazione rimanente, oltre che aver dato un apporto significativo alla programmazione soprattutto nei momenti dove il carico di lavoro era alto. Ha creato i diagrammi UML rimanenti.
 
 ### 1.3 Kanban Board  
 Per un'ottima organizzazione del lavoro il team di sviluppo ha deciso di creare una Kanban Board per tenere traccia dei compiti da svolgere e del loro stato attuale, ci sono 4 stati: "To Do", "In Progress", "Done", "In revision" e questa è la suddivisione verticale, mentre quella orizzontale è basata sulle persone a cui è stato assegnato un determinato compito, e può essere una persona singola oppure più persone. Questo metodo aiuta anche visivamente i partecipanti del team di sviluppo e li mantiene motivati.
