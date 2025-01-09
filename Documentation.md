@@ -635,7 +635,7 @@ Permette l'implementazione di una finestra per la selezione del campo (appaiono 
 ### Classe **CustomMessage**     
 * Metodo show:    
 Metodo pubblico statico.     
-Permette l'implementazione di una finestra di messaggio che compare dopo aver eseguito con successo o meno diverse azioni, quali: registrazione, login, ecc.  ???    
+Permette l'implementazione di una finestra di messaggio che compare dopo aver eseguito con successo o meno diverse azioni, quali: registrazione, login, ecc.     
 1. Vengono impostate specifiche per la finestra, come: dimensione della finestra, colore di sfondo della finestra (verde per successo, rosso per fallimento), finestra sempre in primo piano (sempre visibile sul resto delle finestre), logo (corrispondente al logo dell'applicazione).         
 2. Il messaggio varia a seconda del metodo da cui viene richiamata. Ad esempio, nel caso di effettuazione corretta del login, apparirà a schermo: "_Login effettuato con successo!_".     
 3. Viene poi generato un pannello trasparente (per adattarsi al colore dello sfondo) sui cui è centrato un bottone "_OK_", che una volta premuto permette di proseguire nell'utilizzo dell'applicazione (sono definite poi varie specifiche per il pulsante).     
@@ -644,6 +644,12 @@ Permette l'implementazione di una finestra di messaggio che compare dopo aver es
 
 
 ### Classe **CustomMessageWithChoice**:     
+* Metodo Show:     
+Metodo pubblico statico.    
+Permette la creazione di una finestra di messaggio con opzioni di scelta (Si/No). In caso di successo (scelta Si), lo sfondo cambia colore diventando verde, in caso di insuccesso (scelta No) diventa rosso.     
+1. Vengono impostate le dimensioni di della finestra, il colore dello sfondo, il titolo, il layout, ecc.    
+2. Il testo del messaggio viene passato come parametro in modo che la funzione possa essere facilmente riutilizzata.     
+3. Vengono implementati all'interno di un pannello i pulsanti per la scelta Si/No , con specifiche di dimensione, colore, ecc. 
    
 
 ### Classe **OutlinedLabel**     
