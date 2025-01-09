@@ -704,7 +704,20 @@ Questa finestra di dialogo appare dopo aver completato con successo (o meno) cer
 Viene generata la finestra con specifiche di dimensione, centrata sullo schermo, in primo piano (sempre visibile sopra le altre finestre). Lo sfondo è verde se l'operazione è avvenuta con successo, al contrario apparirà come rosso. Al centro viene generato il testo a seconda della singola operazione (tramite un metodo apposito), con font: "_Arial_", applicato in grassetto, dimensione 20 pixel, colore per il testo bianco. Infine per uscire dalla finestra si può interagire con il bottone "_X_" posto nell'angolo in alto a destra oppure con il pulsante "_OK_" situato sotto la scritta (generato con il metodo "createFlatButton").      
 
 ### 2.3 Qualità che hanno guidato il progetto      
-Lista di qualità che hanno guidato il progetto      
+Durante lo sviluppo del progetto si è tenuto conto dei fattori di qualità del software (tassonomia di McCall) e degli standard ISO 9126 e IEEE 730; in particolare ci si è focalizzati su alcuni aspetti fondamentali:
+Qualità del prodotto  
+•	Correttezza: Aderenza alle specifiche funzionali.  
+•	Affidabilità: Prestazioni costanti nel tempo.  
+•	Efficienza: Utilizzo ottimale delle risorse.  
+•	Usabilità: Facilità di apprendimento e utilizzo.  
+Qualità del processo  
+•	Manutenibilità: Facilità di individuare e correggere errori.  
+•	Flessibilità: Capacità di implementare cambiamenti.  
+•	Testabilità: Facilità di verifica delle funzionalità.  
+Aspetti legati alla transizione del prodotto  
+•	Portabilità: Adattabilità a diversi ambienti.  
+•	Interoperabilità: Capacità di interfacciarsi con altri sistemi.  
+Inoltre, il progetto è sempre stato orientato verso il Capability Maturity Model (CMM), adottando un approccio strutturato e sistematico per la gestione dei requisiti, la pianificazione, il controllo della qualità e il miglioramento continuo.   
 
 ## 3.	Design
 Nel terzo capitolo viene illustrato il design del progetto: partendo dai diagrammi UML, passando per le misurazioni fino ai pattern di design; in questo modo sarà possibile spiegare ogni dettaglio di "MatchPoint"  
