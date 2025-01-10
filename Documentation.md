@@ -599,6 +599,10 @@ Permette l'effettivo disegno dello sfondo.
 
 ***
 
+### Classe **VediPrenotazioniGiocatorePanel**     
+* Costruttore VediPrenotazioniGiocatorePanel:     
+Permette la creazione di un pannello a scorrimento per la visualizzazione delle prenotazioni effettuate dal giocatore.    
+1. Viene caricato lo sfondo, configurato il layout e il 
 ### Classe **SelezionaDialog**      
 * Costruttore SelezionaDialog:     
 Permette l'implementazione di una finestra tramite la quale il Giocatore può visualizzare e selezionare il centro sportivo a partire dalla provincia.     
