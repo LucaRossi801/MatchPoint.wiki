@@ -602,7 +602,51 @@ Permette l'effettivo disegno dello sfondo.
 ### Classe **VediPrenotazioniGiocatorePanel**     
 * Costruttore VediPrenotazioniGiocatorePanel:     
 Permette la creazione di un pannello a scorrimento per la visualizzazione delle prenotazioni effettuate dal giocatore.    
-1. Viene caricato lo sfondo, configurato il layout e il 
+1. Viene caricato lo sfondo e configurato il layout.     
+2. Viene generato un pannello a scorrimento con specifiche di dimensione, sfondo, bordi, e riguardanti la barra a scorrimento. 
+3. Viene implementato il pulsante "Back" per tornare alla schermata precedente.     
+
+***
+
+* Metodo aggiornaPrenotazioni:     
+Permette la visualizzazione delle prenotazioni all'interno del pannello a scorrimento, ognuna in un singolo pannello.      
+1. Viene creato il titolo e ripulita l'area della visualizzazioni delle prenotazioni.     
+2. Vengono recuperate le prenotazioni tramite Database.     
+3. Viene creato il pannello contenitore per le prenotazioni (con specifiche di dimensione, Box Layout, bordi, ecc.).
+4. Viene impostato l'header per il titolo ed il giorno della prenotazioni.    
+5. Vengono ordinate le prenotazioni in ordine cronologico (tenendo conto sia del giorno che dell'ora della prenotazione).     
+
+***
+
+* Metodo creaCardPrenotazione:     
+Permette la scrittura dei dati relativi alla prenotazione all'interno dei singoli pannelli.     
+1. Viene impostato lo sfondo in base allo stato della prenotazione: grigio per le prenotazioni passate,  giallo per quelle a cui manca meno di 24 ore, blu chiaro per le restanti.    
+2.1: Viene visualizzato a sinistra del pannello l'orario di prenotazione (affiancato da un'icona di un orologio).     
+2.2: A destra vengono invece visualizzate le etichette per: la durata della prenotazione, la tipologia di campo, il costo totale, e la località (comune + provincia), tutte affiancate dalle rispettive icone.    
+2.3: Infine, sempre sulla sinistra, è presente l'icona di un cestino che all'interazione con il mouse (e dopo aver confermato la scelta che appare in una finestra apposita), elimina la prenotazione corrispondente. Sono specificate dimensioni, posizione per l'icona.           
+2.4: Inoltre le due sezioni del pannello contenitore sono separate da una barra sottile (con specifiche di dimensione, posizione, colore, spessore).    
+
+*** 
+
+* Metodo mouseClicked:     
+Controlla se la prenotazione sia già passata oppure se mancano 24 ore. Permette l'interazione con l'icona del cestino per la cancellazione della prenotazione e richiama la classe CustomMessageWithChoice per la conferma.     
+1. Verifica se la prenotazione sia già passata oppure manchino meno di 24 ore. Mostra una finestra rossa di errore nel tentativo di eliminazione di una prenotazione già passata.      
+2. Mostra una finestra di messaggio nel caso di successo nell'eliminazione della prenotazione, eliminandola definitivamente anche dal Database.     
+
+***
+
+* Metodo RaggruppaPrenotazioniPerGiorno:      
+Permette il raggruppamento della prenotazioni giorno per giorno ponendole all'interno di una lista. 
+1. Viene implementata una mappa che associa ogni giorno alle prenotazioni corrispondenti.    
+2. Ordina le prenotazioni giorno per giorno in ordine decrescente.            
+
+***
+
+* Metodo creaLineaSeparatrice:      
+Crea una linea separatrice sottile (per dividere le due sezioni nei pannelli contenitori) ed una più spessa per la divisione delle prenotazioni giorno per giorno.      
+
+
+
 ### Classe **SelezionaDialog**      
 * Costruttore SelezionaDialog:     
 Permette l'implementazione di una finestra tramite la quale il Giocatore può visualizzare e selezionare il centro sportivo a partire dalla provincia.     
