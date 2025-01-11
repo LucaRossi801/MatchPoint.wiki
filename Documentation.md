@@ -719,6 +719,48 @@ Permette il calcolo del costo di una prenotazione in base agli orari e ai costi 
 
 ***
 
+### Classe **GestorePagamenti**      
+* Metodo mostraSchermataPagamento:     
+Permette la visualizzazione di una schermata apposita per il pagamento (fittizio).     
+1. Viene creata la finestra con specifiche di dimensione, layout, sfondo, margini.     
+2. Mostra a schermo il messaggio: "_Il pagamento è di: _", oppure, in caso di modifiche alla prenotazione, mostra a schermo: "_La differenza dovuta è di: _".      
+3. Viene avviato il timer per il timeout dalla finestra.     
+
+***
+
+* Metodo mouseClicked:      
+Permette al giocatore di effettuare il pagamento fittizio interagendo con la finestra di dialogo.        
+1. Per effettuare il pagamento il giocatore deve premere sulla finestra.     
+2. Il timer viene fermato.     
+3. In caso di successo, verrà mostrato a schermo il rispettivo messaggio.     
+
+***
+
+* Metodo mostraSchermataConferma:      
+Permette la visualizzazione a schermo di un messaggio di conferma (o non di successo).     
+1. Cambia il colore (dello sfondo) del pannello a seconda dell'esito del pagamento (verde-riuscito, rosso-non riuscito).     
+2. Aggiorna il messaggio che verrà mostrato a schermo.     
+3. Avvia un timer che dopo 3 secondi chiude la finestra di dialogo.      
+
+***
+
+* Metodo gestisciPagamentoModificato:     
+Permette la gestione del pagamento nel caso di una prenotazione modificata.     
+1. Ottiene il nuovo costo e lo compara con il vecchio:     
+1.1: se il nuovo è maggiore, calcola la differenza (che verrà mostrata a schermo e dovrà essere coperta).    
+1.2: se il nuovo è minore, calcola il rimborso dovuto al cliente (mostrandolo a schermo).      
+
+***
+
+* Metodo mostraSchermataRimborso:      
+Permette la creazione di una finestra per il rimborso di un certo importo.     
+1. Viene generata una finestra con specifiche di dimensione, layout, sfondo, bordi.     
+2. Visualizza il messaggio per il rimborso.     
+3. Varia il colore del background a verde in caso di successo di rimborso al giocatore.     
+4. inizializza un timer che dopo 3 secondi chiude la finestra.     
+
+***
+   
 ### Classe **CustomMessage**     
 * Metodo show:    
 Metodo pubblico statico.     
