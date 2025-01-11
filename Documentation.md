@@ -604,7 +604,7 @@ Permette l'effettivo disegno dello sfondo.
 Permette la creazione di un pannello a scorrimento per la visualizzazione delle prenotazioni effettuate dal giocatore.    
 1. Viene caricato lo sfondo e configurato il layout.     
 2. Viene generato un pannello a scorrimento con specifiche di dimensione, sfondo, bordi, e riguardanti la barra a scorrimento. 
-3. Viene implementato il pulsante "Back" per tornare alla schermata precedente.     
+3. Viene implementato il pulsante "_Back_" per tornare alla schermata precedente.     
 
 ***
 
@@ -622,7 +622,7 @@ Permette la visualizzazione delle prenotazioni all'interno del pannello a scorri
 Permette la scrittura dei dati relativi alla prenotazione all'interno dei singoli pannelli.     
 1. Viene impostato lo sfondo in base allo stato della prenotazione: grigio per le prenotazioni passate,  giallo per quelle a cui manca meno di 24 ore, blu chiaro per le restanti.    
 2.1: Viene visualizzato a sinistra del pannello l'orario di prenotazione (affiancato da un'icona di un orologio).     
-2.2: A destra vengono invece visualizzate le etichette per: la durata della prenotazione, la tipologia di campo, il costo totale, e la località (comune + provincia), tutte affiancate dalle rispettive icone.    
+2.2: A destra vengono invece visualizzate le etichette per: "_Durata della prenotazione_", "_Tipologia campo_", "_Costo totale_", e "_Località_" (comune + provincia), tutte affiancate dalle rispettive icone.    
 2.3: Infine, sempre sulla sinistra, è presente l'icona di un cestino che all'interazione con il mouse (e dopo aver confermato la scelta che appare in una finestra apposita), elimina la prenotazione corrispondente. Sono specificate dimensioni, posizione per l'icona.           
 2.4: Inoltre le due sezioni del pannello contenitore sono separate da una barra sottile (con specifiche di dimensione, posizione, colore, spessore).    
 
@@ -685,7 +685,39 @@ Permette l'implementazione di una finestra per la selezione del campo (appaiono 
 
 ***
 
-### Classe **SelezionaCampoDialog** 
+### Classe **DettagliPrenotazioneDialog**      
+* Costruttore DettagliPrenotazioneDialog     
+Permette la crezione di una finestra di dialogo per la visualizzazione dei dati di una prenotazione.      
+1. Viene impostata la dimensione della finestra, impostato il layout e titolo.      
+2. Vengono implementate 6 etichette, in ordine: "_Centro Sportivo_", "_Campo_", "_Data_", "_OraInizio_", "_OraFine_", e "_Costo_".     
+3. Vengono generati:         
+3.1: tre campi di testo per il centro sportivo, il campo ed il costo.     
+3.2: un calendario per la visualizzazione e scelta della data.     
+3.3: due Spinner per la scelta dell'ora di inizio e di fine della prenotazione.     
+4. Successivamente è presente il pulsante "_Salva_", che permette il salvataggio delle eventuali modifiche.     
+5. Infine si trova il bottone "_Chiudi_", che permette al giocatore di tornare alla schermata precedente.      
+
+***
+
+* Metodo salvaDettagliPrenotazione:      
+Permette il salvataggio dei nuovi dati della prenotazione nel Database.     
+1. Recupera i nuovi dati inseriti dall'utente.     
+2. Crea una prenotazione in riferimento ai dati appena inseriti (ricalcolando il costo).     
+3. Verifica la disponibilità della nuova prenotazione mostrando un corrispondente messaggio di successo o insuccesso.      
+
+***
+
+* Metodo createCustomTimeSpinner:     
+Permette la creazione di un _JSpinner_ personalizzato per la selezione di orari (gli orari disponibili sono generati con incrementi di 30 minuti a click sullo spinner).     
+
+***
+
+* Metodo calcolaCosto:      
+Permette il calcolo del costo di una prenotazione in base agli orari e ai costi del campo (oltre alla variazione tra tariffa notturna e diurna).    
+1. Viene recuperato il campo di cui è necessario valutare il costo della prenotazione.    
+2. Viene calcolata la durata della prenotazione, controllando se l'orario appartenga alla fascia diurna o notturna.     
+
+***
 
 ### Classe **CustomMessage**     
 * Metodo show:    
@@ -704,8 +736,9 @@ Metodo pubblico statico.
 Permette la creazione di una finestra di messaggio con opzioni di scelta (Si/No). In caso di successo (scelta Si), lo sfondo cambia colore diventando verde, in caso di insuccesso (scelta No) diventa rosso.     
 1. Vengono impostate le dimensioni di della finestra, il colore dello sfondo, il titolo, il layout, ecc.    
 2. Il testo del messaggio viene passato come parametro in modo che la funzione possa essere facilmente riutilizzata.     
-3. Vengono implementati all'interno di un pannello i pulsanti per la scelta Si/No , con specifiche di dimensione, colore, ecc. 
-   
+3. Vengono implementati all'interno di un pannello i pulsanti per la scelta Si/No , con specifiche di dimensione, colore, ecc.     
+
+***
 
 ### Classe **OutlinedLabel**     
 * Costruttore OutlinedLabel:    
