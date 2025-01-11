@@ -685,6 +685,8 @@ Permette l'implementazione di una finestra per la selezione del campo (appaiono 
 
 ***
 
+### Classe **SelezionaCampoDialog** 
+
 ### Classe **CustomMessage**     
 * Metodo show:    
 Metodo pubblico statico.     
