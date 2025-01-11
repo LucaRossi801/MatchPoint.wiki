@@ -645,7 +645,12 @@ Permette il raggruppamento della prenotazioni giorno per giorno ponendole all'in
 * Metodo creaLineaSeparatrice:      
 Crea una linea separatrice sottile (per dividere le due sezioni nei pannelli contenitori) ed una più spessa per la divisione delle prenotazioni giorno per giorno.      
 
+***
 
+* Metodo mostraDettagliPrenotazione:     
+Permette di mostrare una finestra di dialogo con i dettagli di una prenotazione.       
+
+***
 
 ### Classe **SelezionaDialog**      
 * Costruttore SelezionaDialog:     
