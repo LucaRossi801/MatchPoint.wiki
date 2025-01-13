@@ -896,6 +896,16 @@ Come esempio il team ha deciso di utilizzare una porzione di codice appartenente
 <img width="254" alt="image" src="https://github.com/user-attachments/assets/487c0a9c-bacc-4608-ab0f-d3dadb4f04de" />       
 Il codice è:         
 <img width="625" alt="image" src="https://github.com/user-attachments/assets/95e291a2-a36b-427b-8ec4-62374c114673" />      
+Conteggio del numero di operatori ed operandi:      
+<img width="649" alt="image" src="https://github.com/user-attachments/assets/4e95e6de-1c5b-4149-8073-275c38e7bdaa" />      
+Risultati:      
+1) <img width="631" alt="image" src="https://github.com/user-attachments/assets/fd963106-440d-4edc-aea5-6f62be3b8c24" />      
+
+2) <img width="641" alt="image" src="https://github.com/user-attachments/assets/15641aed-eedb-458a-a73a-3f51e9271ba7" />      
+
+
+
+
 
 
 
