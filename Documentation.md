@@ -906,7 +906,9 @@ Risultati:
 
 * Metodo di McCabe:      
 Grafico del flusso di controllo relativo al codice precedente (sezione del componente Login):       
-<img width="211" alt="image" src="https://github.com/user-attachments/assets/a4f32b7a-e402-4ec5-8b42-235b1046a20e" />     
+<img width="361" alt="image" src="https://github.com/user-attachments/assets/9b410ea1-fe56-454a-95d9-4a764319043d" />     
+<img width="383" alt="image" src="https://github.com/user-attachments/assets/eeac36b4-9183-4be3-baa1-b4a9c21bf393" />
+
 
 
 
