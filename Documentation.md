@@ -900,7 +900,6 @@ Conteggio del numero di operatori ed operandi:
 <img width="649" alt="image" src="https://github.com/user-attachments/assets/4e95e6de-1c5b-4149-8073-275c38e7bdaa" />      
 Risultati:      
 1) <img width="631" alt="image" src="https://github.com/user-attachments/assets/fd963106-440d-4edc-aea5-6f62be3b8c24" />      
-
 2) <img width="641" alt="image" src="https://github.com/user-attachments/assets/15641aed-eedb-458a-a73a-3f51e9271ba7" />      
 
 
