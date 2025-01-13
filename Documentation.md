@@ -892,13 +892,14 @@ Nel diagramma è presente un componente principale "_WebSite_", che svolge da co
 Nel diagramma compare il pacchetto "_Utente_", che contiene due singoli pacchetti: "_Giocatore_" e "_Gestore_". Successivamente è presente il pacchetto "_GUI_", contenente tutte le interfacce grafiche dell'applicazione. In particolare vengono visualizzati all'interno tre pacchetti: "_Interfaccia Giocatore_", "_Interfaccia Gestore_" ed "_Interfaccia Per Pagamento_". Il pacchetto della GUI necessita (<<_needs_>>) del pacchetto "_JAVA_" per la sue esecuzione. Il pacchetto giocatore ha dipendenza con il pacchetto "_Interfaccia Giocatore_" (che comprende quindi tutte le interfacce relative al giocatore), che a sua volta a dipendenza con il pacchetto "_System_" (ovvero il responsabile per le operazioni di registrazioni, login, ed in generale l'interazione delle interfacce su cui agisce l'utente con il Database). System interagisce quindi con il pacchetto "_Database_" attraverso una <<_access_>>, in modo da accedere ai suoi contenuti evitando di importarlo. Con la stessa modalità il pacchetto gestore interagisce con il pacchetto "_Interfaccia Gestore_" (che comprende quindi tutte le interfacce relative al gestore), che a sua volta ha dipendenza con "_System_" che ha accesso al "_Database_". infine, il pacchetto "_Utente_" ha dipendenza con "_Interfaccia Per Pagamento_". Il pacchetto "_Pagamento_" necessita (<<_needs_>>) di quest'ultima. Inoltre il pacchetto "_Pagamento Online_" effettua una <<_merge_>> con il pacchetto "_Pagamento_", in quanto il suo contenuto può essere incluso nel pacchetto destinatario.      
 ### 3.2 Misurazioni   
 * Metodo di Halstead:     
-Come esempio il team ha deciso di utilizzare una porzione di codice appartenente al componente "Login". In particolare permette la creazione del bottone di login (con le diverse specifiche), implementare l'azione associate al pulsante e mostrare un messaggio di successo o insucesso. Appartiene al metodo:     
-<img width="254" alt="image" src="https://github.com/user-attachments/assets/487c0a9c-bacc-4608-ab0f-d3dadb4f04de" />       
+Come esempio il team ha deciso di utilizzare una porzione di codice appartenente al componente "Login". In particolare permette la creazione del bottone di login (con le diverse specifiche), implementare l'azione associate al pulsante e mostrare un messaggio di successo o insucesso. Appartiene al metodo:      
+<img width="254" alt="image" src="https://github.com/user-attachments/assets/487c0a9c-bacc-4608-ab0f-d3dadb4f04de" />         
 Il codice è:         
-<img width="625" alt="image" src="https://github.com/user-attachments/assets/95e291a2-a36b-427b-8ec4-62374c114673" />      
-Conteggio del numero di operatori ed operandi:      
-<img width="649" alt="image" src="https://github.com/user-attachments/assets/4e95e6de-1c5b-4149-8073-275c38e7bdaa" />      
-Risultati:      
+<img width="625" alt="image" src="https://github.com/user-attachments/assets/95e291a2-a36b-427b-8ec4-62374c114673" />        
+
+Conteggio del numero di operatori ed operandi:        
+<img width="649" alt="image" src="https://github.com/user-attachments/assets/4e95e6de-1c5b-4149-8073-275c38e7bdaa" />        
+Risultati:        
 1) <img width="631" alt="image" src="https://github.com/user-attachments/assets/fd963106-440d-4edc-aea5-6f62be3b8c24" />      
 2) <img width="641" alt="image" src="https://github.com/user-attachments/assets/15641aed-eedb-458a-a73a-3f51e9271ba7" />      
 
