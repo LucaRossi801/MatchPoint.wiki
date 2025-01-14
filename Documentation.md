@@ -922,6 +922,7 @@ Grafico del flusso di controllo relativo al codice precedente (sezione del compo
 
 
 
-### 3.3 Design pattern
+### 3.3 Design pattern  
+Delegation tra il login di Utente (gestore/giocatore) e login di sessione?? prova ad ampliare
 ## 4.	Testing
 ## 5.	Manutenzione
