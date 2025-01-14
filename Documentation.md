@@ -893,7 +893,7 @@ Nel diagramma compare il pacchetto "_Utente_", che contiene due singoli pacchett
 ### 3.2 Misurazioni   
 * Metodo di Halstead:     
 Come esempio il team ha deciso di utilizzare una porzione di codice appartenente al componente "Login". In particolare permette la creazione del bottone di login (con le diverse specifiche), implementare l'azione associate al pulsante e mostrare un messaggio di successo o insucesso. Appartiene al metodo:      
-<img width="254" alt="image" src="https://github.com/user-attachments/assets/487c0a9c-bacc-4608-ab0f-d3dadb4f04de" />         
+<img width="350" alt="image" src="https://github.com/user-attachments/assets/487c0a9c-bacc-4608-ab0f-d3dadb4f04de" />         
 
 Il codice è:         
 <img width="625" alt="image" src="https://github.com/user-attachments/assets/95e291a2-a36b-427b-8ec4-62374c114673" />        
@@ -905,10 +905,13 @@ Risultati:
 2) <img width="641" alt="image" src="https://github.com/user-attachments/assets/15641aed-eedb-458a-a73a-3f51e9271ba7" />      
 
 * Metodo di McCabe:      
-Grafico del flusso di controllo relativo al codice precedente (sezione del componente Login):       
-<img width="385" alt="image" src="https://github.com/user-attachments/assets/394a216c-7fc1-498e-b3be-823b2c59024e" />       
+Grafico del flusso di controllo relativo al codice precedente (sezione del componente Login):        
+<img width="385" alt="Imm1" src="https://github.com/user-attachments/assets/dd39bbfa-26de-4490-b660-4b002bed07e4" />       
 
-<img width="385" alt="image" src="https://github.com/user-attachments/assets/9e05be07-a562-4d19-b670-72110c07ff75" />
+<img width="385" alt="Imm2" src="https://github.com/user-attachments/assets/71b44ea2-5053-4244-98aa-bd294360e056" />      
+
+
+
 
 
 
