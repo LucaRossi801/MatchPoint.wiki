@@ -924,5 +924,6 @@ Grafico del flusso di controllo relativo al codice precedente (sezione del compo
 
 ### 3.3 Design pattern  
 Delegation tra il login di Utente (gestore/giocatore) e login di sessione?? prova ad ampliare
-## 4.	Testing
+## 4.	Testing  
+dopo che abbiamo chiesto alla prof silvia bonfanti abbiamo deciso solo di testare le classi "testabili" quindi non la GUI. se apri la parte di test ci sono tutte le bellissime classi di test per ogni classe (che sarebbero da commentare) 
 ## 5.	Manutenzione
