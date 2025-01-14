@@ -909,6 +909,7 @@ Grafico del flusso di controllo relativo al codice precedente (sezione del compo
 1) <img width="385" alt="Imm1" src="https://github.com/user-attachments/assets/dd39bbfa-26de-4490-b660-4b002bed07e4" />     
 2) <img width="385" alt="Imm2" src="https://github.com/user-attachments/assets/71b44ea2-5053-4244-98aa-bd294360e056" />      
 3) <img width="388" alt="Imm3" src="https://github.com/user-attachments/assets/cc735851-168a-4737-b890-fa1dbd5fcd12" />       
+4) <img width="229" alt="image" src="https://github.com/user-attachments/assets/7cd5e7af-e263-4988-a41f-6bf634e84983" />
 
 
 
