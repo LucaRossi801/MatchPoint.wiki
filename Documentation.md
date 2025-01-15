@@ -920,14 +920,14 @@ dopo che abbiamo chiesto alla prof silvia bonfanti abbiamo deciso solo di testar
 Descrizione dei casi di test:       
 Sono stati implementati i casi di test all'interno del programma. In particolare all'interno del pacchetto dei test sui componenti sono presenti:     
 ### Test sul componente **Campo**
-Gli attributi della classe Campo sono: "tipologia", "costoOraNotturna", "costoOraNotturna", "lunghezza", "larghezza" e "coperto".   
+Gli attributi della classe Campo sono: "_tipologia_", "_costoOraNotturna_", "_costoOraNotturna_", "_lunghezza_", "_larghezza_" e "_coperto_".   
 1. @Before: viene inizializzato il database in-memory.      
 2. @After: viene chiuso il database in-memory.      
 * Test relativo al costruttore base      
 Il primo test è relativo al costruttore base della classe (senza id del campo e Id del centro sportivo a cui appartiene).     
 1. Vengono impostati dei valori agli attributi del campo.     
 2. Viene creato un oggetto campo con i valori inseriti.     
-3. Viene controllato per ogni attributo del campo che il valore attesto corrisponda a quello ottenuto utilizzando i metodi assert: "assertEquals" e "assertTrue" (solo per l'attributo "Coperto" in quanto è di tipo booleano).      
+3. Viene controllato per ogni attributo del campo che il valore attesto corrisponda a quello ottenuto utilizzando i metodi assert: "_assertEquals_" e "_assertTrue_" (solo per l'attributo "_Coperto_" in quanto è di tipo booleano).      
 
 ***
 
@@ -935,7 +935,7 @@ Il primo test è relativo al costruttore base della classe (senza id del campo e
 Il secondo test è relativo al costruttore della classe base + id del campo:     
 1. Vengono impostati dei valori agli attributi del campo (anche l'id).     
 2. Viene creato un oggetto campo con i valori inseriti.     
-3. Viene controllato per ogni attributo del campo che il valore attesto corrisponda a quello ottenuto utilizzando i metodi assert: "assertEquals" e "assertTrue" (solo per l'attributo "Coperto" in quanto è di tipo booleano).      
+3. Viene controllato per ogni attributo del campo che il valore attesto corrisponda a quello ottenuto utilizzando i metodi assert: "_assertEquals_" e "_assertTrue_" (solo per l'attributo "_Coperto_" in quanto è di tipo booleano).      
 
 ***
 
@@ -943,60 +943,60 @@ Il secondo test è relativo al costruttore della classe base + id del campo:
 Il terzo test è relativo al costruttore della classe base + id del campo + ID del centro sportivo:     
 1. Vengono impostati dei valori agli attributi del campo (anche l'id e l'ID del centro).     
 2. Viene creato un oggetto campo con i valori inseriti.     
-3. Viene controllato per ogni attributo del campo che il valore attesto corrisponda a quello ottenuto utilizzando i metodi assert: "assertEquals" e "assertTrue" (solo per l'attributo "Coperto" in quanto è di tipo booleano).     
+3. Viene controllato per ogni attributo del campo che il valore attesto corrisponda a quello ottenuto utilizzando i metodi assert: "_assertEquals_" e "_assertTrue_" (solo per l'attributo "_Coperto_" in quanto è di tipo booleano).     
 
 ***
 
 ### Test sul componente **Centro Sportivo**     
-Gli attributi della classe Centro Sportivo sono: "ID", "Nome", "Provincia", e "Comune".      
+Gli attributi della classe Centro Sportivo sono: "_ID_", "_Nome_", "_Provincia_", e "_Comune_".      
 * Test relativo al costruttore della classe:        
 1. Vengono impostati dei valori agli attributi del centro.     
 2. Viene creato un oggetto centro sportivo con i valori inseriti.     
-3. Viene controllato per ogni attributo del centro che il valore attesto corrisponda a quello ottenuto utilizzando il metodo assert: "assertEquals".    
+3. Viene controllato per ogni attributo del centro che il valore attesto corrisponda a quello ottenuto utilizzando il metodo assert: "_assertEquals_".    
 
 ***
 
 * Test relativo al metodo getID/setID:     
 1. Viene creato un centro sportivo assegnando valori specifici agli attributi.     
 2. Viene impostato un nuovo valore per l'attributo ID.     
-3. Si controlla che l'ID atteso del centro sia uguale al valore ottenuto con metodo getID() tramite assertEquals.     
+3. Si controlla che l'ID atteso del centro sia uguale al valore ottenuto con metodo getID() tramite "_assertEquals_".     
 
 ***
 
 * Test relativo al metodo getNome/setNome:      
 1. Viene creato un centro sportivo assegnando valori specifici agli attributi.     
 2. Viene impostato un nuovo nome per il centro.     
-3. Si controlla che il nome del centro atteso sia uguale al valore ottenuto con metodo getNome() tramite assertEquals.      
+3. Si controlla che il nome del centro atteso sia uguale al valore ottenuto con metodo getNome() tramite "_assertEquals_".      
 
 ***
 
 * Test relativo al metodo geProvincia/setProvincia:            
 1. Viene creato un centro sportivo assegnando valori specifici agli attributi.     
 2. Viene impostato una nuova provincia per il centro.     
-3. Si controlla che la provincia del centro attesa sia uguale al valore ottenuto con metodo getProvincia() tramite assertEquals.     
+3. Si controlla che la provincia del centro attesa sia uguale al valore ottenuto con metodo getProvincia() tramite "_assertEquals_".     
 
 ***
 
 * Test relativo al metodo getComune/setComune:      
 1. Viene creato un centro sportivo assegnando valori specifici agli attributi.     
 2. Viene impostato un nuovo comune per il centro.     
-3. Si controlla che il comune del centro attesa sia uguale al valore ottenuto con metodo getComune() tramite assertEquals.      
+3. Si controlla che il comune del centro attesa sia uguale al valore ottenuto con metodo getComune() tramite "_assertEquals_".      
 
 ***
 
 ### Test sul componente **Prenotazione**     
-Gli attributi della classe Centro Sportivo sono: "ID", "Data", "oraInizio", "oraFine", "utenteID" e "campoID".      
+Gli attributi della classe Centro Sportivo sono: "_ID_", "_Data_", "_oraInizio_", "_oraFine_", "_utenteID_" e "_campoID_".      
 * Test relativo al costruttore della classe (senza attributo ID):       
 1. Vengono impostati valori agli attributi della classe.     
 2. Viene creato un nuovo oggetto Prenotazione.     
-3. Viene controllato per ogni attributo della prenotazione che il valore attesto corrisponda a quello ottenuto utilizzando il metodo assert: "assertEquals".     
+3. Viene controllato per ogni attributo della prenotazione che il valore attesto corrisponda a quello ottenuto utilizzando il metodo assert: "_assertEquals_".     
 
 ***
 
 * Test relativo al costruttore della classe (con attributo ID): 
 1. Vengono impostati valori agli attributi della classe.     
 2. Viene creato un nuovo oggetto Prenotazione.     
-3. Viene controllato per ogni attributo della prenotazione che il valore attesto corrisponda a quello ottenuto utilizzando il metodo assert: "assertEquals".       
+3. Viene controllato per ogni attributo della prenotazione che il valore attesto corrisponda a quello ottenuto utilizzando il metodo assert: "_assertEquals_".       
 
 ***
 
@@ -1004,23 +1004,23 @@ Gli attributi della classe Centro Sportivo sono: "ID", "Data", "oraInizio", "ora
 1. Vengono creati gli orari di inizio e fine.     
 2. Viene creato un oggetto Prenotazione con i dati inseriti.    
 3. Viene calcola la durata della prenotazione con il metodo getDurata().     
-4. Viene generata una nuova durata (2 ore e 30 minuti) che viene confrontata con quella ottenuta tramite metodo utilizzando il metodo assert: "assertEquals".       
-5. Viene verificato il formato della durata in ore e minuti confrontando il valore ottenuto tramite metodo getDurataInFormatoOreMinuti() e quella impostata ("02:30") utilizzando il metodo assert: "assertEquals".       
+4. Viene generata una nuova durata (2 ore e 30 minuti) che viene confrontata con quella ottenuta tramite metodo utilizzando il metodo assert: "_assertEquals_".       
+5. Viene verificato il formato della durata in ore e minuti confrontando il valore ottenuto tramite metodo getDurataInFormatoOreMinuti() e quella impostata ("02:30") utilizzando il metodo assert: "_assertEquals_".       
 
 ***
 
 * Test relativo al metodo getDurata (se non è valida):    
-Viene lanciata un'eccezione IllegalArgumentException se la data non è valida.     
+Viene lanciata un'eccezione _IllegalArgumentException_ se la data non è valida.     
 1. Vengono creati gli orari di inizio e fine.     
 2. Viene creato un oggetto Prenotazione con i dati inseriti.     
-3. Viene richiamato il metodo getDurata() e deve essere lanciata l'eccezione IllegalArgumentException.     
+3. Viene richiamato il metodo getDurata() e deve essere lanciata l'eccezione _IllegalArgumentException_.     
 
 ***
 
 * Test relativo al metodo DurataInFormatoOreMinuti:    
 1. Vengono creati gli orari di inizio e fine.     
 2. Viene creato un oggetto Prenotazione con i dati inseriti.     
-3. Viene lanciato il metodo DurataInFormatoOreMinuti() confrontando il valore ottenuto con quello impostato ("02:45") utilizzando il metodo assert: "assertEquals".       
+3. Viene lanciato il metodo DurataInFormatoOreMinuti() confrontando il valore ottenuto con quello impostato ("02:45") utilizzando il metodo assert: "_assertEquals_".       
 
 ***
 
@@ -1028,48 +1028,48 @@ Viene lanciata un'eccezione IllegalArgumentException se la data non è valida.
 1. Vengono impostati valori agli attributi della classe.     
 2. Viene creato un nuovo oggetto Prenotazione con i dati inseriti.    
 3. Viene creata una stringa con valori degli attributi identici a quelli della prenotazione appena creata.     
-4. Viene controllato che la stringa attesa sia uguale a quella ottenuta con il metodo ToString().     
+4. Viene controllato che la stringa attesa sia uguale a quella ottenuta con il metodo ToString() con metodo assert: "_assertEquals_".      
 
 ***
 
 ### Test sul componente **Sessione** del Database:      
-Gli attributi della classe Centro Sportivo sono: "id", "username", e "tipologia".      
+Gli attributi della classe Centro Sportivo sono: "_id_", "_username_", e "_tipologia_".      
 1. @Before: viene resettato lo stato della sessione prima di ogni test (con il metodo logout() ).    
 * Test relativo al metodo login in caso di successo:     
 1. Vengono creati dei valori validi per gli attributi.     
 2. Si prova il login con i dati inseriti.    
-3. Viene verificato con un "try" per ogni attributo che il loro valore atteso sia uguale a quello ottenuto con il metodo login() utilizzando metodi assert: "assertEquals" e "assertTrue".     
-4. Nella "catch" viene lanciato un fail con messaggio.     
+3. Viene verificato con un "_try_" per ogni attributo che il loro valore atteso sia uguale a quello ottenuto con il metodo login() utilizzando metodi assert: "_assertEquals_" e "_assertTrue_".     
+4. Nella "_catch_" viene lanciato un fail con messaggio.     
 
 ***
 
 * Test relativo al metodo logout:     
 1. Vengono creati dei valori validi per gli attributi.     
 2.1: Si prova il login con i dati inseriti.     
-2.2: Si verifica che l'utente sia loggato tramite metodo assert: "assertTrue" che analizza il metodo isUtenteLoggato().        
+2.2: Si verifica che l'utente sia loggato tramite metodo assert: "_assertTrue_" che analizza il metodo isUtenteLoggato().        
 3.1: Viene effettuato il logout con l'apposito metodo.    
-3.2: Si verifica che l'utente sia loggato tramite metodo assert: "assertFalse" che analizza il metodo isUtenteLoggato().    
-4. Nella "catch" viene lanciato un fail con messaggio.     
+3.2: Si verifica che l'utente sia loggato tramite metodo assert: "_assertFalse_" che analizza il metodo isUtenteLoggato().    
+4. Nella "_catch_" viene lanciato un fail con messaggio.     
 
 * Test relativo al metodo getUsername:     
-1. Si verifica che lo username inizialmente sia nullo tramite metodo assert: "assertNull".     
+1. Si verifica che lo username inizialmente sia nullo tramite metodo assert: "_assertNull_".     
 2. Si prova il login con un nome impostato.    
-3. Viene verificato che il nome atteso sia uguale a quello ottenuto con metodo getUsername() tramite metodo assert: "assertEquals".     
-4. Nella "catch" viene lanciato un fail con messaggio.     
+3. Viene verificato che il nome atteso sia uguale a quello ottenuto con metodo getUsername() tramite metodo assert: "_assertEquals_".     
+4. Nella "_catch_" viene lanciato un fail con messaggio.     
 
 ***
 
 * Test relativo al metodo getTipologia:     
-1. Si verifica che la tipologia di utente inizialmente sia nullo tramite metodo assert: "assertNull".     
+1. Si verifica che la tipologia di utente inizialmente sia nullo tramite metodo assert: "_assertNull_".     
 2. Si prova il login con la tipologia di utente impostata.     
-3. Viene verificato che la tipologia atteso sia uguale a quella ottenuta con metodo getTipologia() tramite metodo assert: "assertEquals".     
-4. Nella "catch" viene lanciato un fail con messaggio.     
+3. Viene verificato che la tipologia atteso sia uguale a quella ottenuta con metodo getTipologia() tramite metodo assert: "_assertEquals_".     
+4. Nella "_catch_" viene lanciato un fail con messaggio.     
 
 ***
 
 * Test relativo al metodo logout (nel caso in cui non c'è stato il login):     
 1. Viene effettuato il logout tramite apposito metodo senza aver effettuato precedentemente il login.     
-2. Si verifica che la sessione sia vuota tramite metodi assert: "assertNull" e "assertFalse" per gli attributi booleani.     
+2. Si verifica che la sessione sia vuota tramite metodi assert: "_assertNull_" e "_assertFalse_" per gli attributi booleani.     
 
 ***
 
