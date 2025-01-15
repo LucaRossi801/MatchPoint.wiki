@@ -945,6 +945,45 @@ Il terzo test è relativo al costruttore della classe base + id del campo + ID d
 
 ***
 
+### Test sul componente **Centro Sportivo**     
+Gli attributi della classe Centro Sportivo sono: "ID", "Nome", "Provincia", e "Comune".      
+* Test relativo al costruttore della classe:        
+1. Vengono impostati dei valori agli attributi del centro.     
+2. Viene creato un oggetto centro sportivo con i valori inseriti.     
+3. Viene controllato per ogni attributo del centro che il valore attesto corrisponda a quello ottenuto utilizzando il metodo assert: "assertEquals".    
+
+***
+
+* Test relativo al metodo getID/setID:     
+1. Viene creato un centro sportivo assegnando valori specifici agli attributi.     
+2. Viene impostato un nuovo valore per l'attributo ID.     
+3. Si controlla che l'ID atteso del centro sia uguale al valore ottenuto con metodo getID() tramite assertEquals.     
+
+***
+
+* Test relativo al metodo getNome/setNome:      
+1. Viene creato un centro sportivo assegnando valori specifici agli attributi.     
+2. Viene impostato un nuovo nome per il centro.     
+3. Si controlla che il nome del centro atteso sia uguale al valore ottenuto con metodo getNome() tramite assertEquals.      
+
+***
+
+* Test relativo al metodo geProvincia/setProvincia:            
+1. Viene creato un centro sportivo assegnando valori specifici agli attributi.     
+2. Viene impostato una nuova provincia per il centro.     
+3. Si controlla che la provincia del centro attesa sia uguale al valore ottenuto con metodo getProvincia() tramite assertEquals.     
+
+***
+
+* Test relativo al metodo getComune/setComune:      
+1. Viene creato un centro sportivo assegnando valori specifici agli attributi.     
+2. Viene impostato un nuovo comune per il centro.     
+3. Si controlla che il comune del centro attesa sia uguale al valore ottenuto con metodo getComune() tramite assertEquals.      
+
+***
+
+
+
 
 
 
