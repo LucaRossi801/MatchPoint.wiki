@@ -920,7 +920,9 @@ dopo che abbiamo chiesto alla prof silvia bonfanti abbiamo deciso solo di testar
 Descrizione dei casi di test:       
 Sono stati implementati i casi di test all'interno del programma. In particolare all'interno del pacchetto dei test sui componenti sono presenti:     
 ### Test sul componente **Campo**
-Gli attributi della classe Campo sono: "tipologia", "costoOraNotturna", "costoOraNotturna", "lunghezza", "larghezza" e "coperto".    
+Gli attributi della classe Campo sono: "tipologia", "costoOraNotturna", "costoOraNotturna", "lunghezza", "larghezza" e "coperto".   
+1. @Before: viene inizializzato il database in-memory.      
+2. @After: viene chiuso il database in-memory.      
 * Test relativo al costruttore base      
 Il primo test è relativo al costruttore base della classe (senza id del campo e Id del centro sportivo a cui appartiene).     
 1. Vengono impostati dei valori agli attributi del campo.     
@@ -1029,6 +1031,49 @@ Viene lanciata un'eccezione IllegalArgumentException se la data non è valida.
 4. Viene controllato che la stringa attesa sia uguale a quella ottenuta con il metodo ToString().     
 
 ***
+
+### Test sul componente **Sessione** del Database:      
+Gli attributi della classe Centro Sportivo sono: "id", "username", e "tipologia".      
+1. @Before: viene resettato lo stato della sessione prima di ogni test (con il metodo logout() ).    
+* Test relativo al metodo login in caso di successo:     
+1. Vengono creati dei valori validi per gli attributi.     
+2. Si prova il login con i dati inseriti.    
+3. Viene verificato con un "try" per ogni attributo che il loro valore atteso sia uguale a quello ottenuto con il metodo login() utilizzando metodi assert: "assertEquals" e "assertTrue".     
+4. Nella "catch" viene lanciato un fail con messaggio.     
+
+***
+
+* Test relativo al metodo logout:     
+1. Vengono creati dei valori validi per gli attributi.     
+2.1: Si prova il login con i dati inseriti.     
+2.2: Si verifica che l'utente sia loggato tramite metodo assert: "assertTrue" che analizza il metodo isUtenteLoggato().        
+3.1: Viene effettuato il logout con l'apposito metodo.    
+3.2: Si verifica che l'utente sia loggato tramite metodo assert: "assertFalse" che analizza il metodo isUtenteLoggato().    
+4. Nella "catch" viene lanciato un fail con messaggio.     
+
+* Test relativo al metodo getUsername:     
+1. Si verifica che lo username inizialmente sia nullo tramite metodo assert: "assertNull".     
+2. Si prova il login con un nome impostato.    
+3. Viene verificato che il nome atteso sia uguale a quello ottenuto con metodo getUsername() tramite metodo assert: "assertEquals".     
+4. Nella "catch" viene lanciato un fail con messaggio.     
+
+***
+
+* Test relativo al metodo getTipologia:     
+1. Si verifica che la tipologia di utente inizialmente sia nullo tramite metodo assert: "assertNull".     
+2. Si prova il login con la tipologia di utente impostata.     
+3. Viene verificato che la tipologia atteso sia uguale a quella ottenuta con metodo getTipologia() tramite metodo assert: "assertEquals".     
+4. Nella "catch" viene lanciato un fail con messaggio.     
+
+***
+
+* Test relativo al metodo logout (nel caso in cui non c'è stato il login):     
+1. Viene effettuato il logout tramite apposito metodo senza aver effettuato precedentemente il login.     
+2. Si verifica che la sessione sia vuota tramite metodi assert: "assertNull" e "assertFalse" per gli attributi booleani.     
+
+***
+
+      
 
 
 
