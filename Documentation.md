@@ -914,7 +914,9 @@ I numeri all'interno dei nodi non sono continui in quanto nel codice sono presen
 La complessità ciclomatica è pari a: CV = e - n + p + 1 = 28 - 23 + 1 = 6.      
 
 ### 3.3 Design pattern  
-Delegation tra il login di Utente (gestore/giocatore) e login di sessione?? prova ad ampliare
+Delegation tra il login di Utente (gestore/giocatore) e login di sessione?? prova ad ampliare, role pattern per l'utente...
 ## 4.	Testing  
-dopo che abbiamo chiesto alla prof silvia bonfanti abbiamo deciso solo di testare le classi "testabili" quindi non la GUI. se apri la parte di test ci sono tutte le bellissime classi di test per ogni classe (che sarebbero da commentare) 
+dopo che abbiamo chiesto alla prof silvia bonfanti abbiamo deciso solo di testare le classi "testabili" quindi non la GUI. se apri la parte di test ci sono tutte le bellissime classi di test per ogni classe (che sarebbero da commentare) vabene.      
+* Descrizione dei casi di test:       
+
 ## 5.	Manutenzione
