@@ -1103,7 +1103,34 @@ Permette di chiudere la connessione con il database.
 ***
 
 Casi di test relativi agli individui:      
-### Test sul componente **Sessione** del Database: 
+### Test sul componente **gestore**:     
+Gli attributi della classe Campo sono: "nome", "cognome", "dataNascita", "email", "username", "password", "certificazioni" e "competenze".    
+1. @Before: viene inizializzato il database in-memory.      
+2. @After: viene chiuso il database in-memory.      
+* Test relativo al metodo registrazione (nel caso di successo):      
+1. Vengono impostati dei valori agli attributi.     
+2. Viene generato un username unico utilizzando UUID.     
+3. Viene creato "risultato", di tipo intero, che è uguale ad 1 se la registrazione è andata a buon fine (-3 se non ha avuto successo).     
+4. Viene confrontato il risultato ottenuto tramite metodo registrazione() e quello atteso (cioè 1) tramite metodo assert: "assertEquals".      
+
+***
+
+* Test relativo al metodo registrazione (nel caso di username già in uso):         
+1. Vengono impostati dei valori agli attributi.     
+2. Il valore dello username è impostato uguale ad uno già in uso all'interno del Database.      
+3. Viene creato "risultato", di tipo intero, che è uguale a -3 se la registrazione non ha avuto successo.      
+4. Viene confrontato il risultato ottenuto tramite metodo registrazione() e quello atteso (cioè -3) tramite metodo assert: "assertEquals".      
+
+***
+
+* Test relativo al metodo registrazione (nel caso di email già in uso):     
+1. Vengono impostati dei valori agli attributi.     
+2. Il valore della email è impostato uguale ad uno già in uso all'interno del Database.      
+3. Viene creato "risultato", di tipo intero, che è uguale a -3 se la registrazione non ha avuto successo.      
+4. Viene confrontato il risultato ottenuto tramite metodo registrazione() e quello atteso (cioè -3) tramite metodo assert: "assertEquals".      
+
+***
+
 
 
 
