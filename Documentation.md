@@ -917,11 +917,11 @@ La complessità ciclomatica è pari a: CV = e - n + p + 1 = 28 - 23 + 1 = 6.
 Delegation tra il login di Utente (gestore/giocatore) e login di sessione?? prova ad ampliare, role pattern per l'utente...
 ## 4.	Testing  
 dopo che abbiamo chiesto alla prof silvia bonfanti abbiamo deciso solo di testare le classi "testabili" quindi non la GUI. se apri la parte di test ci sono tutte le bellissime classi di test per ogni classe (che sarebbero da commentare) vabene.      
-* Descrizione dei casi di test:       
+Descrizione dei casi di test:       
 Sono stati implementati i casi di test all'interno del programma. In particolare all'interno del pacchetto dei test sui componenti sono presenti:     
-### Test sul componente **Campo**        
+### Test sul componente **Campo**
 Gli attributi della classe Campo sono: "tipologia", "costoOraNotturna", "costoOraNotturna", "lunghezza", "larghezza" e "coperto".    
-* Test relativo al costruttore base 
+* Test relativo al costruttore base      
 Il primo test è relativo al costruttore base della classe (senza id del campo e Id del centro sportivo a cui appartiene).     
 1. Vengono impostati dei valori agli attributi del campo.     
 2. Viene creato un oggetto campo con i valori inseriti.     
@@ -929,7 +929,7 @@ Il primo test è relativo al costruttore base della classe (senza id del campo e
 
 ***
 
-* Test relativo al costruttore base + id del campo:
+* Test relativo al costruttore base + id del campo:      
 Il secondo test è relativo al costruttore della classe base + id del campo:     
 1. Vengono impostati dei valori agli attributi del campo (anche l'id).     
 2. Viene creato un oggetto campo con i valori inseriti.     
@@ -937,7 +937,7 @@ Il secondo test è relativo al costruttore della classe base + id del campo:
 
 ***
 
-* Test relativo al costruttore base + id del campo + ID centro sportivo:
+* Test relativo al costruttore base + id del campo + ID centro sportivo:      
 Il terzo test è relativo al costruttore della classe base + id del campo + ID del centro sportivo:     
 1. Vengono impostati dei valori agli attributi del campo (anche l'id e l'ID del centro).     
 2. Viene creato un oggetto campo con i valori inseriti.     
