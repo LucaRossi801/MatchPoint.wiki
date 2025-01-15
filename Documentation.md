@@ -1073,7 +1073,38 @@ Gli attributi della classe Centro Sportivo sono: "_id_", "_username_", e "_tipol
 
 ***
 
-      
+### Componente **InMemoryDatabaseUtil**:     
+Permette di configurare un database in memoria e creare le tabelle necessarie (non è un test vero e proprio ma permette l'esecuzione di alcuni test).      
+* Metodo setUp:     
+1. Avviene la connessione con il Database.     
+2. Vengono create le apposite tabelle.    
+
+***
+
+* Metodo addSampleData:     
+Permette l'aggiunta di dati di esempio alle tabelle appena generate.     
+1. Vengono inseriti dei dati di esempio sia nella tabella del Giocatore che del Gestore.     
+
+***
+
+* Metodo getConnection:    
+Ottiene la connessione al Database in memoria.     
+
+***
+
+* Metodo clearData:     
+Permette di cancellare tutti i dati dalle tabelle.     
+
+***
+
+* Metodo tearDown:     
+Permette di chiudere la connessione con il database.      
+
+***
+
+Casi di test relativi agli individui:      
+### Test sul componente **Sessione** del Database: 
+
 
 
 
