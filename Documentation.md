@@ -982,6 +982,56 @@ Gli attributi della classe Centro Sportivo sono: "ID", "Nome", "Provincia", e "C
 
 ***
 
+### Test sul componente **Prenotazione**     
+Gli attributi della classe Centro Sportivo sono: "ID", "Data", "oraInizio", "oraFine", "utenteID" e "campoID".      
+* Test relativo al costruttore della classe (senza attributo ID):       
+1. Vengono impostati valori agli attributi della classe.     
+2. Viene creato un nuovo oggetto Prenotazione.     
+3. Viene controllato per ogni attributo della prenotazione che il valore attesto corrisponda a quello ottenuto utilizzando il metodo assert: "assertEquals".     
+
+***
+
+* Test relativo al costruttore della classe (con attributo ID): 
+1. Vengono impostati valori agli attributi della classe.     
+2. Viene creato un nuovo oggetto Prenotazione.     
+3. Viene controllato per ogni attributo della prenotazione che il valore attesto corrisponda a quello ottenuto utilizzando il metodo assert: "assertEquals".       
+
+***
+
+* Test relativo al metodo getDurata:      
+1. Vengono creati gli orari di inizio e fine.     
+2. Viene creato un oggetto Prenotazione con i dati inseriti.    
+3. Viene calcola la durata della prenotazione con il metodo getDurata().     
+4. Viene generata una nuova durata (2 ore e 30 minuti) che viene confrontata con quella ottenuta tramite metodo utilizzando il metodo assert: "assertEquals".       
+5. Viene verificato il formato della durata in ore e minuti confrontando il valore ottenuto tramite metodo getDurataInFormatoOreMinuti() e quella impostata ("02:30") utilizzando il metodo assert: "assertEquals".       
+
+***
+
+* Test relativo al metodo getDurata (se non è valida):    
+Viene lanciata un'eccezione IllegalArgumentException se la data non è valida.     
+1. Vengono creati gli orari di inizio e fine.     
+2. Viene creato un oggetto Prenotazione con i dati inseriti.     
+3. Viene richiamato il metodo getDurata() e deve essere lanciata l'eccezione IllegalArgumentException.     
+
+***
+
+* Test relativo al metodo DurataInFormatoOreMinuti:    
+1. Vengono creati gli orari di inizio e fine.     
+2. Viene creato un oggetto Prenotazione con i dati inseriti.     
+3. Viene lanciato il metodo DurataInFormatoOreMinuti() confrontando il valore ottenuto con quello impostato ("02:45") utilizzando il metodo assert: "assertEquals".       
+
+***
+
+* Test relativo al metodo ToString:     
+1. Vengono impostati valori agli attributi della classe.     
+2. Viene creato un nuovo oggetto Prenotazione con i dati inseriti.    
+3. Viene creata una stringa con valori degli attributi identici a quelli della prenotazione appena creata.     
+4. Viene controllato che la stringa attesa sia uguale a quella ottenuta con il metodo ToString().     
+
+***
+
+
+
 
 
 
