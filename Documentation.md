@@ -1162,35 +1162,39 @@ Gli attributi della classe Campo sono: "_nome_", "_cognome_", "_dataNascita_", "
 ## 5.	Manutenzione
 Descrizione delle operazioni di refactoring:      
 ### Extract Local Variables:     
-Abbiamo applicato questo tipo di refactoring soprattutto per terminologie e frasi molto utilizzate e ripetute all'interno del programma. Estraendole e rendendole così delle variabili locali risulta più facile anche la loro eventuale modifica. Di seguito la lista delle diverse estrazioni:     
-1. "Errore nel caricamento dell'immagine: GUI/immagini/sfondohome.png" :      
-presente nella maggior parte delle classi come avvisare di un errore nel caricamento dell'immagine di sfondo, è stata estratta come stringa "ImageNotFound".     
-2. "Immagine sfocata non trovata!" :      
-presente in alcune classi per avvisare un errore nel caricamento dell'immagine di sfondo sfocata, è stata estratta come stringa "BlurryNotFound".     
-3. "Errore nel caricamento dell'icona: " :    
-presente in molteplici classi per indicare la mancata visualizzazione dell'icona dell'applicazione, è stata estratta come stringa "IconNotFound".     
-4. "Clicca ovunque per continuare!" :     
-utilizzata più volte all'inizio dell'applicazione, è stata estratta come stringa "ClickToContinue".      
-5. "Errore" :     
-una delle più presenti, utilizzata in quasi tutte le situazioni di errore, è stata estratta come "er".     
-6. "Successo" :    
-presente come conferma di un'operazione avvenuta con successo, è stata estratta come "S".     
-7. "Compila tutti i campi!" :     
-utilizzata per comunicare all'utente della necessità della compilazione completa di tutti i campi, è stata estratta come stringa "CompAll".     
-8. "Prenotazione modificata con successo!" :    
-utilizzata per confermare il successo dell'operazione di prenotazione, è stata estratta come stringa "SuccessP".     
-9. "Login effettuato con successo!" : 
-presente per confermare la buona riuscita dell'operazione di login, è stata estratta come stringa "SuccessL".      
-10. "Modifiche salvate con successo" :     
-presente nel caso di riuscita nel salvataggio delle modifiche effettuate dall'utente, è stata estratta come stringa "SuccessMod".       
-11. "Errore di connessione al Database" :     
-presente per comunicare all'utente di un errore di connessione con il Database, necessario per quasi tutte le funzioni dell'applicazione, è stata estratta come stringa "DBerror".     
-12. "Errore nel salvataggio delle modifiche" :    
-presente ogni qual volta l'utente debba confermare delle modifiche attraverso l'apposito bottone, è stata estratta come stringa "Moderror".     
-13. "Errore nel salvataggio dei dati" :  
-utilizzata quando è avvenuto un errore nel salvataggio dei dati inseriti/compilati dall'utente, è stata estratta a "Saveerror".     
-14. "Inserire carta per continuare" :    
-utilizzata per comunicare all'utente di inserire la carta per procedere con il pagamento (tutto fittizio), è stata estratta come stringa "InsertCard".     
+Il team ha applicato questo tipo di refactoring soprattutto per terminologie e frasi molto utilizzate e ripetute all'interno del programma. Estraendole e rendendole così delle variabili locali risulta più facile la loro gestione e la loro eventuale modifica. Di seguito la lista delle diverse estrazioni:     
+1. "_Errore nel caricamento dell'immagine: GUI/immagini/sfondohome.png_" :      
+presente nella maggior parte delle classi come avvisare di un errore nel caricamento dell'immagine di sfondo, è stata estratta come stringa "_ImageNotFound_".     
+2. "_Immagine sfocata non trovata!_" :      
+presente in alcune classi per avvisare un errore nel caricamento dell'immagine di sfondo sfocata, è stata estratta come stringa "_BlurryNotFound_".     
+3. "_Errore nel caricamento dell'icona:_ " :    
+presente in molteplici classi per indicare la mancata visualizzazione dell'icona dell'applicazione, è stata estratta come stringa "_IconNotFound_".     
+4. "_Clicca ovunque per continuare!_" :     
+utilizzata più volte all'inizio dell'applicazione, è stata estratta come stringa "_ClickToContinue_".      
+5. "_Errore_" :     
+una delle più presenti, utilizzata in quasi tutte le situazioni di errore, è stata estratta come "_er_".     
+6. "_Successo_" :    
+presente come conferma di un'operazione avvenuta con successo, è stata estratta come "_S_".     
+7. "_Compila tutti i campi!_" :     
+utilizzata per comunicare all'utente della necessità della compilazione completa di tutti i campi (per esempio in fase di registrazione, nell'inserimento dei dati di un centro, campo, prenotazione, ecc.), è stata estratta come stringa "_CompAll_".     
+8. "_Prenotazione modificata con successo!_" :    
+utilizzata per confermare il successo dell'operazione di modifica di una prenotazione (già effettuata), è stata estratta come stringa "_SuccessP_".     
+9. "_Login effettuato con successo!_" : 
+presente per confermare la buona riuscita dell'operazione di login, è stata estratta come stringa "_SuccessL_".      
+10. "_Modifiche salvate con successo_" :     
+presente nel caso di riuscita nel salvataggio delle modifiche effettuate dall'utente (ad esempio modifiche di un campo, centro, prenotazione, ecc.), è stata estratta come stringa "_SuccessMod_".       
+11. "_Errore di connessione al Database_" :     
+presente per comunicare all'utente di un errore di connessione con il Database, necessario per quasi tutte le funzioni dell'applicazione, è stata estratta come stringa "_DBerror_".     
+12. "_Errore nel salvataggio delle modifiche_" :    
+presente ogni qual volta l'utente debba confermare delle modifiche attraverso l'apposito bottone ed è stato riscontrato un errore, è stata estratta come stringa "_Moderror_".     
+13. "_Errore nel salvataggio dei dati_" :  
+utilizzata quando è avvenuto un errore nel salvataggio dei dati inseriti/compilati dall'utente, è stata estratta a "_Saveerror_".     
+14. "_Inserire carta per continuare_" :    
+utilizzata per comunicare all'utente di inserire i dati della propria carta per procedere con il pagamento (tutto fittizio), è stata estratta come stringa "_InsertCard_".     
+
+***
+
+
 
 
 
