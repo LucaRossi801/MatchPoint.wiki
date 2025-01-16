@@ -1208,96 +1208,96 @@ grandezza del font delle scritte di diverse etichette, è stata estratta come va
 ### Extract Methods:      
 Il team ha applicato questo tipo di refactoring per rendere il programma più ordinato e di più facile interpretazione. In particolare sono stati estratti diversi metodi riguardanti la creazione di pulsanti, metodi di controllo, creazione e posizionamento di etichette. Di seguito la suddivisione dei metodi estratti per ogni classe analizzata:     
 * Background Panel:     
-1. è stato estratto un metodo denominato "cliccaPerContinuare" dalle istruzioni per la creazione della scritta "Clicca per continuare", contenente in particolare dimensione, posizione, font, colore, ecc. di quest'ultima.     
-2. il secondo metodo estratto è "timerBlink" che raggruppa le istruzione relative al timer che regola il lampeggiamento della scritta precedente.    
+1. è stato estratto un metodo denominato "_cliccaPerContinuare_" dalle istruzioni per la creazione della scritta "_Clicca per continuare_", contenente in particolare dimensione, posizione, font, colore, ecc. di quest'ultima.     
+2. il secondo metodo estratto è "_timerBlink_" che raggruppa le istruzione relative al timer che regola il lampeggiamento della scritta precedente.    
 
 ***
 
 * Home Page:    
-1. è stato estratto un metodo denominato "controlloCampiCompilati" raggruppante le istruzione che permettono di effettuare un controllo sui campi che devono essere riempiti dall'utente.      
+1. è stato estratto un metodo denominato "_controlloCampiCompilati_" raggruppante le istruzione che permettono di effettuare un controllo sui campi che devono essere riempiti dall'utente.      
 
 ***
 
 * Login:     
-1. è stato estratto un metodo denominato "posizionamentoCmponenti" contenente le istruzioni che permettono la creazione e posizionamento del titolo, l'etichette ed il campo di testo per il nome dell'utente e per la password, e l'aggiunta del pulsante di login e il pulsante back (con specifiche di dimensione, posizione).      
+1. è stato estratto un metodo denominato "_posizionamentoCmponenti_" contenente le istruzioni che permettono la creazione e posizionamento del titolo, l'etichette ed il campo di testo per il nome dell'utente e per la password, e l'aggiunta del pulsante di login e il pulsante back (con specifiche di dimensione, posizione).      
 
 ***
 
 * Create Gestore Panel:     
-1. è stato estratto un metodo denominato "buttonInserisciCentro" che raggruppa le istruzioni relative alla creazione e aggiunta del pulsante per l'inserimento del centro (con specifiche di dimensione, colore, font, posizione).     
-2. analogamente è stato estratto il metodo "buttonModificaCentro", contenente le istruzioni relative alla creazione e aggiunta del pulsante per la modifica del centro (con specifiche di dimensione, colore, font, posizione).    
-3. con la stessa modalità è stato estratto il metodo "buttonVediPrenotazioni", contenente le istruzioni relative alla creazione e aggiunta del pulsante per la visione delle prenotazioni effettuate dai diversi giocatori (con specifiche di dimensione, colore, font, posizione).     
-4. Infine è stato estratto il metodo "buttonBack" riguardante il bottone back per il ritorno alla schermata precedente (con specifiche di dimensione, colore, font, posizione).     
+1. è stato estratto un metodo denominato "_buttonInserisciCentro_" che raggruppa le istruzioni relative alla creazione e aggiunta del pulsante per l'inserimento del centro (con specifiche di dimensione, colore, font, posizione).     
+2. analogamente è stato estratto il metodo "_buttonModificaCentro_", contenente le istruzioni relative alla creazione e aggiunta del pulsante per la modifica del centro (con specifiche di dimensione, colore, font, posizione).    
+3. con la stessa modalità è stato estratto il metodo "_buttonVediPrenotazioni_", contenente le istruzioni relative alla creazione e aggiunta del pulsante per la visione delle prenotazioni effettuate dai diversi giocatori (con specifiche di dimensione, colore, font, posizione).     
+4. Infine è stato estratto il metodo "_buttonBack_" riguardante il bottone back per il ritorno alla schermata precedente (con specifiche di dimensione, colore, font, posizione).     
 
 ***
 
 * Create Giocatore Panel:     
 Come per la schermata principale del gestore, sono stati creati metodi che raggruppano istruzioni per la creazione ed inserimento di bottoni:    
-1. è stato estratto un metodo denominato "buttonInserisciPrenotazione" che raggruppa le istruzioni relative alla creazione e aggiunta del pulsante per l'inserimento di una prenotazione nel sistema (con specifiche di dimensione, colore, font, posizione).     
-2. analogamente è stato estratto il metodo "buttonVediPrenotazioni", contenente le istruzioni relative alla creazione e aggiunta del pulsante per la visualizzazione delle prenotazioni effettuati ai diversi campi (con specifiche di dimensione, colore, font, posizione).     
+1. è stato estratto un metodo denominato "_buttonInserisciPrenotazione_" che raggruppa le istruzioni relative alla creazione e aggiunta del pulsante per l'inserimento di una prenotazione nel sistema (con specifiche di dimensione, colore, font, posizione).     
+2. analogamente è stato estratto il metodo "_buttonVediPrenotazioni_", contenente le istruzioni relative alla creazione e aggiunta del pulsante per la visualizzazione delle prenotazioni effettuati ai diversi campi (con specifiche di dimensione, colore, font, posizione).     
 
 ***
 
 * Inserisci Prenotazione Panel:    
 I metodi estratti riguardanti dei bottono sono:     
-1. "buttonSelezionaCentro" che permette all'utente la selezione del centro sportivo sul quale effettuare una prenotazione.      
-2. "buttonSelezionaCampo" che permette all'utente la selezione del campo sul quale effettuare una prenotazione.      
-3. "buttonRiepilogo" che raggruppa il codice relativo al pulsante che permette all'utente di visualizzare un riepilogo della prenotazione con tutti i dati appena inseriti (che poi deve confermare o procedere con la modifica dei dati).       
-4. infine è presente un metodo estratto denominato "addDatePicker" che permette la creazione ed aggiunta del date picker per la selezione della data da parte dell'utente.     
+1. "_buttonSelezionaCentro_" che permette all'utente la selezione del centro sportivo sul quale effettuare una prenotazione.      
+2. "_buttonSelezionaCampo_" che permette all'utente la selezione del campo sul quale effettuare una prenotazione.      
+3. "_buttonRiepilogo_" che raggruppa il codice relativo al pulsante che permette all'utente di visualizzare un riepilogo della prenotazione con tutti i dati appena inseriti (che poi deve confermare o procedere con la modifica dei dati).       
+4. infine è presente un metodo estratto denominato "_addDatePicker_" che permette la creazione ed aggiunta del date picker per la selezione della data da parte dell'utente.     
 
 ***
 
 * Modifica Campo Panel:     
-1. è stato estratto un metodo "buttonSwitchCoperto" che contiene le istruzioni relative alla creazione ed aggiunta di un pulsante a scelta (Si/No) per decidere se prenotare un campo coperto o meno (compreso di specifiche di dimensione, sfondo trasperente, posizione).     
-2. infine il metodo "buttonBack" per l'implementazione del bottone che permette al gestore di tornare alla schermata precedente.     
+1. è stato estratto un metodo "_buttonSwitchCoperto_" che contiene le istruzioni relative alla creazione ed aggiunta di un pulsante a scelta (Si/No) per decidere se prenotare un campo coperto o meno (compreso di specifiche di dimensione, sfondo trasperente, posizione).     
+2. infine il metodo "_buttonBack_" per l'implementazione del bottone che permette al gestore di tornare alla schermata precedente.     
 
 ***
 
 * Modifica Centro Panel:     
-1. è stato estratto un metodo "buttonSalvaModifiche" che contiene il codice per il salvataggio delle modifiche effettuate dal gestore sul centro sportivo/campo (compreso di specifiche di dimensione, sfondo, colore, font, posizione).     
-2. infine il metodo "buttonBack" per l'implementazione del bottone che permette al gestore di tornare alla schermata precedente.     
+1. è stato estratto un metodo "_buttonSalvaModifiche_" che contiene il codice per il salvataggio delle modifiche effettuate dal gestore sul centro sportivo/campo (compreso di specifiche di dimensione, sfondo, colore, font, posizione).     
+2. infine il metodo "_buttonBack_" per l'implementazione del bottone che permette al gestore di tornare alla schermata precedente.     
 
 ***
 
 * Seleziona Campo Dialog:     
-1. è stato estratto un metodo denominato "buttonV" contenente le istruzioni relative all'implementazione di un pulsante di conferma (compreso di specifiche di dimensione, sfondo, colore, font, posizione), utilizzato ad esempio nella visualizzazione delle prenotazioni.     
+1. è stato estratto un metodo denominato "_buttonV_" contenente le istruzioni relative all'implementazione di un pulsante di conferma (compreso di specifiche di dimensione, sfondo, colore, font, posizione), utilizzato ad esempio nella visualizzazione delle prenotazioni.     
 
 ***
 
 * Vedi Prenotazioni Gestore Panel:     
-1. è stato estratto prima di tutto un metodo "comboBoxCentri" che raggruppa le istruzioni per la creazione di un menù a tendina che agevola la scelta del centro sportivo del quale il giocatore voglia visualizzarne le prenotazioni (compreso di specifiche di dimensione, font, posizione).     
-2. analogamente è è stato estratto prima di tutto un metodo "comboBoxCampi" che raggruppa le istruzioni per la creazione di un menù a tendina per la scelta del campo d(compreso di specifiche di dimensione, font, posizione).     
-3. infine è stato estratto un metodo denominato "creazioneEtichette" contenente il codice per la creazione ed aggiunta delle etichette riguardanti la durata della prenotazione, l'ora di inizio e di fine, ed il costo.     
+1. è stato estratto prima di tutto un metodo "_comboBoxCentri_" che raggruppa le istruzioni per la creazione di un menù a tendina che agevola la scelta del centro sportivo del quale il giocatore voglia visualizzarne le prenotazioni (compreso di specifiche di dimensione, font, posizione).     
+2. analogamente è è stato estratto prima di tutto un metodo "_comboBoxCampi_" che raggruppa le istruzioni per la creazione di un menù a tendina per la scelta del campo d(compreso di specifiche di dimensione, font, posizione).     
+3. infine è stato estratto un metodo denominato "_creazioneEtichette_" contenente il codice per la creazione ed aggiunta delle etichette riguardanti la durata della prenotazione, l'ora di inizio e di fine, ed il costo.     
 
 ***
 
 * Vedi Prenotazioni Giocatore Panel:     
-1. come di consueto è stato estratto il metodo "buttonBack" per il ritorno alla schermata precedente.     
-2. successivamente è stato estratto un metodo "creazioneHeader" contenente le istruzioni per la creazione e riempimento dell'header di ogni pannello delle prenotazioni (compare ad esempio il giorno della prenotazione) con specifiche di dimensione, sfondo, bordi, font, ecc.     
+1. come di consueto è stato estratto il metodo "_buttonBack_" per il ritorno alla schermata precedente.     
+2. successivamente è stato estratto un metodo "_creazioneHeader_" contenente le istruzioni per la creazione e riempimento dell'header di ogni pannello delle prenotazioni (compare ad esempio il giorno della prenotazione) con specifiche di dimensione, sfondo, bordi, font, ecc.     
 3. di seguito sono presente 6 metodi estratti relativi alle restanti informazioni contenute nei pannelli delle prenotazioni:     
-3.1: "posizioneOrario" raggruppa il codice relativo alla visualizzazione dell'orario di prenotazione (compreso di font, dimensione, posizione).    
-3.2: "posizioneLocalità" raggruppa il codice relativo alla visualizzazione della località di prenotazione (compreso di font, dimensione, posizione).   
-3.3: "posizioneDurata" raggruppa le istruzioni relative alla visualizzazione della durata della prenotazione (compreso di font, dimensione, posizione).    
-3.4: "posizioneTipologiaCampo" raggruppa il codice relativo alla visualizzazione della tipologia del campo su cui è stata effettuata la prenotazione (compreso di font, dimensione, posizione).     
-3.5: "posizioneCosto" raggruppa il codice relativo alla visualizzazione del costo per il campo (in base alla durata della prenotazione ed altre caratteristiche) su cui è stata effettuata la prenotazione (compreso di font, dimensione, posizione).     
-3.6: "barraVerticale" che raggruppa le istruzioni all'implementazione di una barra verticale per la suddivisione dei dati precedenti all'interno del pannello singolo.     
+3.1: "_posizioneOrario_" raggruppa il codice relativo alla visualizzazione dell'orario di prenotazione (compreso di font, dimensione, posizione).    
+3.2: "_posizioneLocalità_" raggruppa il codice relativo alla visualizzazione della località di prenotazione (compreso di font, dimensione, posizione).   
+3.3: "_posizioneDurata_" raggruppa le istruzioni relative alla visualizzazione della durata della prenotazione (compreso di font, dimensione, posizione).    
+3.4: "_posizioneTipologiaCampo_" raggruppa il codice relativo alla visualizzazione della tipologia del campo su cui è stata effettuata la prenotazione (compreso di font, dimensione, posizione).     
+3.5: "_posizioneCosto_" raggruppa il codice relativo alla visualizzazione del costo per il campo (in base alla durata della prenotazione ed altre caratteristiche) su cui è stata effettuata la prenotazione (compreso di font, dimensione, posizione).     
+3.6: "_barraVerticale_" che raggruppa le istruzioni all'implementazione di una barra verticale per la suddivisione dei dati precedenti all'interno del pannello singolo.     
 
 ***
 
 * Dettagli Prenotazione Dialog:     
-1. il primo metodo estratto è denominato "buttonSalva" che permette il salvataggio di eventuali modifiche effettuate su una prenotazione da parte di un giocatore (con specifiche di dimensione, posizione, colore, sfondo, font).    
-2. il secondo metodo estratto è "buttonBack" per il ritorno alla schermata precedente.      
+1. il primo metodo estratto è denominato "_buttonSalva_" che permette il salvataggio di eventuali modifiche effettuate su una prenotazione da parte di un giocatore (con specifiche di dimensione, posizione, colore, sfondo, font).    
+2. il secondo metodo estratto è "_buttonBack_" per il ritorno alla schermata precedente.      
 
 ***
 
 * Gestore Pagamenti:     
-1. è stato estratto un metodo denominato "timerTimeoutStart" contenente le istruzioni relative alla gestione di un timer per il timeout in caso di pagamento fallito durante la prenotazione di un campo (in particolare avvia il timer solo una volta e dopo 3 secondi mostra una schermata di fallimento).     
-2. analogamente è stato estratto un metodo "timer3Seconds" per la gestione di un timer che dopo 3 secondi chiude la finestra relativa al rimborso dell'utente.      
+1. è stato estratto un metodo denominato "_timerTimeoutStart_" contenente le istruzioni relative alla gestione di un timer per il timeout in caso di pagamento fallito durante la prenotazione di un campo (in particolare avvia il timer solo una volta e dopo 3 secondi mostra una schermata di fallimento).     
+2. analogamente è stato estratto un metodo "_timer3Seconds_" per la gestione di un timer che dopo 3 secondi chiude la finestra relativa al rimborso dell'utente.      
 
 ***
 
 * Custom Message:    
-1. viene estratto un metodo denominato "buttonOK" che raggruppa il codice relativo alla creazione ed aggiunta del bottone ok per la chiusura della finestra (con specifiche di dimensione, sfondo, posizione, font).     
+1. viene estratto un metodo denominato "_buttonOK_" che raggruppa il codice relativo alla creazione ed aggiunta del bottone ok per la chiusura della finestra (con specifiche di dimensione, sfondo, posizione, font).     
 
 ***
 
