@@ -31,8 +31,8 @@ In questo sprint più lungo degli altri, dopo aver sviluppato i casi di test sec
 In questo sprint natalizio il team di sviluppo ha lavorato molto sull'implementazione dell'interfaccia di pagamento.
 
 #### 1.1.6 Perfezionamento dettagli e documentazione   
-30/12/2024 - 15/01/2025
-Il team ha lavorato per correggere eventuali piccoli errori o imprecisioni lavorando in modo concorrente per la conclusione del progetto.
+30/12/2024 - 15/01/2025   
+Il team ha lavorato per correggere piccoli errori o imprecisioni lavorando in modo concorrente per la conclusione del progetto.
     
 ### 1.2 People Management e Team Organization   
 L'organizzazione delle persone è stata effettuata seguendo il modello del team Agile, esso gestisce autonomamente il proprio lavoro durante lo Sprint, un ciclo di lavoro che dura solitamente tra 1 e 4 settimane, con l'obiettivo di raggiungere i risultati stabiliti nello Sprint Backlog. Il team ha ovviamente seguito sempre quelli che sono i principi cardine dell'Agile:
