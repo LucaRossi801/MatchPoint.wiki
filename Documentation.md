@@ -1247,7 +1247,24 @@ I metodi estratti riguardanti dei bottono sono:
 
 ***
 
-* 
+* Modifica Campo Panel:     
+1. è stato estratto un metodo "buttonSwitchCoperto" che contiene le istruzioni relative alla creazione ed aggiunta di un pulsante a scelta (Si/No) per decidere se prenotare un campo coperto o meno (compreso di specifiche di dimensione, sfondo trasperente, posizione).     
+2. infine il metodo "buttonBack" per l'implementazione del bottone che permette al gestore di tornare alla schermata precedente.     
+
+***
+
+* Modifica Centro Panel:     
+1. è stato estratto un metodo "buttonSalvaModifiche" che contiene il codice per il salvataggio delle modifiche effettuate dal gestore sul centro sportivo/campo (compreso di specifiche di dimensione, sfondo, colore, font, posizione).     
+2. infine il metodo "buttonBack" per l'implementazione del bottone che permette al gestore di tornare alla schermata precedente.     
+
+***
+
+* Seleziona Campo Dialog:     
+1. è stato estratto un metodo denominato "buttonV" contenente le istruzioni relative all'implementazione di un pulsante di conferma (compreso di specifiche di dimensione, sfondo, colore, font, posizione), utilizzato ad esempio nella visualizzazione delle prenotazioni.     
+
+***
+
+
 
 
 
