@@ -1194,6 +1194,15 @@ utilizzata per comunicare all'utente di inserire i dati della propria carta per 
 
 ***
 
+### Extract Constant:     
+Il team ha applicato questo tipo di refactoring alle costanti numeriche più ricorrenti del programma. La loro estrazione a variabile locale aiuta la loro gestione ed eventuale modifica. Non sono numerose come le precedenti in quanto spesso per questione estetiche/funzionalità ci sono molte variazioni numeriche in quelle che potrebbero essere delle costanti. Di seguito la lista delle estrazioni:     
+1. "_18_":  
+grandezza del font delle scritte all'interno della maggior parte dei bottoni, è stata estratta come variabile intera "_ButtonFontDim_".    
+2. "_14_":    
+grandezza del font della scritta "OK" all'interno dei bottoni presenti nella maggiora parte delle finestra di dialogo, è stata estratta come variabile intera "_ButtonDFontDim_".    
+3. "_20_":     
+grandezza del font delle scritte di diverse etichette, è stata estratta come variabile intera "_LabelFontDim_".     
+
 
 
 
