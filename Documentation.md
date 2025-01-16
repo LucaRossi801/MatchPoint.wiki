@@ -1203,6 +1203,53 @@ grandezza del font della scritta "OK" all'interno dei bottoni presenti nella mag
 3. "_20_":     
 grandezza del font delle scritte di diverse etichette, è stata estratta come variabile intera "_LabelFontDim_".     
 
+***
+
+### Extract Methods:      
+Il team ha applicato questo tipo di refactoring per rendere il programma più ordinato e di più facile interpretazione. In particolare sono stati estratti diversi metodi riguardanti la creazione di pulsanti, metodi di controllo, creazione e posizionamento di etichette. Di seguito la suddivisione dei metodi estratti per ogni classe analizzata:     
+* Background Panel:     
+1. è stato estratto un metodo denominato "cliccaPerContinuare" dalle istruzioni per la creazione della scritta "Clicca per continuare", contenente in particolare dimensione, posizione, font, colore, ecc. di quest'ultima.     
+2. il secondo metodo estratto è "timerBlink" che raggruppa le istruzione relative al timer che regola il lampeggiamento della scritta precedente.    
+
+***
+
+* Home Page:    
+1. è stato estratto un metodo denominato "controlloCampiCompilati" raggruppante le istruzione che permettono di effettuare un controllo sui campi che devono essere riempiti dall'utente.      
+
+***
+
+* Login:     
+1. è stato estratto un metodo denominato "posizionamentoCmponenti" contenente le istruzioni che permettono la creazione e posizionamento del titolo, l'etichette ed il campo di testo per il nome dell'utente e per la password, e l'aggiunta del pulsante di login e il pulsante back (con specifiche di dimensione, posizione).      
+
+***
+
+* Create Gestore Panel:     
+1. è stato estratto un metodo denominato "buttonInserisciCentro" che raggruppa le istruzioni relative alla creazione e aggiunta del pulsante per l'inserimento del centro (con specifiche di dimensione, colore, font, posizione).     
+2. analogamente è stato estratto il metodo "buttonModificaCentro", contenente le istruzioni relative alla creazione e aggiunta del pulsante per la modifica del centro (con specifiche di dimensione, colore, font, posizione).    
+3. con la stessa modalità è stato estratto il metodo "buttonVediPrenotazioni", contenente le istruzioni relative alla creazione e aggiunta del pulsante per la visione delle prenotazioni effettuate dai diversi giocatori (con specifiche di dimensione, colore, font, posizione).     
+4. Infine è stato estratto il metodo "buttonBack" riguardante il bottone back per il ritorno alla schermata precedente (con specifiche di dimensione, colore, font, posizione).     
+
+***
+
+* Create Giocatore Panel:     
+Come per la schermata principale del gestore, sono stati creati metodi che raggruppano istruzioni per la creazione ed inserimento di bottoni:    
+1. è stato estratto un metodo denominato "buttonInserisciPrenotazione" che raggruppa le istruzioni relative alla creazione e aggiunta del pulsante per l'inserimento di una prenotazione nel sistema (con specifiche di dimensione, colore, font, posizione).     
+2. analogamente è stato estratto il metodo "buttonVediPrenotazioni", contenente le istruzioni relative alla creazione e aggiunta del pulsante per la visualizzazione delle prenotazioni effettuati ai diversi campi (con specifiche di dimensione, colore, font, posizione).     
+
+***
+
+* Inserisci Prenotazione Panel:    
+I metodi estratti riguardanti dei bottono sono:     
+1. "buttonSelezionaCentro" che permette all'utente la selezione del centro sportivo sul quale effettuare una prenotazione.      
+2. "buttonSelezionaCampo" che permette all'utente la selezione del campo sul quale effettuare una prenotazione.      
+3. "buttonRiepilogo" che raggruppa il codice relativo al pulsante che permette all'utente di visualizzare un riepilogo della prenotazione con tutti i dati appena inseriti (che poi deve confermare o procedere con la modifica dei dati).       
+4. infine è presente un metodo estratto denominato "addDatePicker" che permette la creazione ed aggiunta del date picker per la selezione della data da parte dell'utente.     
+
+***
+
+* 
+
+
 
 
 
