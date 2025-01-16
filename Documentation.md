@@ -915,6 +915,7 @@ La complessità ciclomatica è pari a: CV = e - n + p + 1 = 28 - 23 + 1 = 6.
 
 ### 3.3 Design pattern  
 Il team ha deciso di creare un Delegation Pattern in quanto durante la creazione della classe "_Sessione_" risultava necessario l'utilizzo del metodo "_login()_". Quest'ultimo però era già presente all'interno della classe "_Login_", di conseguenza per evitare di sprecare tempo e risorse, il team ha deciso di riutilizzare il metodo. Di seguito il Delegation Pattern in questione:     
+
 <img width="508" alt="image" src="https://github.com/user-attachments/assets/46e5f2e1-77f2-4edb-8534-b9679b213cfc" />       
 
 
