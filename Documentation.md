@@ -1264,6 +1264,43 @@ I metodi estratti riguardanti dei bottono sono:
 
 ***
 
+* Vedi Prenotazioni Gestore Panel:     
+1. è stato estratto prima di tutto un metodo "comboBoxCentri" che raggruppa le istruzioni per la creazione di un menù a tendina che agevola la scelta del centro sportivo del quale il giocatore voglia visualizzarne le prenotazioni (compreso di specifiche di dimensione, font, posizione).     
+2. analogamente è è stato estratto prima di tutto un metodo "comboBoxCampi" che raggruppa le istruzioni per la creazione di un menù a tendina per la scelta del campo d(compreso di specifiche di dimensione, font, posizione).     
+3. infine è stato estratto un metodo denominato "creazioneEtichette" contenente il codice per la creazione ed aggiunta delle etichette riguardanti la durata della prenotazione, l'ora di inizio e di fine, ed il costo.     
+
+***
+
+* Vedi Prenotazioni Giocatore Panel:     
+1. come di consueto è stato estratto il metodo "buttonBack" per il ritorno alla schermata precedente.     
+2. successivamente è stato estratto un metodo "creazioneHeader" contenente le istruzioni per la creazione e riempimento dell'header di ogni pannello delle prenotazioni (compare ad esempio il giorno della prenotazione) con specifiche di dimensione, sfondo, bordi, font, ecc.     
+3. di seguito sono presente 6 metodi estratti relativi alle restanti informazioni contenute nei pannelli delle prenotazioni:     
+3.1: "posizioneOrario" raggruppa il codice relativo alla visualizzazione dell'orario di prenotazione (compreso di font, dimensione, posizione).    
+3.2: "posizioneLocalità" raggruppa il codice relativo alla visualizzazione della località di prenotazione (compreso di font, dimensione, posizione).   
+3.3: "posizioneDurata" raggruppa le istruzioni relative alla visualizzazione della durata della prenotazione (compreso di font, dimensione, posizione).    
+3.4: "posizioneTipologiaCampo" raggruppa il codice relativo alla visualizzazione della tipologia del campo su cui è stata effettuata la prenotazione (compreso di font, dimensione, posizione).     
+3.5: "posizioneCosto" raggruppa il codice relativo alla visualizzazione del costo per il campo (in base alla durata della prenotazione ed altre caratteristiche) su cui è stata effettuata la prenotazione (compreso di font, dimensione, posizione).     
+3.6: "barraVerticale" che raggruppa le istruzioni all'implementazione di una barra verticale per la suddivisione dei dati precedenti all'interno del pannello singolo.     
+
+***
+
+* Dettagli Prenotazione Dialog:     
+1. il primo metodo estratto è denominato "buttonSalva" che permette il salvataggio di eventuali modifiche effettuate su una prenotazione da parte di un giocatore (con specifiche di dimensione, posizione, colore, sfondo, font).    
+2. il secondo metodo estratto è "buttonBack" per il ritorno alla schermata precedente.      
+
+***
+
+* Gestore Pagamenti:     
+1. è stato estratto un metodo denominato "timerTimeoutStart" contenente le istruzioni relative alla gestione di un timer per il timeout in caso di pagamento fallito durante la prenotazione di un campo (in particolare avvia il timer solo una volta e dopo 3 secondi mostra una schermata di fallimento).     
+2. analogamente è stato estratto un metodo "timer3Seconds" per la gestione di un timer che dopo 3 secondi chiude la finestra relativa al rimborso dell'utente.      
+
+***
+
+* Custom Message:    
+1. viene estratto un metodo denominato "buttonOK" che raggruppa il codice relativo alla creazione ed aggiunta del bottone ok per la chiusura della finestra (con specifiche di dimensione, sfondo, posizione, font).     
+
+***
+
 
 
 
