@@ -914,7 +914,10 @@ I numeri all'interno dei nodi non sono continui in quanto nel codice sono presen
 La complessità ciclomatica è pari a: CV = e - n + p + 1 = 28 - 23 + 1 = 6.      
 
 ### 3.3 Design pattern  
-Delegation tra il login di Utente (gestore/giocatore) e login di sessione?? prova ad ampliare, role pattern per l'utente...
+Il team ha deciso di creare un Delegation Pattern in quanto durante la creazione della classe "_Sessione_" risultava necessario l'utilizzo del metodo "_login()_". Quest'ultimo però era già presente all'interno della classe "_Login_", di conseguenza per evitare di sprecare tempo e risorse, il team ha deciso di riutilizzare il metodo. Di seguito il Delegation Pattern in questione:     
+<img width="508" alt="image" src="https://github.com/user-attachments/assets/46e5f2e1-77f2-4edb-8534-b9679b213cfc" />       
+
+
 ## 4.	Testing  
 dopo che abbiamo chiesto alla prof silvia bonfanti abbiamo deciso solo di testare le classi "testabili" quindi non la GUI. se apri la parte di test ci sono tutte le bellissime classi di test per ogni classe (che sarebbero da commentare) vabene.      
 Descrizione dei casi di test:       
