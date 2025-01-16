@@ -1160,3 +1160,39 @@ Gli attributi della classe Campo sono: "_nome_", "_cognome_", "_dataNascita_", "
 ***
 
 ## 5.	Manutenzione
+Descrizione delle operazioni di refactoring:      
+### Extract Local Variables:     
+Abbiamo applicato questo tipo di refactoring soprattutto per terminologie e frasi molto utilizzate e ripetute all'interno del programma. Estraendole e rendendole così delle variabili locali risulta più facile anche la loro eventuale modifica. Di seguito la lista delle diverse estrazioni:     
+1. "Errore nel caricamento dell'immagine: GUI/immagini/sfondohome.png" :      
+presente nella maggior parte delle classi come avvisare di un errore nel caricamento dell'immagine di sfondo, è stata estratta come stringa "ImageNotFound".     
+2. "Immagine sfocata non trovata!" :      
+presente in alcune classi per avvisare un errore nel caricamento dell'immagine di sfondo sfocata, è stata estratta come stringa "BlurryNotFound".     
+3. "Errore nel caricamento dell'icona: " :    
+presente in molteplici classi per indicare la mancata visualizzazione dell'icona dell'applicazione, è stata estratta come stringa "IconNotFound".     
+4. "Clicca ovunque per continuare!" :     
+utilizzata più volte all'inizio dell'applicazione, è stata estratta come stringa "ClickToContinue".      
+5. "Errore" :     
+una delle più presenti, utilizzata in quasi tutte le situazioni di errore, è stata estratta come "er".     
+6. "Successo" :    
+presente come conferma di un'operazione avvenuta con successo, è stata estratta come "S".     
+7. "Compila tutti i campi!" :     
+utilizzata per comunicare all'utente della necessità della compilazione completa di tutti i campi, è stata estratta come stringa "CompAll".     
+8. "Prenotazione modificata con successo!" :    
+utilizzata per confermare il successo dell'operazione di prenotazione, è stata estratta come stringa "SuccessP".     
+9. "Login effettuato con successo!" : 
+presente per confermare la buona riuscita dell'operazione di login, è stata estratta come stringa "SuccessL".      
+10. "Modifiche salvate con successo" :     
+presente nel caso di riuscita nel salvataggio delle modifiche effettuate dall'utente, è stata estratta come stringa "SuccessMod".       
+11. "Errore di connessione al Database" :     
+presente per comunicare all'utente di un errore di connessione con il Database, necessario per quasi tutte le funzioni dell'applicazione, è stata estratta come stringa "DBerror".     
+12. "Errore nel salvataggio delle modifiche" :    
+presente ogni qual volta l'utente debba confermare delle modifiche attraverso l'apposito bottone, è stata estratta come stringa "Moderror".     
+13. "Errore nel salvataggio dei dati" :  
+utilizzata quando è avvenuto un errore nel salvataggio dei dati inseriti/compilati dall'utente, è stata estratta a "Saveerror".     
+14. "Inserire carta per continuare" :    
+utilizzata per comunicare all'utente di inserire la carta per procedere con il pagamento (tutto fittizio), è stata estratta come stringa "InsertCard".     
+
+
+
+
+    
