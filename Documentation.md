@@ -223,6 +223,11 @@ I numeri all'interno dei nodi non sono continui in quanto nel codice sono presen
 La complessità ciclomatica è pari a: CV = e - n + p + 1 = 28 - 23 + 1 = 6.      
 
 ### 3.3 Design pattern  
+* Abstraction - Occurrence Pattern:     
+Il team ha deciso di creare questa tipologia di pattern a causa della stretta relazione presente tra la classe "_Centro Sportivo_" e la classe "_Campo_". Un centro infatti può essere costituito da uno o più campi da gioco. Quindi i diversi campi appartenenti allo stesso centro sportivo hanno un'informazione comune (l'Id del centro stesso) e si differenziano per altrettante rilevanti, ovvero: il loro identificativo (diverso per ogni campo), la tipologia del campo, il costo per l'ora notturna e diurna, le misure (lunghezza e larghezza), e se è coperto o meno. Di conseguenza un abstraction - occurence pattern risultava la modalità migliore per rappresentare questa struttura, in modo che non si andassero a perdere o duplicare le informazioni relative ad ogni singolo campo. Di seguito la rappresentazione del pattern:      
+<img width="428" alt="image" src="https://github.com/user-attachments/assets/8560a701-b16c-41c1-9159-c873998799d2" />      
+
+* Delegation Pattern:     
 Il team ha deciso di creare un Delegation Pattern in quanto durante la creazione della classe "_Sessione_" risultava necessario l'utilizzo del metodo "_login()_". Quest'ultimo però era già presente all'interno della classe "_Login_", di conseguenza per evitare di sprecare tempo e risorse, il team ha deciso di riutilizzare il metodo. Di seguito il Delegation Pattern in questione:     
 
 <img width="508" alt="image" src="https://github.com/user-attachments/assets/46e5f2e1-77f2-4edb-8534-b9679b213cfc" />       
