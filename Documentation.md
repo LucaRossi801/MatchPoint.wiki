@@ -81,7 +81,7 @@ Un'altra scelta presa dal team di sviluppo è quella di creare un pagamento fitt
 
 
 ## 2.	Requisiti
-In questo capitolo vengono introdotti i requisiti del progetto suddivisi in categorie
+In questo capitolo vengono introdotti i requisiti del progetto suddivisi in categorie.
 ### 2.1 Requisiti funzionali   
 | **ID**   | **Requisito**                                                                                                                                                                                                                                                                                                                                                   | **Rationale**                                                                                                                                                                                                                       |
 |----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
