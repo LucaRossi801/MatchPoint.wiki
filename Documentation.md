@@ -14,6 +14,10 @@ In questo Sprint il team si è focalizzato principalmente sulla creazione di dia
 - diagramma dei casi d'uso
 - diagramma della macchina a stati sullo stato di prenotazione
 - diagramma di sequenza su login e register   
+- diagramma di comunicazione
+- diagramma delle attività  
+- diagramma dei componenti
+- diagramma dei package  
 
 (La spiegazione dettagliata di essi verrà fornita nel capitolo 3.1).   
   
