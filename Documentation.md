@@ -235,21 +235,21 @@ Il team ha deciso di creare un Delegation Pattern in quanto durante la creazione
 
 <img width="508" alt="image" src="https://github.com/user-attachments/assets/46e5f2e1-77f2-4edb-8534-b9679b213cfc" />    
    
-### 3.4 Architettura
-#### Architettura a Strati (Layered)
+### 3.4 Architettura  
+#### Architettura a Strati (Layered)   
 
 Il nostro progetto si basa sull'adozione di un'architettura a strati (layered), un modello ben strutturato che consente di organizzare i componenti del sistema in livelli gerarchici e logicamente separati. Questo stile architetturale offre chiarezza nella gestione del flusso di dati e delle responsabilità, migliorando la manutenibilità, la modularità e la scalabilità del sistema. Di seguito, analizziamo come lo stile a strati è stato implementato nel nostro progetto e quali vantaggi ha offerto.
 
 ---
 
-**Problema Affrontato**
+**Problema Affrontato**   
 Nel nostro sistema, possiamo identificare chiaramente classi distinte di servizi che si prestano a essere organizzate gerarchicamente. Ad esempio, la gestione delle prenotazioni, la registrazione degli utenti e il pagamento richiedono un'architettura che separi le funzionalità di base (come l'accesso ai dati) dalla logica applicativa e dall'interfaccia utente. 
 
 Per evitare che i componenti interagiscano in modo eccessivamente complesso o disordinato, abbiamo deciso di suddividere il sistema in strati ben definiti, dove ogni strato dipende dai servizi forniti dagli strati inferiori. In questo modo, ogni livello è responsabile di specifici compiti, garantendo una chiara divisione delle responsabilità.
 
 ---
 
-**Contesto**
+**Contesto**   
 Il nostro sistema comprende funzionalità complesse, come:
 - **Registrazione e autenticazione degli utenti** (giocatori e gestori).
 - **Gestione delle prenotazioni**, inclusi filtri per provincia, centri e campi associati.
@@ -260,24 +260,24 @@ Ogni classe di servizio è stata assegnata a uno specifico livello per ridurre l
 
 ---
 
-**Soluzione**
+**Soluzione**   
 L'architettura a strati utilizzata nel nostro progetto si compone dei seguenti livelli principali:
 
-1. Livello di Accesso ai Dati (Data Layer)
+1. Livello di Accesso ai Dati (Data Layer)   
 Questo strato è responsabile della gestione dell'interazione con il database e della persistenza dei dati. Comprende tutte le operazioni di lettura, scrittura, aggiornamento ed eliminazione dei dati relativi agli utenti (giocatori e gestori), ai centri, ai campi e alle prenotazioni.  
 Esempi di responsabilità:
 - Registrazione dei dati degli utenti e verifica dell'univocità di email e username.
 - Archiviazione delle prenotazioni con informazioni su data, ora e campo selezionato.
 - Memorizzazione e recupero dei dettagli di pagamento.
 
-2. Livello di Logica Applicativa (Business Logic Layer)
+2. Livello di Logica Applicativa (Business Logic Layer)   
 Questo livello gestisce la logica centrale del sistema. Qui vengono elaborate le regole per la gestione delle prenotazioni, i controlli sulla disponibilità dei campi e la gestione dei pagamenti.  
 Esempi di responsabilità:
 - Validazione della disponibilità dei campi in base a data e ora.
 - Calcolo di eventuali rimborsi o costi aggiuntivi in caso di modifiche alle prenotazioni.
 - Implementazione delle regole che limitano la modifica o l'eliminazione delle prenotazioni entro 24 ore dall'inizio.
 
-3. Livello di Presentazione (Presentation Layer)
+3. Livello di Presentazione (Presentation Layer)   
 Questo livello è responsabile dell'interazione con l'utente, fornendo un'interfaccia chiara e intuitiva sia per i giocatori sia per i gestori.  
 Esempi di responsabilità:
 - Visualizzazione delle prenotazioni ordinate per data e orario.
@@ -286,26 +286,26 @@ Esempi di responsabilità:
 
 ---
 
-**Comunicazione tra gli Strati**
+**Comunicazione tra gli Strati**   
 L'interazione tra i livelli avviene attraverso chiamate di procedure, con visibilità limitata agli strati immediatamente successivi. Questo approccio riduce le dipendenze tra componenti e migliora l'isolamento dei livelli, facilitando il testing e la manutenibilità. Ad esempio:
 - Il livello di presentazione invia richieste al livello di logica applicativa per verificare la disponibilità dei campi o elaborare i pagamenti.
 - Il livello di logica applicativa utilizza il livello di accesso ai dati per leggere e scrivere informazioni nel database.
 
 ---
 
-**Struttura di Controllo**
+**Struttura di Controllo**   
 Il sistema utilizza un singolo thread di controllo per orchestrare il flusso delle operazioni. Questo semplifica la gestione dei processi e garantisce che ogni richiesta venga elaborata in modo sequenziale e consistente.
 
 ---
 
-**Varianti dello Stile a Strati**
+**Varianti dello Stile a Strati**   
 Nel nostro progetto, lo stile a strati è stato adattato in modo tale che ogni livello funzioni come una sorta di "macchina virtuale", offrendo un set di istruzioni ai livelli superiori. Ad esempio:
 - Il livello di logica applicativa fornisce un'interfaccia astratta al livello di presentazione, che può concentrarsi esclusivamente sull'interazione con l'utente senza preoccuparsi delle complessità sottostanti.
 - Allo stesso modo, il livello di accesso ai dati si occupa dei dettagli tecnici relativi alla persistenza, nascondendo queste complessità agli strati superiori.
 
 ---
 
-**Vantaggi dell'Architettura a Strati nel Progetto**
+**Vantaggi dell'Architettura a Strati nel Progetto**   
 1. **Manutenibilità**: Ogni livello è indipendente dagli altri, il che semplifica l'aggiornamento e la correzione dei singoli componenti.
 2. **Modularità**: La separazione delle responsabilità rende più semplice aggiungere nuove funzionalità o modificarne di esistenti.
 3. **Riutilizzabilità**: Le componenti di ciascun livello possono essere riutilizzate in altri progetti o contesti con requisiti simili.
