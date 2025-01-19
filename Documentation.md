@@ -177,7 +177,8 @@ Durante lo sviluppo del progetto si è tenuto conto dei fattori di qualità del 
 Inoltre, il progetto è sempre stato orientato verso il Capability Maturity Model (CMM), adottando un approccio strutturato e sistematico per la gestione dei requisiti, la pianificazione, il controllo della qualità e il miglioramento continuo.   
 
 ## 3.	Design
-Nel terzo capitolo viene illustrato il design del progetto: partendo dai diagrammi UML, passando per le misurazioni fino ai pattern di design; in questo modo sarà possibile spiegare ogni dettaglio di "MatchPoint"  
+Nel terzo capitolo viene illustrato il design del progetto: partendo dai diagrammi UML, passando per le misurazioni fino ai pattern di design; in questo modo sarà possibile spiegare ogni dettaglio di "MatchPoint"   
+
 ### 3.1 Descrizione design   
 * Diagramma delle classi      
 All'interno del diagramma delle classi è presente la classe "_Utente_", i cui attributi sono: "_ID_" (tipo integer), "_Nome_" (string), "_Cognome_" (string), "_DataNascita_" (EDate), "_Età_" (integer), "_Username_" (string) e "_Password_" (string). Le operazioni appartenenti alla classe sono: "_registrazione(tutti gli attributi)_" e "_login(Username, Password)_", entrambi pubblici. Questa classe generalizza la classe "_Giocatore_" e "_Gestore_". Partendo dalla prima, gli attributi (oltre a quelli ereditati) sono "_Certificazione_" (string) e "_Competenze_" (string). Per la seconda invece l'unico attributo aggiuntivo è "_NomeSquadra_" (string). La classe del gestore ha un'associazione con molteplicità 1 a 1...* con la classe "_Centro Sportivo_", i cui attributi sono: "_ID_" (integer), "_Nome_" (string), "_Provincia_" (string) e "_Comune_" (string), in quanto il gestore è in grado di inserire centri sportivi in applicazioni rendendoli così disponibili ad eventuali prenotazioni. Procedendo in ordine, quest'ultima classe ha un'aggregazione con molteplicità 1 a 1..* con la classe "_Campo_" (sportivo), in quanto un centro sportivo contiene uno o più campi da gioco. I suoi attributi sono: "_ID_" (integer), "_tipologiaCampo_" (enumeration), "_costoOraNotturna_" (integer), "_costoOraDiurna_" (integer), "_lunghezza_" (integer), "_larghezza_" (integer) e "_coperto_" (boolean). La singola operazione presente è denominata "_libero ( in inizio: EDate, in fine: EDate)_", che permette di controllare se il campo sia occupato o meno. La classe di enumerazione per la definizione della tipologia del campo contiene: "_calcioA5_", "_calcioA7_", "_calcioA9_", "_calcioA11_", "_basket_", "_tennis_", "_padel_", e "_volley_". Infine, anche la classe del giocatore è legata tramite associazione con quella del campo, in quanto il giocatore deve essere in grado di visionare i diversi campi. Inoltre è presente una classe associativa "_Prenotazione_" che specifica che il giocatore può effettuare una o più prenotazioni ad uno o più campi da gioco. Gli attributi di quest'ultima sono "_ID_" (integer), "_oraInizio_" (EDate) e "_oraFine_" (EDate).     
@@ -199,6 +200,7 @@ Il primo oggetto che compare nel diagramma è "_Utente_" che comunica con l'ogge
 Nel diagramma è presente un componente principale "_WebSite_", che svolge da contenitore per i restanti, affiancato da tre interfacce fornite e due richieste. Quelle fornite sono: "_Utente_" che generalizza "_Giocatore_" e "_Gestore_". È presente un connettore tra l'utente e la porta (del componente "_WebSite_"), in seguito dalla porta al componente della registrazione. Successivamente tramite dipendenza uso-utilizzo (<<_use_>>) viene legato al "_Database_" (in quanto la registrazione per essere effettuata richiede i servizi del Database), ovvero una delle due interfacce richieste (in quanto al Database vengono richieste informazioni affinché si svolgano le determinate funzioni). L'utente è inoltre collegato al componente "_Login_" (sempre tramite porte). Come per la registrazione, anche il login è legato al Database con dipendenza uso-utilizzo. Il componente Login è inoltre collegato tramite connettore a due ulteriori componenti: "`Interfaccia Gestore`" e "_Interfaccia Giocatore_". Il primo è a sua volta legato (sempre tramite connettore tra porte) a tre componenti, ovvero: "_Interfaccia Inserisci Centro_", "_Interfaccia Modifica Centro_", e "_Interfaccia Controlla Prenotazioni_". Queste tre sono infine collegate a "_Database_" tramite dipendenza uso-utilizzo (in quanto per portare a termine le proprie funzioni necessitano della modifica del Database). Passando invece all'interfaccia del giocatore, come la precedente, è collegata tramite connettore tra porte a tre componenti: "_Interfaccia Inserisci Prenotazione_", "_Interfaccia Vedi Prenotazioni_" e "_Interfaccia Pagamento_". Le prime due sono collegate all'interfaccia richiesta "_Database_" tramite dipendenza uso-utilizzo (<<_use_>>) per lo stesso motivo precedente. L'interfaccia per il pagamento è invece collegata tramite connettore all'interfaccia richiesta "_Pagamento_" (in quanto l'interfaccia di pagamento per svolgerlo effettivamente necessita delle funzionalità offerte dal "_Pagamento_", ad es. metodi di pagamento, ecc.).       
 * Diagramma dei package:         
 Nel diagramma compare il pacchetto "_Utente_", che contiene due singoli pacchetti: "_Giocatore_" e "_Gestore_". Successivamente è presente il pacchetto "_GUI_", contenente tutte le interfacce grafiche dell'applicazione. In particolare vengono visualizzati all'interno tre pacchetti: "_Interfaccia Giocatore_", "_Interfaccia Gestore_" ed "_Interfaccia Per Pagamento_". Il pacchetto della GUI necessita (<<_needs_>>) del pacchetto "_JAVA_" per la sue esecuzione. Il pacchetto giocatore ha dipendenza con il pacchetto "_Interfaccia Giocatore_" (che comprende quindi tutte le interfacce relative al giocatore), che a sua volta a dipendenza con il pacchetto "_System_" (ovvero il responsabile per le operazioni di registrazioni, login, ed in generale l'interazione delle interfacce su cui agisce l'utente con il Database). System interagisce quindi con il pacchetto "_Database_" attraverso una <<_access_>>, in modo da accedere ai suoi contenuti evitando di importarlo. Con la stessa modalità il pacchetto gestore interagisce con il pacchetto "_Interfaccia Gestore_" (che comprende quindi tutte le interfacce relative al gestore), che a sua volta ha dipendenza con "_System_" che ha accesso al "_Database_". infine, il pacchetto "_Utente_" ha dipendenza con "_Interfaccia Per Pagamento_". Il pacchetto "_Pagamento_" necessita (<<_needs_>>) di quest'ultima. Inoltre il pacchetto "_Pagamento Online_" effettua una <<_merge_>> con il pacchetto "_Pagamento_", in quanto il suo contenuto può essere incluso nel pacchetto destinatario.      
+
 ### 3.2 Misurazioni e Analisi del codice
 * Metodo di Halstead:     
 Come esempio il team ha deciso di utilizzare una porzione di codice appartenente al componente "Login". In particolare permette la creazione del bottone di login (con le diverse specifiche), implementare l'azione associate al pulsante e mostrare un messaggio di successo o insucesso. Appartiene al metodo:      
@@ -231,9 +233,90 @@ Il team ha deciso di creare questa tipologia di pattern a causa della stretta re
 * Delegation Pattern:     
 Il team ha deciso di creare un Delegation Pattern in quanto durante la creazione della classe "_Sessione_" risultava necessario l'utilizzo del metodo "_login()_". Quest'ultimo però era già presente all'interno della classe "_Login_", di conseguenza per evitare di sprecare tempo e risorse, il team ha deciso di riutilizzare il metodo. Di seguito il Delegation Pattern in questione:     
 
-<img width="508" alt="image" src="https://github.com/user-attachments/assets/46e5f2e1-77f2-4edb-8534-b9679b213cfc" />       
+<img width="508" alt="image" src="https://github.com/user-attachments/assets/46e5f2e1-77f2-4edb-8534-b9679b213cfc" />    
    
-### 3.4 Spiegazione metodi   
+### 3.4 Architettura
+#### Architettura a Strati (Layered)
+
+Il nostro progetto si basa sull'adozione di un'architettura a strati (layered), un modello ben strutturato che consente di organizzare i componenti del sistema in livelli gerarchici e logicamente separati. Questo stile architetturale offre chiarezza nella gestione del flusso di dati e delle responsabilità, migliorando la manutenibilità, la modularità e la scalabilità del sistema. Di seguito, analizziamo come lo stile a strati è stato implementato nel nostro progetto e quali vantaggi ha offerto.
+
+---
+
+**Problema Affrontato**
+Nel nostro sistema, possiamo identificare chiaramente classi distinte di servizi che si prestano a essere organizzate gerarchicamente. Ad esempio, la gestione delle prenotazioni, la registrazione degli utenti e il pagamento richiedono un'architettura che separi le funzionalità di base (come l'accesso ai dati) dalla logica applicativa e dall'interfaccia utente. 
+
+Per evitare che i componenti interagiscano in modo eccessivamente complesso o disordinato, abbiamo deciso di suddividere il sistema in strati ben definiti, dove ogni strato dipende dai servizi forniti dagli strati inferiori. In questo modo, ogni livello è responsabile di specifici compiti, garantendo una chiara divisione delle responsabilità.
+
+---
+
+**Contesto**
+Il nostro sistema comprende funzionalità complesse, come:
+- **Registrazione e autenticazione degli utenti** (giocatori e gestori).
+- **Gestione delle prenotazioni**, inclusi filtri per provincia, centri e campi associati.
+- **Elaborazione dei pagamenti**, con gestione di eventuali rimborsi o costi aggiuntivi.
+- **Gestione delle risorse da parte dei gestori**, come centri sportivi, campi e prenotazioni associate.
+
+Ogni classe di servizio è stata assegnata a uno specifico livello per ridurre l’interdipendenza tra componenti, mantenendo una chiara separazione tra le funzioni. Tuttavia, questa organizzazione ha richiesto un'attenta analisi per posizionare correttamente le varie funzionalità all'interno dei livelli più appropriati.
+
+---
+
+**Soluzione**
+L'architettura a strati utilizzata nel nostro progetto si compone dei seguenti livelli principali:
+
+1. Livello di Accesso ai Dati (Data Layer)
+Questo strato è responsabile della gestione dell'interazione con il database e della persistenza dei dati. Comprende tutte le operazioni di lettura, scrittura, aggiornamento ed eliminazione dei dati relativi agli utenti (giocatori e gestori), ai centri, ai campi e alle prenotazioni.  
+Esempi di responsabilità:
+- Registrazione dei dati degli utenti e verifica dell'univocità di email e username.
+- Archiviazione delle prenotazioni con informazioni su data, ora e campo selezionato.
+- Memorizzazione e recupero dei dettagli di pagamento.
+
+2. Livello di Logica Applicativa (Business Logic Layer)
+Questo livello gestisce la logica centrale del sistema. Qui vengono elaborate le regole per la gestione delle prenotazioni, i controlli sulla disponibilità dei campi e la gestione dei pagamenti.  
+Esempi di responsabilità:
+- Validazione della disponibilità dei campi in base a data e ora.
+- Calcolo di eventuali rimborsi o costi aggiuntivi in caso di modifiche alle prenotazioni.
+- Implementazione delle regole che limitano la modifica o l'eliminazione delle prenotazioni entro 24 ore dall'inizio.
+
+3. Livello di Presentazione (Presentation Layer)
+Questo livello è responsabile dell'interazione con l'utente, fornendo un'interfaccia chiara e intuitiva sia per i giocatori sia per i gestori.  
+Esempi di responsabilità:
+- Visualizzazione delle prenotazioni ordinate per data e orario.
+- Form per la registrazione degli utenti, suddivisi tra giocatori e gestori.
+- Feedback immediato sulla disponibilità dei campi selezionati.
+
+---
+
+**Comunicazione tra gli Strati**
+L'interazione tra i livelli avviene attraverso chiamate di procedure, con visibilità limitata agli strati immediatamente successivi. Questo approccio riduce le dipendenze tra componenti e migliora l'isolamento dei livelli, facilitando il testing e la manutenibilità. Ad esempio:
+- Il livello di presentazione invia richieste al livello di logica applicativa per verificare la disponibilità dei campi o elaborare i pagamenti.
+- Il livello di logica applicativa utilizza il livello di accesso ai dati per leggere e scrivere informazioni nel database.
+
+---
+
+**Struttura di Controllo**
+Il sistema utilizza un singolo thread di controllo per orchestrare il flusso delle operazioni. Questo semplifica la gestione dei processi e garantisce che ogni richiesta venga elaborata in modo sequenziale e consistente.
+
+---
+
+**Varianti dello Stile a Strati**
+Nel nostro progetto, lo stile a strati è stato adattato in modo tale che ogni livello funzioni come una sorta di "macchina virtuale", offrendo un set di istruzioni ai livelli superiori. Ad esempio:
+- Il livello di logica applicativa fornisce un'interfaccia astratta al livello di presentazione, che può concentrarsi esclusivamente sull'interazione con l'utente senza preoccuparsi delle complessità sottostanti.
+- Allo stesso modo, il livello di accesso ai dati si occupa dei dettagli tecnici relativi alla persistenza, nascondendo queste complessità agli strati superiori.
+
+---
+
+**Vantaggi dell'Architettura a Strati nel Progetto**
+1. **Manutenibilità**: Ogni livello è indipendente dagli altri, il che semplifica l'aggiornamento e la correzione dei singoli componenti.
+2. **Modularità**: La separazione delle responsabilità rende più semplice aggiungere nuove funzionalità o modificarne di esistenti.
+3. **Riutilizzabilità**: Le componenti di ciascun livello possono essere riutilizzate in altri progetti o contesti con requisiti simili.
+4. **Testabilità**: Ogni livello può essere testato in modo indipendente, migliorando la qualità complessiva del sistema.
+
+---
+
+L'architettura a strati ha rappresentato una scelta strategica per il nostro progetto, consentendo di gestire la complessità del sistema in modo organizzato e robusto.
+   
+   
+### 3.5 Spiegazione metodi   
 Spiegazione dei metodi:
 Metodi per GUI:
 ###  Classe **BackgroundPanel** 
