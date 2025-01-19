@@ -262,6 +262,49 @@ Questa vista si focalizza sull'organizzazione in moduli e pacchetti. Utilizziamo
 Nel diagramma compare il pacchetto "_Utente_", che contiene due singoli pacchetti: "_Giocatore_" e "_Gestore_". Successivamente è presente il pacchetto "_GUI_", contenente tutte le interfacce grafiche dell'applicazione. In particolare vengono visualizzati all'interno tre pacchetti: "_Interfaccia Giocatore_", "_Interfaccia Gestore_" ed "_Interfaccia Per Pagamento_". Il pacchetto della GUI necessita (<<_needs_>>) del pacchetto "_JAVA_" per la sue esecuzione. Il pacchetto giocatore ha dipendenza con il pacchetto "_Interfaccia Giocatore_" (che comprende quindi tutte le interfacce relative al giocatore), che a sua volta a dipendenza con il pacchetto "_System_" (ovvero il responsabile per le operazioni di registrazioni, login, ed in generale l'interazione delle interfacce su cui agisce l'utente con il Database). System interagisce quindi con il pacchetto "_Database_" attraverso una <<_access_>>, in modo da accedere ai suoi contenuti evitando di importarlo. Con la stessa modalità il pacchetto gestore interagisce con il pacchetto "_Interfaccia Gestore_" (che comprende quindi tutte le interfacce relative al gestore), che a sua volta ha dipendenza con "_System_" che ha accesso al "_Database_". infine, il pacchetto "_Utente_" ha dipendenza con "_Interfaccia Per Pagamento_". Il pacchetto "_Pagamento_" necessita (<<_needs_>>) di quest'ultima. Inoltre il pacchetto "_Pagamento Online_" effettua una <<_merge_>> con il pacchetto "_Pagamento_", in quanto il suo contenuto può essere incluso nel pacchetto destinatario.      
 <img width="550" alt="image" src="https://github.com/user-attachments/assets/c8a90c18-7931-4983-b2db-0a0c0161b7c6" />       
 
+**Vista Processi**   
+In un contesto locale, il sistema è descritto come una serie di processi interni eseguiti nell'ambiente dell'applicazione, tutti ospitati nello stesso dispositivo. Le comunicazioni tra i processi avvengono attraverso richiami diretti (metodi o funzioni) o tramite accesso diretto al database embedded.   
+
+I processi principali sono responsabili di diverse attività dell'applicazione:   
+
+Processo GUI (Interfaccia Utente):   
+Gestisce tutte le interazioni con l'utente.   
+Fornisce funzionalità per login, registrazione, prenotazioni e gestione dei dati dei centri sportivi.
+Processo Logico (Backend Interno):
+Esegue la logica applicativa, tra cui validazioni, calcoli e sincronizzazioni interne.
+Comunica direttamente con il database embedded per leggere e scrivere dati.
+Processo Database Embedded:
+MySQL embedded gestisce la persistenza dei dati direttamente sul dispositivo.
+Consente operazioni di lettura e scrittura attraverso query SQL invocate dal processo logico.
+Questa architettura garantisce semplicità e prestazioni ottimali per un sistema monolitico locale, eliminando la necessità di componenti distribuiti o comunicazioni di rete.
+
+Componenti   
+Processo GUI:  
+
+Implementa l'interfaccia utente.   
+Scomposto in sottoprocessi per gestire specifiche funzionalità:   
+- Login e Registrazione: Inserimento delle credenziali e creazione dell'account.  
+- Gestione Prenotazioni: Selezione di centri sportivi, campi e verifica disponibilità.   
+- Visualizzazione Dati: Mostra prenotazioni, elenco di centri e dettagli dei campi.  
+Processo Logico:     
+ 
+Contiene la logica applicativa e si occupa della comunicazione tra GUI e database.  
+Esegue:   
+- Validazione Input: Controlla i dati forniti dall'utente.   
+- Calcolo e Gestione Dati: Aggiorna lo stato delle risorse (prenotazioni, centri, campi).  
+- Sincronizzazione Dati Interna: Garantisce la consistenza dei dati nell'applicazione.   
+Processo Database Embedded (MySQL):  
+ 
+Memorizza e recupera tutti i dati richiesti dall'applicazione.  
+Gestisce operazioni SQL (lettura, scrittura, aggiornamento, eliminazione).  
+Include funzionalità di backup automatico e integrità dei dati.  
+Connettori   
+Richiami Diretti: La GUI comunica con il processo logico attraverso invocazioni di metodo.  
+Query SQL Embedded: Il processo logico comunica con il database embedded per eseguire operazioni di lettura/scrittura.  
+Sincronizzazione Interna: Le modifiche ai dati sono immediatamente sincronizzate grazie alla struttura monolitica.  
+
+In questo progetto, il sistema utilizza questo stile per implementare funzionalità legate alla gestione delle prenotazioni, dei dati utente, e dell'interazione con i gestori dei centri sportivi. Questa organizzazione consente una chiara separazione delle responsabilità e supporta la scalabilità del sistema, oltre a facilitare la manutenzione.   
+
 ### 3.2 Descrizione design    
 * Diagramma dei casi d'uso    
 Nel diagramma dei casi d’uso ci sono due tipologie di utenti: giocatori e gestori; tutti gli utenti possono effettuare la registrazione ed il login, mentre la prenotazione può essere effettuata (previo login) solo dai giocatori. I gestori, quando inseriscono un centro sportivo possono anche inserire un campo da gioco (sempre previo login). Visto che il sistema di pagamento non è integrato nel software (i giocatori pagano direttamente al centro sportivo in contanti o tramite pagamento elettronico) non è previsto un caso d’uso di pagamento.
