@@ -106,7 +106,23 @@ L’elicitazione dei requisiti per relativi a MatchPoint è stata effettuata ado
 | FUN.4.6  | I gestori devono poter eliminare uno o più centri.                                                                                                                                                                                                                                                                     | Consente di mantenere aggiornato il sistema eliminando centri non più attivi o gestiti.                                                                                                     |
 | FUN.4.7  | I gestori devono poter visualizzare tutte le prenotazioni per ogni campo e centro, ordinate per giorno e orario.                                                                                                                                                                                                       | Offre una panoramica organizzata e dettagliata delle attività, semplificando la gestione e la supervisione delle risorse prenotate.                                                         |
 
-### 2.3 Requisiti GUI
+### 2.3 Requisiti GUI    
+| **ID**   | **Requirement / Rationale**                                                                                                                                      | **Input Ref.**              |
+|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|
+| GUI.1    | La GUI deve adottare il colore predominante verde acqua per garantire un’identità visiva coerente in tutte le schermate, inclusi logo, sfondo e bottoni.           |                             |
+| GUI.2    | Il logo deve essere progettato in modo che includa un’icona simile a quella di Google Maps e rappresenti una pallina sportiva, evidenziando lo scopo del software.|                             |
+| GUI.3    | Lo sfondo principale deve includere un’immagine che richiami il calcio, mantenendo la semplicità per evitare di appesantire l’interfaccia.                        |                             |
+| GUI.4    | All’avvio, lo sfondo deve essere sfocato e accompagnato dalla scritta "CLICCA OVUNQUE PER CONTINUARE!" per rendere dinamica la transizione alla schermata Home.    |                             |
+| GUI.5    | Il titolo della schermata principale deve utilizzare il font SansSerif in grassetto, colore verde acqua con sfumatura nera opaca e dimensione di 100 pixel.       |                             |
+| GUI.6    | I bottoni devono avere angoli arrotondati, colore verde acqua (hover più scuro) e utilizzo coerente del metodo `createFlatButton` per stile uniforme.             |                             |
+| GUI.7    | La schermata di Login deve includere il titolo "Login" e campi per Username e Password, con font "Montserrat" e contrasti cromatici chiari.                      | FUN.2                       |
+| GUI.8    | La schermata di registrazione deve differenziare le informazioni richieste per Giocatore e Gestore, utilizzando un calendario per la selezione della data.       | FUN.1                       |
+| GUI.9    | La schermata di registrazione per il Gestore deve includere campi aggiuntivi come "Certificazione" e "Competenze".                                                | FUN.1                       |
+| GUI.10   | Dopo il login, il Giocatore deve accedere a una schermata che permetta di selezionare il centro sportivo e il campo per effettuare una prenotazione.              | FUN.3.1                     |
+| GUI.11   | La schermata di selezione del centro deve includere un menù a tendina per la scelta della provincia, che aggiorna dinamicamente i centri sportivi disponibili.    | FUN.4.1                     |
+| GUI.12   | La selezione del centro sportivo deve avvenire tramite un pulsante "V" accanto al nome del centro, garantendo chiarezza e semplicità.                             | FUN.4.1                     |
+| GUI.13   | Dopo la selezione del centro sportivo, deve aprirsi una finestra per la scelta del campo. Deve includere informazioni come tipologia e dimensioni del campo.       | FUN.4.3                     |
+| GUI.14   | La selezione del campo deve avvenire nello stesso modo del centro sportivo, con un pulsante "V" accanto a ogni opzione.                                           | FUN.4.3                     |
 
 
 ### 2.4 Qualità che hanno guidato il progetto      
