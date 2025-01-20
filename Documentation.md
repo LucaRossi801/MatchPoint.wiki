@@ -1,5 +1,5 @@
 # MatchPoint
-DOCUMENTAZIONE V. 1.5
+DOCUMENTAZIONE V. 1.5.2
 ## 1. Gestione del progetto
 In questo capitolo vengono discussi i temi riguardanti la gestione del progetto, la divisione del lavoro negli sprint, e l'organizzazione del personale.  
 
